@@ -14,7 +14,8 @@
 }
 
 .sidebar_nav-link {
-    @apply block w-full hover:bg-gray-800 outline-hidden ring-offset-gray-900;
+    /* fill-current here too, not only inherited from the sidebar: without it, the icons can go black on hover */
+    @apply block w-full hover:bg-gray-800 fill-current outline-hidden ring-offset-gray-900;
     @apply no-underline text-gray-300 hover:text-white focus-visible:text-white hover:transition-none;
 }
 
