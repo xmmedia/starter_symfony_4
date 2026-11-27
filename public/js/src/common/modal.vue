@@ -1,6 +1,7 @@
 <template>
     <dialog ref="dialog"
             class="modal"
+            :closedby="closedBy"
             @close="closed"
             @cancel="cancel"
             @click.self="backdropClicked"
@@ -19,7 +20,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 
 const emit = defineEmits([ 'before-open', 'opened', 'before-close', 'closed' ]);
 
@@ -52,6 +53,19 @@ const props = defineProps({
 
 const dialog = useTemplateRef('dialog');
 
+// the browser closes it on a click on the backdrop, but not on a drag from the content that ends there
+const supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;
+const closedBy = computed(() => {
+    if (props.clickToClose) {
+        return 'any';
+    }
+    if (props.escapeToClose) {
+        return 'closerequest';
+    }
+
+    return 'none';
+});
+
 onMounted(() => {
     emit('before-open');
 
@@ -83,8 +97,9 @@ const cancel = (event) => {
     }
 };
 
+// for browsers without closedby (Safari)
 const backdropClicked = () => {
-    if (props.clickToClose) {
+    if (!supportsClosedBy && props.clickToClose) {
         close();
     }
 };
