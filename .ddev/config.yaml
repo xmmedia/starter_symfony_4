@@ -14,6 +14,9 @@ database:
     type: mysql
     # when changed, update serverVersion in DATABASE_URL below
     version: "8.4"
+# don't let DDEV write its DATABASE_* & MAILER_* vars into .env.local on every start (it also rewrites
+# every DATABASE_URL & MAILER_DSN line there, commented or not): DATABASE_URL is set below instead
+disable_settings_management: true
 # a real env var, so it takes precedence over the .env files
 web_environment:
     - DATABASE_URL=mysql://db:db@db:3306/db?serverVersion=8.4&charset=utf8mb4
