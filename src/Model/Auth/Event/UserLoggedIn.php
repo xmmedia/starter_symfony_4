@@ -49,18 +49,14 @@ class UserLoggedIn extends AggregateChanged
 
     public function userId(): UserId
     {
-        if (!isset($this->userId)) {
-            $this->userId = UserId::fromString($this->payload['userId']);
-        }
+        $this->userId ??= UserId::fromString($this->payload['userId']);
 
         return $this->userId;
     }
 
     public function email(): Email
     {
-        if (!isset($this->email)) {
-            $this->email = Email::fromString($this->payload['email']);
-        }
+        $this->email ??= Email::fromString($this->payload['email']);
 
         return $this->email;
     }
@@ -74,9 +70,7 @@ class UserLoggedIn extends AggregateChanged
 
     public function ipAddress(): string
     {
-        if (!isset($this->ipAddress)) {
-            $this->ipAddress = $this->payload['ipAddress'];
-        }
+        $this->ipAddress ??= $this->payload['ipAddress'];
 
         return $this->ipAddress;
     }

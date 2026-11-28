@@ -21,6 +21,7 @@ trait UserCommandTrait
         return UserId::fromString($this->payload['userId']);
     }
 
+    #[\Override]
     protected function setPayload(array $payload): void
     {
         Assert::keyExists($payload, 'userId');

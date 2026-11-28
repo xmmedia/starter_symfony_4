@@ -31,9 +31,7 @@ final class PasswordRecoverySent extends AggregateChanged
 
     public function messageId(): NotificationGatewayId
     {
-        if (!isset($this->messageId)) {
-            $this->messageId = EmailGatewayMessageId::fromString($this->payload['messageId']);
-        }
+        $this->messageId ??= EmailGatewayMessageId::fromString($this->payload['messageId']);
 
         return $this->messageId;
     }

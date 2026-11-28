@@ -51,45 +51,35 @@ final class UserWasUpdatedByAdmin extends AggregateChanged
 
     public function email(): Email
     {
-        if (!isset($this->email)) {
-            $this->email = Email::fromString($this->payload['email']);
-        }
+        $this->email ??= Email::fromString($this->payload['email']);
 
         return $this->email;
     }
 
     public function role(): Role
     {
-        if (!isset($this->role)) {
-            $this->role = Role::from($this->payload['role']);
-        }
+        $this->role ??= Role::from($this->payload['role']);
 
         return $this->role;
     }
 
     public function firstName(): Name
     {
-        if (!isset($this->firstName)) {
-            $this->firstName = Name::fromString($this->payload['firstName']);
-        }
+        $this->firstName ??= Name::fromString($this->payload['firstName']);
 
         return $this->firstName;
     }
 
     public function lastName(): Name
     {
-        if (!isset($this->lastName)) {
-            $this->lastName = Name::fromString($this->payload['lastName']);
-        }
+        $this->lastName ??= Name::fromString($this->payload['lastName']);
 
         return $this->lastName;
     }
 
     public function userData(): UserData
     {
-        if (!isset($this->userData)) {
-            $this->userData = UserData::fromArray($this->payload['userData']);
-        }
+        $this->userData ??= UserData::fromArray($this->payload['userData']);
 
         return $this->userData;
     }

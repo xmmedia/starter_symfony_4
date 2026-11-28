@@ -80,9 +80,7 @@ class UserFailedToLogin extends AggregateChanged
 
     public function ipAddress(): string
     {
-        if (!isset($this->ipAddress)) {
-            $this->ipAddress = $this->payload['ipAddress'];
-        }
+        $this->ipAddress ??= $this->payload['ipAddress'];
 
         return $this->ipAddress;
     }

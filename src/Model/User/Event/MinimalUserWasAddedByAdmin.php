@@ -50,18 +50,14 @@ final class MinimalUserWasAddedByAdmin extends AggregateChanged
 
     public function email(): Email
     {
-        if (!isset($this->email)) {
-            $this->email = Email::fromString($this->payload['email']);
-        }
+        $this->email ??= Email::fromString($this->payload['email']);
 
         return $this->email;
     }
 
     public function role(): Role
     {
-        if (!isset($this->role)) {
-            $this->role = Role::from($this->payload['role']);
-        }
+        $this->role ??= Role::from($this->payload['role']);
 
         return $this->role;
     }

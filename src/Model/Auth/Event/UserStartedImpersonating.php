@@ -53,27 +53,21 @@ class UserStartedImpersonating extends AggregateChanged
 
     public function adminUserId(): UserId
     {
-        if (!isset($this->adminUserId)) {
-            $this->adminUserId = UserId::fromString($this->payload['adminUserId']);
-        }
+        $this->adminUserId ??= UserId::fromString($this->payload['adminUserId']);
 
         return $this->adminUserId;
     }
 
     public function impersonatedUserId(): UserId
     {
-        if (!isset($this->impersonatedUserId)) {
-            $this->impersonatedUserId = UserId::fromString($this->payload['impersonatedUserId']);
-        }
+        $this->impersonatedUserId ??= UserId::fromString($this->payload['impersonatedUserId']);
 
         return $this->impersonatedUserId;
     }
 
     public function impersonatedEmail(): Email
     {
-        if (!isset($this->impersonatedEmail)) {
-            $this->impersonatedEmail = Email::fromString($this->payload['impersonatedEmail']);
-        }
+        $this->impersonatedEmail ??= Email::fromString($this->payload['impersonatedEmail']);
 
         return $this->impersonatedEmail;
     }
@@ -87,18 +81,14 @@ class UserStartedImpersonating extends AggregateChanged
 
     public function ipAddress(): string
     {
-        if (!isset($this->ipAddress)) {
-            $this->ipAddress = $this->payload['ipAddress'];
-        }
+        $this->ipAddress ??= $this->payload['ipAddress'];
 
         return $this->ipAddress;
     }
 
     public function route(): string
     {
-        if (!isset($this->route)) {
-            $this->route = $this->payload['route'];
-        }
+        $this->route ??= $this->payload['route'];
 
         return $this->route;
     }
