@@ -24,7 +24,7 @@ https://blog.logrocket.com/animating-dialog-popover-elements-css-starting-style/
 
     /* reset inherited properties that leak in from wherever the dialog is mounted in the DOM */
     font-size: initial;
-    line-height: initial;
+    @apply leading-normal; /* the app's, which the checkbox & radio alignment in forms.css is set for */
     font-weight: initial;
     text-align: initial;
     letter-spacing: initial;
