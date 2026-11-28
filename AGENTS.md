@@ -179,6 +179,13 @@ for one-off data changes.
 ### Makers
 - Make aggregate root/model: `bin/console make:model` or `ddev console make:model` — also creates
   the model's projection, read model, finder & entity (there's no separate projection maker)
+- **Start every new model with `make:model`**, then build on what it generates. Agents: use
+  `/xm:make-model`, which runs the maker & does the steps after it. Don't copy an existing model:
+  older ones may predate the maker's current templates, so a copy carries their old conventions
+  forward
+- **Adding a command, event, exception etc. to an existing model:** open its template in
+  `vendor/xm/symfony-bundle/Resources/skeleton/` (`model/` & `projection/`) & follow it, not the
+  model's other files
 - Pass every argument up front & add `--no-interaction` — makers prompt by default, which hangs a
   non-interactive shell
 
