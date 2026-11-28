@@ -27,6 +27,7 @@ class AdminUserAccessFunctionalTest extends WebTestCase
 
     private KernelBrowser $client;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->client = self::createClient();

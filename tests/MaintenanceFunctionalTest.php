@@ -25,12 +25,14 @@ class MaintenanceFunctionalTest extends WebTestCase
     private KernelBrowser $client;
     private MaintenanceMode $maintenanceMode;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->client = self::createClient();
         $this->maintenanceMode = self::getContainer()->get(MaintenanceMode::class);
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         $this->maintenanceMode->disable();

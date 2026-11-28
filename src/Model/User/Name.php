@@ -40,16 +40,19 @@ final readonly class Name implements ValueObject, \JsonSerializable, \Stringable
         return $this->name();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->toString();
     }
 
+    #[\Override]
     public function jsonSerialize(): string
     {
         return $this->toString();
     }
 
+    #[\Override]
     public function sameValueAs(ValueObject $other): bool
     {
         if (self::class !== $other::class) {

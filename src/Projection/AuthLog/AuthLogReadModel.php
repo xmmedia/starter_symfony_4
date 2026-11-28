@@ -13,6 +13,7 @@ final class AuthLogReadModel extends AbstractReadModel
     protected const string TABLE = Table::AUTH_LOG;
     private const array TYPES = ['occurred_at' => Types::DATETIME_IMMUTABLE];
 
+    #[\Override]
     public function init(): void
     {
         $tableName = self::TABLE;

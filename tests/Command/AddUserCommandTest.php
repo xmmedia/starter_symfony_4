@@ -26,6 +26,7 @@ use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 
 class AddUserCommandTest extends BaseTestCase
 {
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         // read the answers as lines, as without a terminal: in one, a choice is read a key at a time to autocomplete it,

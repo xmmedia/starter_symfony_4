@@ -30,6 +30,7 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
     /**
      * @param User|PasswordAuthenticatedUserInterface $user
      */
+    #[\Override]
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
         if (!$user instanceof User) {
@@ -46,16 +47,19 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
         $user->upgradePassword($newHashedPassword);
     }
 
+    #[\Override]
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
         return $this->entityUserProvider->loadUserByIdentifier($identifier);
     }
 
+    #[\Override]
     public function refreshUser(UserInterface $user): UserInterface
     {
         return $this->entityUserProvider->refreshUser($user);
     }
 
+    #[\Override]
     public function supportsClass(string $class): bool
     {
         return $this->entityUserProvider->supportsClass($class);

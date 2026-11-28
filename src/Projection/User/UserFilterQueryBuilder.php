@@ -12,6 +12,7 @@ class UserFilterQueryBuilder extends FilterQueryBuilder
     #[\Override]
     protected string $order = 'u.first_name ASC, u.last_name ASC, u.email ASC';
 
+    #[\Override]
     public function queryParts(UserFilters|FiltersInterface $filters): array
     {
         if ($filters->applied(UserFilters::Q)) {

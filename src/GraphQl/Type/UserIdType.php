@@ -26,6 +26,7 @@ final class UserIdType extends ScalarType implements AliasedInterface
         ]);
     }
 
+    #[\Override]
     public function parseValue(mixed $value): UserId
     {
         if (\is_string($value) && Uuid::isValid($value)) {
@@ -35,6 +36,7 @@ final class UserIdType extends ScalarType implements AliasedInterface
         throw new Error('Cannot represent value as UUID: '.Utils::printSafe($value));
     }
 
+    #[\Override]
     public static function getAliases(): array
     {
         return [self::NAME];

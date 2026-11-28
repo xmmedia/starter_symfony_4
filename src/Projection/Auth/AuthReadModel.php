@@ -10,6 +10,7 @@ use Xm\SymfonyBundle\EventStore\Projection\AbstractReadModel;
 
 final class AuthReadModel extends AbstractReadModel
 {
+    #[\Override]
     public function init(): void
     {
         // no table, update the user table

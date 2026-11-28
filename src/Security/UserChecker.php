@@ -26,6 +26,7 @@ readonly class UserChecker implements UserCheckerInterface
     ) {
     }
 
+    #[\Override]
     public function checkPreAuth(UserInterface $user): void
     {
         if (!$user instanceof User) {
@@ -50,6 +51,7 @@ readonly class UserChecker implements UserCheckerInterface
      * Exceptions/messages generated here can be displayed to the user
      * because they've entered the correct password.
      */
+    #[\Override]
     public function checkPostAuth(UserInterface $user, ?TokenInterface $token = null): void
     {
         if (!$user instanceof User) {

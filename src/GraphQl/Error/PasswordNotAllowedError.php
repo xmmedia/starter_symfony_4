@@ -12,6 +12,7 @@ use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\CodedUserError;
  */
 class PasswordNotAllowedError extends CodedUserError
 {
+    #[\Override]
     public function errorCode(): string
     {
         return 'PASSWORD_NOT_ALLOWED';

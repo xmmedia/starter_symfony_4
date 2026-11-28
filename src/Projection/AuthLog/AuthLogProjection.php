@@ -11,6 +11,7 @@ use Prooph\EventStore\Projection\ReadModelProjector;
 
 class AuthLogProjection implements ReadModelProjection
 {
+    #[\Override]
     public function project(ReadModelProjector $projector): ReadModelProjector
     {
         $projector->fromStream('auth')

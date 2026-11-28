@@ -12,6 +12,7 @@ class MessengerQueueMessageFilterQueryBuilder extends FilterQueryBuilder
     #[\Override]
     protected string $order = 'm.created_at DESC';
 
+    #[\Override]
     public function queryParts(MessengerQueueMessageFilters|FiltersInterface $filters): array
     {
         if ($filters->applied(MessengerQueueMessageFilters::QUEUE_NAME)) {

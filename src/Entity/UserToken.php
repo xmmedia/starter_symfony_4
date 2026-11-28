@@ -42,6 +42,7 @@ class UserToken implements ResetPasswordRequestInterface
         return $this->user;
     }
 
+    #[\Override]
     public function getUser(): User
     {
         return $this->user();

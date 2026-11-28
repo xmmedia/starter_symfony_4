@@ -95,6 +95,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
         return Email::fromString($this->email, $this->name());
     }
 
+    #[\Override]
     public function getUserIdentifier(): string
     {
         return $this->email()->toString();
@@ -122,6 +123,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
         $this->credential?->upgradePassword($hashedPassword);
     }
 
+    #[\Override]
     public function getPassword(): ?string
     {
         return $this->password();
@@ -151,6 +153,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
         return array_unique($roles);
     }
 
+    #[\Override]
     public function getRoles(): array
     {
         return $this->roles();
@@ -222,6 +225,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
      *
      * @param User|UserInterface $user the user just loaded from the db
      */
+    #[\Override]
     public function isEqualTo(self|UserInterface $user): bool
     {
         if (!$user instanceof self) {

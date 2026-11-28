@@ -22,6 +22,7 @@ class UserProviderTest extends BaseTestCase
     /** @var UserPasswordStore|\Mockery\MockInterface */
     private UserPasswordStore $passwordStore;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->commandBus = \Mockery::mock(MessageBusInterface::class);

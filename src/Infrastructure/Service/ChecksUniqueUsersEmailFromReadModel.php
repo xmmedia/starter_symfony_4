@@ -15,6 +15,7 @@ final readonly class ChecksUniqueUsersEmailFromReadModel implements ChecksUnique
     {
     }
 
+    #[\Override]
     public function __invoke(Email $email): ?UserIdInterface
     {
         return $this->userFinder->findOneByEmail($email)?->userId();

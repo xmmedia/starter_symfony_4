@@ -70,6 +70,7 @@ class Money implements ValueObject, \Stringable
         return $this->money->getAmount();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->toString();
@@ -82,6 +83,7 @@ class Money implements ValueObject, \Stringable
         return new IntlMoneyFormatter($numberFormatter, new ISOCurrencies());
     }
 
+    #[\Override]
     public function sameValueAs(ValueObject $other): bool
     {
         return $other instanceof self

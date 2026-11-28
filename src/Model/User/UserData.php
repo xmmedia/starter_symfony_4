@@ -40,6 +40,7 @@ final readonly class UserData implements ValueObject
         ];
     }
 
+    #[\Override]
     public function sameValueAs(ValueObject $other): bool
     {
         if (self::class !== $other::class) {

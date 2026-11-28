@@ -12,6 +12,7 @@ class AuthLogFilterQueryBuilder extends FilterQueryBuilder
     #[\Override]
     protected string $order = 'a.occurred_at DESC';
 
+    #[\Override]
     public function queryParts(AuthLogFilters|FiltersInterface $filters): array
     {
         if ($filters->applied(AuthLogFilters::EVENT_TYPES)) {

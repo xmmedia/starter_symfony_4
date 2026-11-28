@@ -11,11 +11,13 @@ use Xm\SymfonyBundle\EventSourcing\Aggregate\AggregateRepository;
 
 final class AuthRepository extends AggregateRepository implements AuthList
 {
+    #[\Override]
     public function save(Auth $auth): void
     {
         $this->saveAggregateRoot($auth);
     }
 
+    #[\Override]
     public function get(AuthId $authId): ?Auth
     {
         return $this->getAggregateRoot($authId->toString());

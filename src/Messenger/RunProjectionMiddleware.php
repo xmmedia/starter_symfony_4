@@ -35,6 +35,7 @@ class RunProjectionMiddleware implements MiddlewareInterface
     {
     }
 
+    #[\Override]
     public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
         if ($this->paused) {

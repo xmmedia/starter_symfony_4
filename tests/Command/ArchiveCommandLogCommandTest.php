@@ -17,11 +17,13 @@ class ArchiveCommandLogCommandTest extends BaseTestCase
 {
     private string $path;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->path = sys_get_temp_dir().'/command_log_archive_'.bin2hex(random_bytes(8));
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         foreach (glob($this->path.'/*') ?: [] as $file) {

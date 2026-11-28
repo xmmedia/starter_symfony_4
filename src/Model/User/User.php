@@ -347,6 +347,7 @@ class User extends AggregateRoot implements Entity
     /**
      * @codeCoverageIgnore
      */
+    #[\Override]
     protected function aggregateId(): string
     {
         return $this->userId->toString();
@@ -438,6 +439,7 @@ class User extends AggregateRoot implements Entity
         $this->deleted = true;
     }
 
+    #[\Override]
     public function sameIdentityAs(Entity $other): bool
     {
         return $other instanceof self

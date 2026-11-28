@@ -27,6 +27,7 @@ class MessengerTransportsTest extends KernelTestCase
 
     private const int MAX_RETRIES = 3;
 
+    #[\Override]
     protected function setUp(): void
     {
         self::bootKernel();
@@ -36,6 +37,7 @@ class MessengerTransportsTest extends KernelTestCase
         $this->clear();
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         $this->clear();

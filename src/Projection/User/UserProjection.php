@@ -14,6 +14,7 @@ use Xm\SymfonyBundle\Util\Utils;
  */
 class UserProjection implements ReadModelProjection
 {
+    #[\Override]
     public function project(ReadModelProjector $projector): ReadModelProjector
     {
         $projector->fromStream('user')

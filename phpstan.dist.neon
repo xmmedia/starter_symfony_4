@@ -12,6 +12,7 @@ includes:
 
 parameters:
     level: 5
+    checkMissingOverrideMethodAttribute: true
     # in the project (not the system temp dir) so CI can cache the result cache between runs
     tmpDir: var/phpstan
     ignoreErrors:

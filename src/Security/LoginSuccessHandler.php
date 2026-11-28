@@ -25,6 +25,7 @@ class LoginSuccessHandler extends DefaultAuthenticationSuccessHandler
         parent::__construct($httpUtils, [], $logger);
     }
 
+    #[\Override]
     protected function determineTargetUrl(Request $request): string
     {
         // depends on the signed in user's roles, so it can't be set in config

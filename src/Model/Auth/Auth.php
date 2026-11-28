@@ -115,6 +115,7 @@ class Auth extends AggregateRoot implements Entity
     /**
      * @codeCoverageIgnore
      */
+    #[\Override]
     protected function aggregateId(): string
     {
         return $this->authId->toString();
@@ -145,6 +146,7 @@ class Auth extends AggregateRoot implements Entity
         $this->authId = $event->authId();
     }
 
+    #[\Override]
     public function sameIdentityAs(Entity $other): bool
     {
         return $other instanceof self

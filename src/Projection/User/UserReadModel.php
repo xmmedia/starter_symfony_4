@@ -22,6 +22,7 @@ final class UserReadModel extends AbstractReadModel
         self::TABLE,
     ];
 
+    #[\Override]
     public function init(): void
     {
         $this->initUserTable();

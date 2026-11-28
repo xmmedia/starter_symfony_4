@@ -30,6 +30,7 @@ class UserTokenFinder extends ServiceEntityRepository implements ResetPasswordRe
     /**
      * @param \App\Entity\User|object $user
      */
+    #[\Override]
     public function createResetPasswordRequest(
         object $user,
         \DateTimeInterface $expiresAt,
