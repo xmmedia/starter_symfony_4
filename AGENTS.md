@@ -38,6 +38,9 @@ This is a Symfony 8 starter template for creating web applications at XM Media. 
 - Write tests for new features and bug fixes. A feature isn't done until a test exercises it the way
   a caller would (a GraphQL request for a query/mutation, a dispatched command for a handler), not
   just "it didn't throw".
+- Keep this file to what applies everywhere (it's loaded into every agent's context, with a limit). A feature's
+  detail goes in its doc in `docs/reference/`, with a short summary & the doc's path here. When changing a feature,
+  update its doc.
 
 ## Development Commands
 
