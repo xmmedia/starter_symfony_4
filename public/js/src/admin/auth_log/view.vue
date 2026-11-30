@@ -56,7 +56,10 @@
                 </div>
             </div>
             <div class="record_view-item">
-                <div class="record_view-item_label">IP Address</div>
+                <div class="record_view-item_label">
+                    IP Address
+                    <Copy :text="authLog.ipAddress" title="Copy IP address" />
+                </div>
                 <div class="record_view-item_value">{{ authLog.ipAddress }}</div>
             </div>
             <div class="record_view-item">
@@ -84,6 +87,7 @@
 <script setup>
 import { ref } from 'vue';
 import EventTypeLabel from './component/event_type_label.vue';
+import Copy from '@/common/copy.vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useQuery } from '@vue/apollo-composable';

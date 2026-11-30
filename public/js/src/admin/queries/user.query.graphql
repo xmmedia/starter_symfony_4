@@ -48,6 +48,7 @@ query GetUserAuthLogsQuery($userId: UserId!, $offset: Int, $limit: Int) {
     User(userId: $userId) {
         authLogsCount
         authLogs(offset: $offset, limit: $limit) {
+            authLogId
             eventType
             user {
                 userId

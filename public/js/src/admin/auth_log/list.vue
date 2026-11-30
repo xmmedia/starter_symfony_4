@@ -62,6 +62,7 @@
                     </template>
                     <template #col4="{ item }">
                         {{ item.ipAddress }}
+                        <Copy :text="item.ipAddress" title="Copy IP address" />
                     </template>
                     <template #col5="{ item }">
                         {{ item.parsedUserAgent?.summary ?? '–' }}
@@ -100,6 +101,7 @@ import { useFiltersStore } from '@/admin/stores/filters';
 import EventTypeLabel from './component/event_type_label.vue';
 import FilterForm from './component/filter_form.vue';
 import RecordList from '@/common/record_list.vue';
+import Copy from '@/common/copy.vue';
 import Pagination from '@/common/pagination.vue';
 
 const router = useRouter();

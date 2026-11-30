@@ -21,7 +21,9 @@
                 <div class="record_list-record_count">
                     Showing {{ authLogs.length }} of {{ authLogsCount.toLocaleString() }}
                 </div>
-                <RecordList :headings="headings" :items="authLogs">
+                <RecordList :headings="headings"
+                            :items="authLogs"
+                            :cell-classes="[ null, null, null, null, null, 'record_list-col-actions' ]">
                     <template #col1="{ item }">
                         <LocalTime :datetime="item.occurredAt" />
                     </template>
@@ -48,12 +50,18 @@
                     </template>
                     <template #col3="{ item }">
                         {{ item.ipAddress }}
+                        <Copy :text="item.ipAddress" title="Copy IP address" />
                     </template>
                     <template #col4="{ item }">
                         {{ item.parsedUserAgent?.summary ?? '–' }}
                     </template>
                     <template #col5="{ item }">
                         {{ item.errorMessage ?? '–' }}
+                    </template>
+                    <template #col6="{ item }">
+                        <RouterLink :to="{ name: 'admin-auth-log-view', params: { authLogId: item.authLogId } }">
+                            View
+                        </RouterLink>
                     </template>
                 </RecordList>
                 <Pagination class="my-4"
@@ -77,6 +85,7 @@ import { logError } from '@/common/lib';
 import EventTypeLabel from '@/admin/auth_log/component/event_type_label.vue';
 import RecordList from '@/common/record_list.vue';
 import Pagination from '@/common/pagination.vue';
+import Copy from '@/common/copy.vue';
 
 const props = defineProps({
     userId: {
@@ -91,7 +100,7 @@ const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 const authLogs = ref([]);
 const authLogsCount = ref(0);
 const offset = ref(0);
-const headings = [ 'Date/Time', 'Event', 'IP Address', 'User Agent', 'Error' ];
+const headings = [ 'Date/Time', 'Event', 'IP Address', 'User Agent', 'Error', '' ];
 
 const { onResult, onError } = useQuery(
     GetUserAuthLogsQuery,
