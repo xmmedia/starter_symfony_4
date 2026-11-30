@@ -188,7 +188,21 @@ heading "PHP"
 PHP_AVAILABLE=$(remote sudo -n "$NODEWORX" -u -n -c Siteworx -a add --help \
     | awk '/^--php_version/ {print $NF}')
 echo "  Available: $PHP_AVAILABLE"
-PHP_PATH=$(ask "PHP version path" "$(echo "$PHP_AVAILABLE" | tr '|' '\n' | grep -E '^/opt/remi/php[0-9]+$' | tail -1)")
+# Default to the version composer.json requires (eg ~8.5.0 → /opt/remi/php85), otherwise the newest
+PHP_DEFAULT=""
+PHP_REQUIRED=$(jq -r '.require.php // empty' "$SCRIPT_DIR/../composer.json" | grep -oE '[0-9]+\.[0-9]+' | head -1 || true)
+if [[ -n "$PHP_REQUIRED" ]]; then
+    echo "  Required: $PHP_REQUIRED (composer.json)"
+    PHP_DEFAULT="/opt/remi/php${PHP_REQUIRED//./}"
+    if ! tr '|' '\n' <<<"$PHP_AVAILABLE" | grep -qxF "$PHP_DEFAULT"; then
+        warn "PHP $PHP_REQUIRED isn't available on $SSH_HOST"
+        PHP_DEFAULT=""
+    fi
+fi
+if [[ -z "$PHP_DEFAULT" ]]; then
+    PHP_DEFAULT=$(tr '|' '\n' <<<"$PHP_AVAILABLE" | grep -E '^/opt/remi/php[0-9]+$' | tail -1 || true)
+fi
+PHP_PATH=$(ask "PHP version path" "$PHP_DEFAULT")
 
 heading "1Password"
 OP_VAULT=$(ask_required "Vault")
