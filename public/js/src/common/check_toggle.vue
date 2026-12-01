@@ -6,6 +6,7 @@
             :aria-label="label"
             :aria-busy="saving"
             :title="label"
+            v-bind="$attrs"
             @click="clicked">
         <AdminIconCheck :active="checked" :class="{ 'animate-pulse': saving }" />
         <span v-if="checkedText || uncheckedText">{{ saving ? 'Saving…' : text }}</span>
@@ -24,6 +25,9 @@
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import { logError } from '@/common/lib';
 import ConfirmModal from '@/common/confirm_modal.vue';
+
+// the modal's a second root, so attributes (eg a list's class) go on the button
+defineOptions({ inheritAttrs: false });
 
 const checked = defineModel('checked', {
     type: Boolean,
