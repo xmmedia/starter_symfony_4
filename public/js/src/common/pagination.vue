@@ -154,7 +154,12 @@ const props = defineProps({
 
 const isRouterMode = computed(() => !!props.routeName);
 
-const linkClasses = 'w-12 p-1 hover:bg-blue-100 rounded text-center no-underline ' + props.linkClasses;
+// buttons (without a route) get the links' colours, at the links' weight
+const linkClasses = computed(() => [
+    'w-12 p-1 hover:bg-blue-100 rounded text-center no-underline',
+    isRouterMode.value ? null : 'button-link font-normal',
+    props.linkClasses,
+]);
 const spanClasses = 'w-12 p-1 rounded text-gray-400 ' + props.disabledClasses;
 
 const current = computed(() => {
