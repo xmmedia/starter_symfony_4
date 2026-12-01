@@ -16,6 +16,8 @@
             <template #url><slot name="url" /></template>
             <template #email><slot name="email" /></template>
             <template #valid><slot name="valid" /></template>
+            <template #unique><slot name="unique" /></template>
+            <template #alpha><slot name="alpha" /></template>
         </FieldError>
 
         <div :class="inputWrapperClasses">
