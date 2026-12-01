@@ -105,6 +105,14 @@
 .multiselect__option--group.multiselect__option--highlight::after {
     @apply bg-gray-700 text-white;
 }
+/* a group that can't be selected is a heading. vue-multiselect marks it disabled & greys its text with !important,
+   which a later layer can't override, so the text's coloured on its span */
+.multiselect__option--group.multiselect__option--disabled {
+    @apply py-1 text-xs font-semibold uppercase tracking-wider cursor-default;
+}
+.multiselect__option--group.multiselect__option--disabled > span {
+    @apply text-gray-700;
+}
 
 .multiselect__spinner {
     @apply inset-y-px w-9 h-auto bg-gray-100;
