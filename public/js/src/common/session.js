@@ -1,15 +1,21 @@
-import { ref } from 'vue';
 import { ApolloLink, Observable } from '@apollo/client/core';
 import { GraphQlErrorCodes } from '@/common/lib';
 import { MaintenanceError, maintenanceDetails, startMaintenance } from '@/common/maintenance';
 
+// called when a request is held because they're signed out (session_expired.vue)
+const signedOutListeners = new Set();
+
 /**
- * Set when the user is found to be signed out, such as after signing out in another window
- * or their session ending. session_expired.vue shows a modal while it's set.
+ * Calls the listener each time a request is held because the user is signed out,
+ * such as after signing out in another window or their session ending.
+ *
+ * @returns {function} removes the listener
  */
-export const sessionExpired = ref(false);
-// the modal can be dismissed (a second Escape can't be prevented), so it's reopened on the next held request
-export const sessionModalOpen = ref(false);
+export const onSignedOut = (listener) => {
+    signedOutListeners.add(listener);
+
+    return () => signedOutListeners.delete(listener);
+};
 
 // the app's root store (admin or user), which holds the signed in user
 let rootStore = null;
@@ -73,11 +79,6 @@ export const fetchSessionInfo = async (method = 'GET') => {
 
 export const extendSession = () => fetchSessionInfo('POST');
 
-export const expireSession = () => {
-    sessionExpired.value = true;
-    sessionModalOpen.value = true;
-};
-
 /**
  * Holds any request that's rejected because the user is signed out, instead of passing the error
  * on to the component, & opens the session expired modal. The request is re-sent once they sign
@@ -102,7 +103,7 @@ export const sessionLink = new ApolloLink((operation, forward) => new Observable
 
                 held = true;
                 heldRequests.add(send);
-                expireSession();
+                signedOutListeners.forEach((listener) => listener());
             },
             error: (error) => observer.error(error),
             complete: () => {
@@ -121,10 +122,10 @@ export const sessionLink = new ApolloLink((operation, forward) => new Observable
     };
 }));
 
+/**
+ * Re-sends the requests held while they were signed out.
+ */
 export const resumeSession = () => {
-    sessionExpired.value = false;
-    sessionModalOpen.value = false;
-
     const requests = [ ...heldRequests ];
     heldRequests.clear();
     requests.forEach((send) => send());

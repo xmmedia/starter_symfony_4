@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Session expiry state machine (Dec 2026)
+
+- `common/session.js` no longer exports `sessionExpired`, `sessionModalOpen` or `expireSession()`: the state's in
+  `common/session_machine.js`. Code that read them listens with `onSignedOut()` instead. Take `session.js`,
+  `session_machine.js` & `session_expired.vue` together, along with any changes the project made to the old component
+
 ## Filter fields (`7f18535ba`, Dec 2026)
 
 - The starter only switched its own filter forms: switch the text fields in the project's own (each list's
