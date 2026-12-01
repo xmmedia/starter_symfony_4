@@ -8,7 +8,7 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
-## Session expiry state machine (Dec 2026)
+## Session expiry state machine (`f46bc54bf`, Dec 2026)
 
 - `common/session.js` no longer exports `sessionExpired`, `sessionModalOpen` or `expireSession()`: the state's in
   `common/session_machine.js`. Code that read them listens with `onSignedOut()` instead. Take `session.js`,
