@@ -439,6 +439,8 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
 - A check that saves when it's clicked is `common/check_toggle.vue` (`v-model:checked`, a `save` function, optional
   `confirm` modal text, per direction). Wrap it once per use (eg a record's activate/deactivate, with its mutation &
   confirmation) so the list & view share it
+- A text field in a list's filters is `FieldFilter` (`common/field_filter.vue`): `FieldInput` with the modal's ×
+  inside it to clear it (to `null`), shown once it has a value
 - To ask before an action, use `common/confirm_modal.vue` (`AdminDelete` & `CheckToggle` do). Set `critical` for a
   scary one (a delete, revoke…): a red button & Cancel focused, so Enter cancels. Focus moved by code needs
   `focus({ focusVisible: true })`, or the ring doesn't show after a click

@@ -1,7 +1,7 @@
 <template>
     <form class="form-wrap w-full max-w-5xl" method="post" @submit.prevent>
         <div class="flex flex-col md:flex-row gap-x-8">
-            <FieldInput v-model="filters.q" class="grow" autocomplete="off">Search</FieldInput>
+            <FieldFilter v-model="filters.q" class="grow">Search</FieldFilter>
             <FieldRadios v-model="filters.role" :values="roles" :pills="true">Role</FieldRadios>
             <FieldRadios v-model="filters.accountStatus"
                          :values="accountStatuses"
@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import FieldInput from '@/common/field_input.vue';
+import FieldFilter from '@/common/field_filter.vue';
 import FieldRadios from '@/common/field_radios.vue';
 
 defineEmits([ 'reset' ]);

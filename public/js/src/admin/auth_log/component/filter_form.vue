@@ -17,9 +17,9 @@
                        autocomplete="off"
                        class="w-56 max-w-full" />
             </div>
-            <FieldInput v-model="filters.q" placeholder="Search by email…" autocomplete="off">
+            <FieldFilter v-model="filters.q" placeholder="Search by email…">
                 Email
-            </FieldInput>
+            </FieldFilter>
             <FieldRadios v-model="filters.eventType" :values="filterValues" :pills="true">
                 Type
             </FieldRadios>
@@ -36,7 +36,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue';
 import Flatpickr from 'flatpickr';
 import { createId } from '@paralleldrive/cuid2';
-import FieldInput from '@/common/field_input.vue';
+import FieldFilter from '@/common/field_filter.vue';
 import FieldRadios from '@/common/field_radios.vue';
 import FieldSelect from '@/common/field_select.vue';
 

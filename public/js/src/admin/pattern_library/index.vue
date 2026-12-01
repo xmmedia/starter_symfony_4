@@ -144,6 +144,7 @@
                 </div>
 
                 <FieldInput v-model="textValue">Text field component</FieldInput>
+                <FieldFilter v-model="filterValue">Filter field component</FieldFilter>
                 <FieldEmail v-model="emailValue">Email field component</FieldEmail>
                 <FieldTextarea v-model="textareaValue">Textarea field component</FieldTextarea>
 
@@ -1163,6 +1164,7 @@ import { onMounted, ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import VueMultiselect from 'vue-multiselect';
 import FlatPickr from 'vue-flatpickr-component';
+import FieldFilter from '@/common/field_filter.vue';
 import FieldInput from '@/common/field_input.vue';
 import FieldEmail from '@/common/field_email.vue';
 import FieldTextarea from '@/common/field_textarea.vue';
@@ -1232,6 +1234,7 @@ const radiosPillsValues = [
 ];
 
 const textValue = ref();
+const filterValue = ref();
 const emailValue = ref();
 const textareaValue = ref();
 const fileValue = ref(null);

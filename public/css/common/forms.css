@@ -184,6 +184,12 @@ select {
     @apply absolute block top-0 right-0 size-6 mr-2 ring-offset-gray-100 text-gray-600 hover:text-gray-800;
 }
 
+/* the × that closes a modal */
+.field-button-clear {
+    @apply absolute top-1/2 right-2 -translate-y-1/2 pb-1 ring-offset-gray-100;
+    @apply no-underline text-2xl leading-[0.5] text-gray-600 hover:text-gray-800;
+}
+
 .field-button-email_suggestion {
     @apply mx-2 ring-offset-2 ring-offset-emerald-900/10 underline text-white hover:text-gray-200;
 }
