@@ -3,7 +3,8 @@
                 v-model="value"
                 autocomplete="off"
                 input-classes="pr-8"
-                input-wrapper-classes="relative flex items-center gap-x-2">
+                input-wrapper-classes="relative flex items-center gap-x-2"
+                @keydown.esc="escape">
         <!-- the suffix is the clear button -->
         <template v-for="name in passedSlots" #[name]="slotProps">
             <slot :name="name" v-bind="slotProps || {}" />
@@ -38,5 +39,16 @@ const hasValue = computed(() => null !== value.value && '' !== value.value);
 const clear = () => {
     value.value = null;
     field.value.input.focus({ focusVisible: true });
+};
+
+// like a native search field; when it's empty, Escape does what it would (eg closes a modal)
+const escape = (event) => {
+    if (!hasValue.value) {
+        return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    clear();
 };
 </script>
