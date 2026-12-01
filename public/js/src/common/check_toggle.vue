@@ -2,10 +2,11 @@
     <button ref="button"
             type="button"
             class="flex items-center gap-x-2 w-fit text-left disabled:cursor-wait"
-            :disabled="saving"
-            :aria-label="label"
+            :class="{ 'disabled:cursor-not-allowed': disabledReason && !saving }"
+            :disabled="saving || !!disabledReason"
+            :aria-label="disabledReason || label"
             :aria-busy="saving"
-            :title="label"
+            :title="disabledReason || label"
             v-bind="$attrs"
             @click="clicked">
         <AdminIconCheck :active="checked" :class="{ 'animate-pulse': saving }" />
@@ -75,9 +76,15 @@ const props = defineProps({
         type: [ Boolean, Function ],
         default: false,
     },
+    /** Shown when saving fails: a string, or `(error) => string`, given what `save` threw. */
     errorMessage: {
-        type: String,
+        type: [ String, Function ],
         default: 'There was a problem saving the change. Please try again later.',
+    },
+    /** Why it can't be changed: the button's disabled, with this as its tooltip. Null when it can be. */
+    disabledReason: {
+        type: String,
+        default: null,
     },
 });
 
@@ -135,7 +142,7 @@ const toggle = async () => {
         checked.value = newChecked;
     } catch (e) {
         logError(e);
-        alert(props.errorMessage);
+        alert('function' === typeof props.errorMessage ? props.errorMessage(e) : props.errorMessage);
     } finally {
         saving.value = false;
     }
