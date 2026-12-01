@@ -104,6 +104,15 @@ const backdropClicked = () => {
     }
 };
 
+// eg to open it again when it's closed by a second Escape
+const open = () => {
+    if (!dialog.value.open) {
+        dialog.value.showModal();
+    }
+};
+
+defineExpose({ open });
+
 const closed = () => {
     setTimeout(() => {
         emit('closed');
