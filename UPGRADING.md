@@ -8,6 +8,11 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Filter fields (`7f18535ba`, Dec 2026)
+
+- The starter only switched its own filter forms: switch the text fields in the project's own (each list's
+  `filter_form.vue`, & any search in a modal) from `FieldInput` to `FieldFilter`, dropping `autocomplete="off"`
+
 ## Deploy SSH connection (`c263cd8b3`, Nov 2026)
 
 - `bin/ci_ssh_connect` replaces `ssh_retry` & `ssh-agent`: the key is now a file, so anything that relied on the agent
