@@ -1,5 +1,5 @@
 <template>
-    <div class="record_list-wrap-wrap">
+    <div class="record_list-wrap-wrap" :class="{ 'record_list-wrap-wrap-sticky': stickyHeadings }">
         <div v-if="selectable" class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-4">
             <div class="flex items-center">
                 <!-- the same width as the select column, so the checkbox lines up with the rows' -->
@@ -31,7 +31,8 @@
                     <tr v-for="(item, i) in items"
                         :key="i"
                         class="record_list-item"
-                        :class="itemClasses(item)">
+                        :class="itemClasses(item)"
+                        @dblclick="rowDoubleClicked(item, $event)">
                         <td v-if="selectable"
                             class="record_list-col text-center cursor-pointer"
                             @mousedown="preventShiftSelect"
@@ -42,7 +43,9 @@
                                    :aria-label="selectLabel(item)">
                         </td>
                         <template v-for="(heading, j) in headings" :key="i + '-' + j">
-                            <td :class="cellClassFunction(item, j)" class="record_list-col">
+                            <td :class="cellClassFunction(item, j)"
+                                class="record_list-col"
+                                @click="emit('cell-click', item, j, $event)">
                                 <slot :name="`col${j + 1}`" :item="item" :item-key="i" :cell-key="j" />
                             </td>
                         </template>
@@ -56,7 +59,8 @@
                 <li v-for="(item, i) in items"
                     :key="i"
                     class="record_list-item"
-                    :class="itemClasses(item)">
+                    :class="itemClasses(item)"
+                    @dblclick="rowDoubleClicked(item, $event)">
                     <div v-if="selectable"
                          class="record_list-col flex items-center gap-x-2 cursor-pointer"
                          @mousedown="preventShiftSelect"
@@ -67,7 +71,9 @@
                         <span aria-hidden="true">Select</span>
                     </div>
                     <template v-for="(heading, j) in headings" :key="i + '-' + j">
-                        <div :class="cellClassFunction(item, j)" class="record_list-col">
+                        <div :class="cellClassFunction(item, j)"
+                             class="record_list-col"
+                             @click="emit('cell-click', item, j, $event)">
                             <div v-if="heading" class="record_list-mobile_heading">{{ heading }}</div>
                             <slot :name="`col${j + 1}`" :item="item" :item-key="i" :cell-key="j" />
                         </div>
@@ -83,10 +89,30 @@ import { computed, watch, watchEffect } from 'vue';
 import { createId } from '@paralleldrive/cuid2';
 
 /**
+ * cell-click: (item, cellIndex, event) when anywhere in a cell is clicked
+ * (not the select column, so the indexes match the headings)
+ * row-dblclick: (item, event) when a row's double-clicked, except on a link, button or field in it
+ */
+const emit = defineEmits([ 'cell-click', 'row-dblclick' ]);
+
+const rowDoubleClicked = (item, event) => {
+    if (event.target.closest('a, button, input, select, textarea, label, [popover]')) {
+        return;
+    }
+
+    // a double-click selects the word under it
+    window.getSelection()?.removeAllRanges();
+    emit('row-dblclick', item, event);
+};
+
+/**
  * The keys (itemKey) of the ticked items, when selectable.
  * Only listed items stay ticked, & none do when it's not selectable.
  */
-const selected = defineModel('selected', { type: Array, default: () => [] });
+const selected = defineModel('selected', {
+    type: Array,
+    default: () => [],
+});
 
 const props = defineProps({
     headings: {
@@ -142,6 +168,14 @@ const props = defineProps({
         default () {
             return 'Select';
         },
+    },
+    /**
+     * Keeps the headings at the top of the window as the page scrolls (on desktop, where they show). The list can't
+     * then scroll sideways, as the headings stick to the box that scrolls, so it's for lists that fit.
+     */
+    stickyHeadings: {
+        type: Boolean,
+        default: false,
     },
 });
 

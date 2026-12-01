@@ -4,6 +4,15 @@
     @apply overflow-x-auto;
 }
 
+/* the headings stay at the top of the window: a box that scrolls (even only sideways) would hold them instead */
+.record_list-wrap-wrap-sticky {
+    @apply overflow-x-visible;
+
+    .record_list-headers th {
+        @apply sticky top-0 z-10 bg-gray-300;
+    }
+}
+
 .record_list-wrap {
     @apply w-full pl-0 list-none border-t border-gray-300 md:border-t-0;
 }
@@ -69,8 +78,9 @@
         @apply md:mx-auto;
     }
 
-    /* adding block ensures icons vertically center if they are links or buttons */
-    a, button {
+    /* adding block ensures icons vertically center if they are links or buttons.
+       Only the cell's own: a link under the icon stays inline & centered */
+    > :is(a, button) {
         @apply block;
     }
 
