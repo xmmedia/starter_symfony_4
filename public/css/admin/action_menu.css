@@ -33,9 +33,10 @@
     }
 
     /* only while it's open as a menu, not when the items are shown inline on mobile (below)
-       the items are highlighted instead of getting the links' focus ring, which the menu's edge would clip */
+       the items are highlighted instead of getting the links' focus ring, which the menu's edge would clip
+       the same short fade for links & buttons: links' own transition is slower, & buttons don't have one */
     &:popover-open > :is(a, button) {
-        @apply block w-full px-4 py-2;
+        @apply block w-full px-4 py-2 transition-colors duration-200;
         @apply hover:bg-blue-100 focus-visible:bg-blue-100 disabled:bg-transparent;
         @apply rounded-none outline-hidden ring-0 font-normal no-underline;
         @apply hover:text-blue-700 focus-visible:text-blue-700 disabled:text-gray-500;
