@@ -230,14 +230,10 @@
                                     :disabled="true" />
                 </div>
 
-                <div class="field-wrap">
-                    <label for="pattern-library-date">Date picker</label>
-                    <FlatPickr id="pattern-library-date"
-                               v-model="dateValue"
-                               :config="dateConfig"
-                               placeholder="Select a date…"
-                               class="w-48" />
-                </div>
+                <FieldDate v-model="dateValue">
+                    Date picker
+                    <template #help>FieldDate. In a modal, it needs <code>in-modal</code>.</template>
+                </FieldDate>
                 <div class="field-wrap">
                     <label for="pattern-library-date-time">Date & time picker</label>
                     <FlatPickr id="pattern-library-date-time"
@@ -1144,6 +1140,7 @@
                         <option value="">Test 2</option>
                     </select>
                 </div>
+                <FieldDate v-model="dateModalValue" in-modal>Date picker</FieldDate>
                 <div class="field-wrap field-wrap-checkbox">
                     <input id="pattern-library-modal-checkbox" type="checkbox">
                     <label for="pattern-library-modal-checkbox">Checkbox label</label>
@@ -1164,6 +1161,7 @@ import { onMounted, ref } from 'vue';
 import { useHead } from '@unhead/vue';
 import VueMultiselect from 'vue-multiselect';
 import FlatPickr from 'vue-flatpickr-component';
+import FieldDate from '@/common/field_date.vue';
 import FieldFilter from '@/common/field_filter.vue';
 import FieldInput from '@/common/field_input.vue';
 import FieldEmail from '@/common/field_email.vue';
@@ -1250,7 +1248,7 @@ const multiselectMultipleValue = ref([ 'Option 2', 'Option 3' ]);
 const multiselectDisabledValue = ref('Option 1');
 
 const dateValue = ref(null);
-const dateConfig = { dateFormat: 'Y-m-d' };
+const dateModalValue = ref(null);
 const dateTimeValue = ref(null);
 const dateTimeConfig = { dateFormat: 'Y-m-d H:i', enableTime: true };
 const dateRangeValue = ref(null);

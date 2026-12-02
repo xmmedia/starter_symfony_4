@@ -21,6 +21,7 @@
 /* External library styles */
 @import "../../node_modules/vue-multiselect/dist/vue-multiselect.css" layer(vendor);
 @import '../../node_modules/flatpickr/dist/flatpickr.min.css' layer(vendor);
+@import "./common/flatpickr.css";
 
 /* Common styles */
 @import "./common/common.css";

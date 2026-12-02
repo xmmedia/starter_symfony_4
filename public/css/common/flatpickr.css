@@ -1,0 +1,7 @@
+/* With in-modal (field_date.vue), flatpickr's calendar has a static class, which Tailwind's static utility matches.
+   This is in the utilities layer, so it beats the utility & puts back flatpickr's position */
+@layer utilities {
+    .flatpickr-calendar.static {
+        @apply absolute;
+    }
+}
