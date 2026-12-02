@@ -18,7 +18,7 @@
 /* without anchor positioning, the popover is centred in the viewport
    (the browser's default margin: auto, which preflight's margin reset removes) */
 .action_menu-menu {
-    @apply min-w-40 m-auto py-1 bg-white border border-gray-300 rounded outline-hidden shadow-lg;
+    @apply min-w-40 m-auto overflow-hidden bg-white border border-gray-300 rounded outline-hidden shadow-lg;
 
     @supports (position-area: bottom) {
         position-area: bottom span-left;
