@@ -6,6 +6,10 @@
     > .record_list-wrap-wrap {
         @apply p-2;
     }
+    /* the count's margin is the space above the list */
+    > .record_list-record_count + .record_list-wrap-wrap {
+        @apply pt-0;
+    }
 }
 .record_view-item_group_wrap {
     @apply mt-4 border-t-2 border-gray-400;
