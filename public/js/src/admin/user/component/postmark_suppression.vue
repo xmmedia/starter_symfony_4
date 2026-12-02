@@ -25,7 +25,7 @@
             </div>
         </div>
         <div v-else class="flex items-center gap-x-2" title="The site can send emails to this email address.">
-            <AdminIcon icon="check" class="record_list-icon text-green-500" />
+            <AdminIconCheck :active="true" />
             <span>Email deliverable</span>
         </div>
     </template>

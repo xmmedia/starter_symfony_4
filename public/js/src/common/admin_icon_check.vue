@@ -1,7 +1,7 @@
 <template>
     <AdminIcon icon="check"
-               class="record_list-icon text-gray-500"
-               :class="{ 'text-green-600' : active }"
+               class="record_list-icon"
+               :class="active ? 'text-green-600' : 'text-gray-400'"
                width="20"
                height="20" />
 </template>

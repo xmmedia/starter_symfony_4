@@ -459,6 +459,9 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
 - State stores (Pinia): `public/js/src/admin/stores/`, `public/js/src/user/stores/`
 - Validators (Vuelidate): Files ending in `.validation.js`
 - State machines (XState): `public/js/src/common/state_machines.js`
+- A tick on a record list or view is `AdminIconCheck` (`common/admin_icon_check.vue`, global): green-600 when it's
+  checked, gray-400 when it isn't. In a list column where few rows are checked & the tick isn't clickable (eg a
+  default), show it only when it's checked, with `sr-only` text saying what it means
 - A check that saves when it's clicked is `common/check_toggle.vue` (`v-model:checked`, a `save` function, optional
   `confirm` modal text, per direction). Wrap it once per use (eg a record's activate/deactivate, with its mutation &
   confirmation) so the list & view share it
