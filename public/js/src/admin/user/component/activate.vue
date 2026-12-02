@@ -1,22 +1,5 @@
 <template>
-    <div>
-        <button v-if="state.matches('ready')"
-                class="button text-sm"
-                type="button"
-                @click="toggleActive">{{ activeButtonText }}</button>
-        <div v-if="state.matches('activating')" class="text-sm">
-            Activating…
-        </div>
-        <div v-if="state.matches('activated')" class="text-sm">
-            Activated
-        </div>
-        <div v-if="state.matches('deactivating')" class="text-sm">
-            Deactivating…
-        </div>
-        <div v-if="state.matches('deactivated')" class="text-sm">
-            Deactivated
-        </div>
-    </div>
+    <button type="button" data-keep-open @click="toggleActive">{{ label }}</button>
 </template>
 
 <script setup>
@@ -76,7 +59,19 @@ const stateMachine = createMachine({
 });
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
-const activeButtonText = computed(() => props.active ? 'Deactivate User' : 'Activate User');
+const labels = {
+    activating: 'Activating…',
+    activated: 'Activated',
+    deactivating: 'Deactivating…',
+    deactivated: 'Deactivated',
+};
+const label = computed(() => {
+    if (state.value.matches('ready')) {
+        return props.active ? 'Deactivate User' : 'Activate User';
+    }
+
+    return labels[state.value.value];
+});
 
 const toggleActive = async () => {
     if (!state.value.matches('ready')) {

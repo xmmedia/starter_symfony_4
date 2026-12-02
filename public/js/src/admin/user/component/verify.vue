@@ -1,19 +1,12 @@
 <template>
-    <div>
-        <button v-if="state.matches('ready') && !verified && active"
-                class="button text-sm"
-                type="button"
-                @click="verify">Manually Verify User</button>
-        <div v-if="state.matches('verifying')" class="text-sm">
-            Verifying…
-        </div>
-        <div v-if="state.matches('verified')" class="text-sm">
-            Verified
-        </div>
-    </div>
+    <button v-if="(!verified && active) || !state.matches('ready')"
+            type="button"
+            data-keep-open
+            @click="verify">{{ label }}</button>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { AdminUserVerifyMutation } from '@/admin/queries/user.mutation.graphql';
@@ -60,6 +53,13 @@ const stateMachine = createMachine({
     },
 });
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
+
+const labels = {
+    ready: 'Manually Verify User',
+    verifying: 'Verifying…',
+    verified: 'Verified',
+};
+const label = computed(() => labels[state.value.value]);
 
 const verify = async () => {
     if (!state.value.matches('ready')) {

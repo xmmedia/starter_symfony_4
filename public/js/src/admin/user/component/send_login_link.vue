@@ -1,19 +1,9 @@
 <template>
-    <div>
-        <button v-if="state.matches('ready')"
-                class="button text-sm"
-                type="button"
-                @click="sendReset">Send Login Link</button>
-        <div v-if="state.matches('sending')" class="text-sm">
-            Sending…
-        </div>
-        <div v-if="state.matches('sent')" class="text-sm">
-            Sent
-        </div>
-    </div>
+    <button type="button" data-keep-open @click="sendReset">{{ label }}</button>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useMutation } from '@vue/apollo-composable';
@@ -50,6 +40,13 @@ const stateMachine = createMachine({
     },
 });
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
+
+const labels = {
+    ready: 'Send Login Link',
+    sending: 'Sending Login Link…',
+    sent: 'Login Link Sent',
+};
+const label = computed(() => labels[state.value.value]);
 
 const sendReset = async () => {
     if (!state.value.matches('ready')) {

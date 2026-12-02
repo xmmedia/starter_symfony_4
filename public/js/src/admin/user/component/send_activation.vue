@@ -1,19 +1,9 @@
 <template>
-    <div>
-        <button v-if="state.matches('ready')"
-                class="button text-sm"
-                type="button"
-                @click="sendActivation">Resend Activation Email</button>
-        <div v-if="state.matches('sending')" class="text-sm">
-            Sending…
-        </div>
-        <div v-if="state.matches('sent')" class="text-sm">
-            Sent
-        </div>
-    </div>
+    <button type="button" data-keep-open @click="sendActivation">{{ label }}</button>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useMutation } from '@vue/apollo-composable';
@@ -51,6 +41,13 @@ const stateMachine = createMachine({
 });
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
+const labels = {
+    ready: 'Resend Activation Email',
+    sending: 'Sending Activation Email…',
+    sent: 'Activation Email Sent',
+};
+const label = computed(() => labels[state.value.value]);
+
 const sendActivation = async () => {
     if (!state.value.matches('ready')) {
         return;
@@ -72,7 +69,8 @@ const sendActivation = async () => {
 
     } catch (e) {
         if (GraphQlErrorCodes.TOO_MANY_REQUESTS === getGraphQlErrorCode(e)) {
-            alert('Too many activation links have been sent. Only 1 link can be sent every hour. Please try again later.');
+            alert('Too many activation links have been sent. Only 1 link can be sent every hour. '
+                + 'Please try again later.');
             sendEvent({ type: 'ERROR' });
 
             return;

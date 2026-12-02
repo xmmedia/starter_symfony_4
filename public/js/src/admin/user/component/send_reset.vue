@@ -1,19 +1,9 @@
 <template>
-    <div>
-        <button v-if="state.matches('ready')"
-                class="button text-sm"
-                type="button"
-                @click="sendReset">Send Password Reset</button>
-        <div v-if="state.matches('sending')" class="text-sm">
-            Sending…
-        </div>
-        <div v-if="state.matches('sent')" class="text-sm">
-            Sent
-        </div>
-    </div>
+    <button type="button" data-keep-open @click="sendReset">{{ label }}</button>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useMutation } from '@vue/apollo-composable';
@@ -51,6 +41,13 @@ const stateMachine = createMachine({
 });
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
+const labels = {
+    ready: 'Send Password Reset',
+    sending: 'Sending Password Reset…',
+    sent: 'Password Reset Sent',
+};
+const label = computed(() => labels[state.value.value]);
+
 const sendReset = async () => {
     if (!state.value.matches('ready')) {
         return;
@@ -72,7 +69,8 @@ const sendReset = async () => {
 
     } catch (e) {
         if (GraphQlErrorCodes.TOO_MANY_REQUESTS === getGraphQlErrorCode(e)) {
-            alert('Too many password requests have been sent. Only 1 password reset can be requested every hour. Please try again later.');
+            alert('Too many password requests have been sent. Only 1 password reset can be requested every hour. '
+                + 'Please try again later.');
             sendEvent({ type: 'ERROR' });
 
             return;

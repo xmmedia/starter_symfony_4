@@ -1,5 +1,5 @@
 <template>
-    <a :href="href" class="button text-sm">Impersonate User</a>
+    <a :href="href">Impersonate User</a>
 </template>
 
 <script setup>

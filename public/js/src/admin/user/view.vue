@@ -1,5 +1,23 @@
 <template>
     <Teleport to="#header-actions">
+        <ActionMenu v-if="state.matches('loaded') && hasMenuActions"
+                    class="action_menu-header"
+                    label="More user actions">
+            <SendLoginLink v-if="canEdit && user.active && user.verified" :user-id="userId" />
+            <SendActivation v-if="canEdit && user.active && !user.verified" :user-id="userId" />
+            <SendReset v-if="canEdit && user.active" :user-id="userId" />
+            <Verify v-if="canEdit && !user.verified"
+                    :user-id="userId"
+                    :active="user.active"
+                    :verified="user.verified"
+                    @verified="user.verified = true" />
+            <Activate v-if="canEdit"
+                      :user-id="userId"
+                      :active="user.active"
+                      @activated="user.active = true"
+                      @deactivated="user.active = false" />
+            <Impersonate v-if="canImpersonate" :user-email="user.email" />
+        </ActionMenu>
         <RouterLink v-if="state.matches('loaded') && rootStore.canEditUser(user)"
                     :to="{ name: 'admin-user-edit', params: { userId: props.userId } }"
                     class="header-action header-action-main">Edit User</RouterLink>
@@ -99,27 +117,10 @@
                 </div>
             </div>
 
-            <div class="record_view-actions">
-                <Activate v-if="canEdit"
-                          :user-id="userId"
-                          :active="user.active"
-                          @activated="user.active = true"
-                          @deactivated="user.active = false" />
-                <Verify v-if="canEdit && !user.verified"
-                        :user-id="userId"
-                        :active="user.active"
-                        :verified="user.verified"
-                        @verified="user.verified = true" />
-                <SendActivation v-if="canEdit && user.active && !user.verified" :user-id="userId" />
-                <SendLoginLink v-if="canEdit && user.active && user.verified" :user-id="userId" />
-                <SendReset v-if="canEdit && user.active" :user-id="userId" />
-                <Impersonate v-if="user.active && user.verified
-                                 && !isImpersonating
-                                 && rootStore.hasRole('ROLE_SUPER_ADMIN')
-                                 && user.userId !== rootStore.user.userId"
-                             :user-email="user.email" />
+            <AuthLog :user-id="props.userId" />
 
-                <AdminDelete v-if="canEdit" record-desc="user" @delete="deleteUser">
+            <div v-if="canEdit" class="record_view-actions">
+                <AdminDelete record-desc="user" @delete="deleteUser">
                     <template #button="{ open }">
                         <button ref="link"
                                 class="button button-critical text-sm"
@@ -130,8 +131,6 @@
                     </template>
                 </AdminDelete>
             </div>
-
-            <AuthLog :user-id="props.userId" />
         </template>
     </template>
 </template>
@@ -203,6 +202,11 @@ const showView = computed(
 
 const isImpersonating = computed(() => rootStore.user?.isImpersonating ?? false);
 const canEdit = computed(() => rootStore.canEditUser(user.value));
+const canImpersonate = computed(() => user.value.active && user.value.verified
+    && !isImpersonating.value
+    && rootStore.hasRole('ROLE_SUPER_ADMIN')
+    && user.value.userId !== rootStore.user.userId);
+const hasMenuActions = computed(() => canEdit.value || canImpersonate.value);
 
 const deleteUser = async () => {
     sendEvent({ type: 'DELETE' });
