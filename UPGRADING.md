@@ -19,6 +19,14 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   types: type them the way the starter's files are, rather than adding a baseline. Models made with `make:model`
   before `xm/symfony-bundle` 2.2.3 need the same types the templates now add. Update the bundle to 2.2.3+ so new
   models are generated with them
+- `#[ArrayShape]` doesn't say a value can be null, so a mutation returning `find()`/`findRefreshed()` in one becomes
+  `array{client: Client}`, which level 6 accepts. Add `|null` (`array{client: Client|null}`): a one-off level 8 run
+  on `src/GraphQl` lists every one as a `return.type` error
+- Entity getters typed `array|Collection` need the array side typed for level 6, but Rector
+  (`CompleteReturnDocblockFromToManyRector`) narrows the docblock back to `Collection`. The property's always a
+  `Collection`, so make the native return type `Collection` & have test mocks return an `ArrayCollection`
+- A test that only asserts a mutation's result has its key (`assertArrayHasKey('client', $result)`) is always true once
+  the return's typed (`method.alreadyNarrowedType`). Assert the finder's mock is returned instead of removing it
 
 ## Twig form theme (`8525c1668`, Dec 2026)
 
@@ -30,6 +38,13 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - Nothing has used it since the prooph service bus was removed in 2018. `xm/symfony-bundle` required it until 2.2.2,
   so update the bundle too, or `composer remove` leaves it (& `prooph/service-bus`) installed. Restore
   `config/bundles.php` after: Flex rewrites it
+
+## phpunit-bridge 8.2 recipe (`8585fc22e`, Dec 2026)
+
+- `DebugClassLoaderIssueTriggerResolver` can fail a project's suite on a deprecation in vendor code, when the method's
+  from a built-in interface: PHPUnit can't tell it's indirect, eg Postmark's `PostmarkAttachment::jsonSerialize()`
+  (`JsonSerializable`) once an email's sent with an attachment. A PHPUnit baseline hides every vendor deprecation, so
+  leave the resolver out until there's a way to ignore just that message
 
 ## Date fields (`c77b1dc66`, Dec 2026)
 
