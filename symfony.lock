@@ -122,9 +122,6 @@
     "hamcrest/hamcrest-php": {
         "version": "v2.0.0"
     },
-    "jetbrains/phpstorm-attributes": {
-        "version": "1.0"
-    },
     "knplabs/knp-components": {
         "version": "v1.3.10"
     },

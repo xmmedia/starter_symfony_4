@@ -68,7 +68,6 @@
         "ergebnis/composer-normalize": "^2.43",
         "fakerphp/faker": "^1.8",
         "friendsofphp/php-cs-fixer": "^3.0",
-        "jetbrains/phpstorm-attributes": "^1.0",
         "matesofmate/phpstan-extension": "^0.7.2",
         "matesofmate/phpunit-extension": "^0.7.2",
         "mockery/mockery": "^1.2",
