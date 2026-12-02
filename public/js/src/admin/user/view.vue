@@ -108,7 +108,7 @@
                 </div>
             </div>
 
-            <AuthLog :user-id="props.userId" />
+            <AuthLog :user-id="props.userId" :email="user.email" />
 
             <div v-if="canEdit" class="record_view-actions">
                 <AdminDelete record-desc="user" @delete="deleteUser">

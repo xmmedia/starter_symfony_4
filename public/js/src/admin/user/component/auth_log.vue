@@ -2,6 +2,9 @@
     <div class="record_view-item_wrap max-w-6xl mt-16">
         <div class="record_view-header_wrap">
             <h3 class="m-0">Authentication History</h3>
+            <div class="record_view-header_actions">
+                <RouterLink :to="authLogRoute">View in Authentication Log</RouterLink>
+            </div>
         </div>
         <LoadingSpinner v-if="state.matches('loading')">
             Loading authentication history…
@@ -94,6 +97,10 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    email: {
+        type: String,
+        required: true,
+    },
 });
 
 const stateMachine = createMachine(stateMachineConfig);
@@ -124,6 +131,12 @@ onError((error) => {
     logError(error);
     sendEvent({ type: 'ERROR' });
 });
+
+// all time & every event type, so filters left from the last visit don't hide any
+const authLogRoute = computed(() => ({
+    name:  'admin-auth-log',
+    query: { filters: { q: props.email, dateRange: 'ALL', eventType: 'ALL' } },
+}));
 
 const userViewRoute = (user) => ({ name: 'admin-user-view', params: { userId: user.userId } });
 </script>
