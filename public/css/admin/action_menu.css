@@ -2,6 +2,8 @@
    where middle drops it a couple of pixels */
 .action_menu {
     @apply inline-block align-top;
+    /* half the button's width, where the menu's arrow points */
+    --action-menu-arrow: 1rem;
 }
 
 /* one line tall, so rows with a menu aren't taller than rows with only links */
@@ -16,16 +18,40 @@
 }
 
 /* without anchor positioning, the popover is centred in the viewport
-   (the browser's default margin: auto, which preflight's margin reset removes) */
+   (the browser's default margin: auto, which preflight's margin reset removes)
+   overflow-visible (not the popover's auto, or hidden) so the arrow isn't clipped: the first & last items are rounded
+   instead (below) */
 .action_menu-menu {
-    @apply min-w-40 m-auto overflow-hidden bg-white border border-gray-300 rounded outline-hidden shadow-lg;
+    @apply min-w-40 m-auto overflow-visible bg-white border border-gray-300 rounded outline-hidden shadow-lg;
 
     @supports (position-area: bottom) {
         position-area: bottom span-left;
         position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
         inset: auto;
-        /* right against the button, so in a list it doesn't look like it's in the next row */
-        @apply m-0;
+        /* only the arrow's height from the button, so in a list it doesn't look like it's in the next row
+           the fallbacks flip the margin with the menu */
+        @apply m-0 mt-2;
+
+        /* the arrow, on the item next to it, so it takes the item's highlight as it fades: a square turned 45° with
+           only the half outside the menu showing. The menu lines up with the button's right edge, so it's half the
+           button's width in from there, less half its own & the border (anchor() doesn't resolve in a popover's child)
+           ::before at the top (on the first item), & ::after at the bottom (on the last) for when the menu flips */
+        &:popover-open {
+            > :first-child::before, > :last-child::after {
+                @apply absolute;
+                right: calc(var(--action-menu-arrow) - 0.375rem - 1px);
+                @apply size-3 bg-inherit border-t border-l border-gray-300;
+                clip-path: polygon(0 0, 100% 0, 0 100%);
+            }
+
+            > :first-child::before {
+                @apply -top-1.5 rotate-45 content-[''];
+            }
+
+            > :last-child::after {
+                @apply -bottom-1.5 rotate-225;
+            }
+        }
     }
 
     > :is(a, button) {
@@ -34,13 +60,33 @@
 
     /* only while it's open as a menu, not when the items are shown inline on mobile (below)
        the items are highlighted instead of getting the links' focus ring, which the menu's edge would clip
+       white, not transparent, for the arrow (above)
        the same short fade for links & buttons: links' own transition is slower, & buttons don't have one */
     &:popover-open > :is(a, button) {
-        @apply block w-full px-4 py-2 transition-colors duration-200;
-        @apply hover:bg-blue-100 focus-visible:bg-blue-100 disabled:bg-transparent;
-        @apply rounded-none outline-hidden ring-0 font-normal no-underline;
+        @apply block w-full px-4 py-2;
+        @apply bg-white hover:bg-blue-100 focus-visible:bg-blue-100 disabled:bg-white;
+        @apply rounded-none first:rounded-t-sm last:rounded-b-sm outline-hidden ring-0 font-normal no-underline;
         @apply hover:text-blue-700 focus-visible:text-blue-700 disabled:text-gray-500;
+        @apply transition-colors duration-200;
     }
+}
+
+/* when there isn't room, the menu flips (the data attributes are set in action_menu.vue): above the button, the arrow
+   moves to the bottom & points down, & to the right of it (lined up with its left edge), it's measured from the left */
+.action_menu-menu[data-flip-block]:popover-open {
+    > :first-child::before {
+        @apply content-none;
+    }
+
+    > :last-child::after {
+        @apply content-[''];
+    }
+}
+
+.action_menu-menu[data-flip-inline]:popover-open > :first-child::before,
+.action_menu-menu[data-flip-inline]:popover-open > :last-child::after {
+    @apply right-auto;
+    left: calc(var(--action-menu-arrow) - 0.375rem - 1px);
 }
 
 /* on mobile there's room, so the actions show inline with the others instead of in the menu
@@ -60,6 +106,7 @@
    before the header's other actions (header.css) */
 .action_menu-header {
     @apply order-first ml-4;
+    --action-menu-arrow: 1.375rem;
 
     /* the header buttons' size, without their border */
     .action_menu-button {

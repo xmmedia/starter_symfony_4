@@ -1,6 +1,7 @@
 <template>
     <div class="action_menu">
-        <button type="button"
+        <button ref="button"
+                type="button"
                 class="action_menu-button"
                 :popovertarget="menuId"
                 :style="{ anchorName }"
@@ -37,6 +38,7 @@ defineProps({
 
 const menuId = useId();
 const anchorName = `--${menuId}`;
+const button = useTemplateRef('button');
 const menu = useTemplateRef('menu');
 const openedByPointer = ref(false);
 
@@ -47,12 +49,28 @@ const toggled = (e) => {
         return;
     }
 
+    markFlips();
+
     // keyboard users start on the first item; with a mouse, focus the menu so the arrows still work
     if (openedByPointer.value) {
         menu.value.focus();
     } else {
         focusableItems()[0]?.focus();
     }
+};
+
+// which way the browser flipped the menu to fit (position-try-fallbacks), so the arrow can follow (action_menu.css)
+// @todo switch to container-type: anchored & @container anchored(fallback: …) once Lightning CSS can parse it
+//  (parcel-bundler/lightningcss#1218) & Firefox & Safari support it
+const markFlips = () => {
+    const buttonRect = button.value.getBoundingClientRect();
+    const menuRect = menu.value.getBoundingClientRect();
+
+    menu.value.toggleAttribute('data-flip-block', menuRect.top < buttonRect.top);
+    menu.value.toggleAttribute(
+        'data-flip-inline',
+        menuRect.left + menuRect.width / 2 > buttonRect.left + buttonRect.width / 2,
+    );
 };
 
 // an item with data-keep-open leaves the menu open, so it can show its progress (eg "Sending…")
