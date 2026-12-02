@@ -20,8 +20,6 @@ return new PhpCsFixer\Config()
     ->setRules([
         '@Symfony'                    => true,
         '@Symfony:risky'              => true,
-        '@PSR2'                       => true,
-        '@DoctrineAnnotation'         => true,
         // this will include all the rules for earlier PHP versions
         '@PHP8x5Migration'            => true,
         '@PHPUnit10x0Migration:risky' => true,

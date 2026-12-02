@@ -21,14 +21,10 @@ doctrine:
         naming_strategy:      doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping:         true
         validate_xml_mapping: true
-        identity_generation_preferences:
-            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         mappings:
             App:
-                type:      attribute
-                is_bundle: false
-                dir:       '%kernel.project_dir%/src/Entity'
-                prefix:    'App\Entity'
+                dir:    '%kernel.project_dir%/src/Entity'
+                prefix: 'App\Entity'
         dql:
             string_functions:
                 JSON_CONTAINS: Scienta\DoctrineJsonFunctions\Query\AST\Functions\Mysql\JsonContains
@@ -51,10 +47,8 @@ when@prod: &prod
     doctrine:
         orm:
             query_cache_driver:
-                type: pool
                 pool: doctrine.system_cache_pool
             result_cache_driver:
-                type: pool
                 pool: doctrine.result_cache_pool
 
     framework:
