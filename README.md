@@ -95,15 +95,16 @@ To do it by hand instead:
 `bin/provision_site` adds the Messenger & scheduler worker & log rotation jobs. To add them by hand, or any others, add them in
 SiteWorx (Cron), replacing `[site_base]` with the domain dir, where `current` is:
 
-  - Start a Messenger worker every 5 minutes, unless one's running (`flock`). The worker exits after an hour, or when
-    a deploy runs `messenger:stop-workers`, & the next run starts a new one:
+  - Start a Messenger worker every 2 minutes on production (`*/5` on staging), unless one's running (`flock`). It runs
+    for 30 seconds or 25 messages, so a problem can't run away, & the next run starts a new one:
     ```
-    */5 * * * * cd [site_base]/current && flock -n var/messenger.lock bin/console messenger:consume async --time-limit=3600 --memory-limit=128M --quiet 2>&1
+    */2 * * * * cd [site_base]/current && flock -n var/messenger.lock bin/console messenger:consume async --limit=25 --time-limit=30 --memory-limit=128M --quiet 2>&1
     ```
-  - Start a scheduler worker the same way, to run the scheduled jobs (`src/Schedule.php`). It's separate from the
-    Messenger worker, so a long job doesn't hold up the queue:
+  - Start a scheduler worker every 15 minutes, unless one's running, to run the scheduled jobs (`src/Schedule.php`).
+    It's separate from the Messenger worker, so a long job doesn't hold up the queue. It runs until it hits the memory
+    limit or a deploy runs `messenger:stop-workers`, & a job that came due before the next one starts is run then:
     ```
-    */5 * * * * cd [site_base]/current && flock -n var/scheduler.lock bin/console messenger:consume scheduler_default --time-limit=3600 --memory-limit=128M --quiet 2>&1
+    */15 * * * * cd [site_base]/current && flock -n var/scheduler.lock bin/console messenger:consume scheduler_default --memory-limit=128M --quiet 2>&1
     ```
   - Rotate the logs in `var/log/` (`config/packages/logrotate.conf`), every Monday at 3am. `var/` is shared between
     releases, so the state file is kept across deploys:

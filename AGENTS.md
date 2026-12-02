@@ -252,9 +252,13 @@ them & when they next run.
   `ScheduledJobLogListener` & `ScheduledJobLogHandler` do it (see the bundle's AGENTS.md), so a new job needs no
   config. The `scheduler` channel is kept out of `prod.log`, but a failed run is still logged by the worker
   (critical), so it reaches Sentry
+- Cron starts the `async` worker every 2 minutes on prod (every 5 on staging) for 30 seconds or 25 messages
+  (`--limit=25 --time-limit=30`), & the scheduler worker every 15 minutes with no time limit: it runs until the memory
+  limit or a deploy stops it
 - `var/log/messenger.log` shows the workers are running (the bundle's `WorkerLogListener`, the `worker` channel): each
-  worker's start & stop (with its transports) & each message it handles or fails. A worker restarts at least hourly,
-  so a gap of more than an hour means one isn't running. The cron lines keep `--quiet`: the log is written by the app
+  worker's start & stop (with its transports) & each message it handles or fails. No `async` start for more than a few
+  minutes means it isn't running. The scheduler worker only restarts after a deploy or the memory limit, so check its
+  jobs' logs or `pgrep -af scheduler_default` instead. The cron lines keep `--quiet`: the log is written by the app
 - A scheduled command can't be interactive: pass `-n` (or whatever skips its confirmation) & `--no-progress`
 
 ### Email templates
