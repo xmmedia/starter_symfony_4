@@ -48,7 +48,9 @@
                     </template>
                     <template #col3="{ item }">
                         {{ item.ipAddress }}
-                        <Copy :text="item.ipAddress" title="Copy IP address" />
+                        <Copy v-if="copyAuthLogIds.has(item.authLogId)"
+                              :text="item.ipAddress"
+                              title="Copy IP address" />
                     </template>
                     <template #col4="{ item }">
                         {{ item.parsedUserAgent?.summary ?? '–' }}
@@ -73,7 +75,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { view as stateMachineConfig } from '@/common/state_machines';
@@ -81,6 +83,7 @@ import { useQuery } from '@vue/apollo-composable';
 import { GetUserAuthLogsQuery } from '@/admin/queries/user.query.graphql';
 import { logError } from '@/common/lib';
 import EventTypeLabel from '@/admin/auth_log/component/event_type_label.vue';
+import { latestAuthLogIdsPerIp } from '@/admin/auth_log/latest_per_ip';
 import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Pagination from '@/common/pagination.vue';
@@ -99,6 +102,7 @@ const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 const authLogs = ref([]);
 const authLogsCount = ref(0);
 const offset = ref(0);
+const copyAuthLogIds = computed(() => latestAuthLogIdsPerIp(authLogs.value));
 const headings = [ 'Date/Time', 'Event', 'IP Address', 'User Agent', 'Error', '' ];
 
 const { onResult, onError } = useQuery(

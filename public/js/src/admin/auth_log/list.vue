@@ -59,7 +59,9 @@
                     </template>
                     <template #col4="{ item }">
                         {{ item.ipAddress }}
-                        <Copy :text="item.ipAddress" title="Copy IP address" />
+                        <Copy v-if="copyAuthLogIds.has(item.authLogId)"
+                              :text="item.ipAddress"
+                              title="Copy IP address" />
                     </template>
                     <template #col5="{ item }">
                         {{ item.parsedUserAgent?.summary ?? '–' }}
@@ -96,6 +98,7 @@ import { GetAuthLogsQuery, GetAuthLogsCountQuery } from '@/admin/queries/auth_lo
 import { logError } from '@/common/lib';
 import { useFiltersStore } from '@/admin/stores/filters';
 import EventTypeLabel from './component/event_type_label.vue';
+import { latestAuthLogIdsPerIp } from './latest_per_ip';
 import FilterForm from './component/filter_form.vue';
 import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
@@ -155,6 +158,7 @@ const filters = ref({
 });
 const offset = ref(+route.query.offset || 0);
 const authLogs = ref([]);
+const copyAuthLogIds = computed(() => latestAuthLogIdsPerIp(authLogs.value));
 const headings = [ 'Date/Time', 'Event', 'User', 'IP Address', 'User Agent', 'Error', '' ];
 
 const appliedFilters = computed(() => {
