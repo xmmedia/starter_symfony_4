@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5633dc8a95716fbaa7ebe98dd3a3c4a5",
+    "content-hash": "0d53ddb39b7bc63fee832bfd307661d0",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -3715,74 +3715,6 @@
             "published-time": "2025-04-21T18:21:53+00:00"
         },
         {
-            "name": "prooph/event-store-bus-bridge",
-            "version": "v3.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/prooph/event-store-bus-bridge.git",
-                "reference": "8df1c8ab6ea3ad9254117e40af827bdd8841c7e4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/prooph/event-store-bus-bridge/zipball/8df1c8ab6ea3ad9254117e40af827bdd8841c7e4",
-                "reference": "8df1c8ab6ea3ad9254117e40af827bdd8841c7e4",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.3 | ^8.0",
-                "prooph/common": "^4.2.1",
-                "prooph/event-store": "^7.3.1",
-                "prooph/service-bus": "^6.3"
-            },
-            "require-dev": {
-                "phpspec/prophecy": "^1.9",
-                "phpspec/prophecy-phpunit": "^2.0",
-                "phpunit/phpunit": "^9.3",
-                "prooph/bookdown-template": "^0.2.3",
-                "prooph/php-cs-fixer-config": "^0.4",
-                "psr/container": "^1.0",
-                "satooshi/php-coveralls": "^1.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.2-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Prooph\\EventStoreBusBridge\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Alexander Miertsch",
-                    "email": "kontakt@codeliner.ws"
-                },
-                {
-                    "name": "Sascha-Oliver Prolic",
-                    "email": "saschaprolic@googlemail.com"
-                }
-            ],
-            "description": "Marry CQRS with Event Sourcing",
-            "homepage": "http://getprooph.org/",
-            "keywords": [
-                "EventSourcing",
-                "cqrs",
-                "prooph"
-            ],
-            "support": {
-                "issues": "https://github.com/prooph/event-store-bus-bridge/issues",
-                "source": "https://github.com/prooph/event-store-bus-bridge/tree/v3.4.0"
-            },
-            "time": "2021-08-26T00:11:08+00:00",
-            "published-time": "2021-08-26T00:11:34+00:00"
-        },
-        {
             "name": "prooph/event-store-symfony-bundle",
             "version": "v0.12.0",
             "source": {
@@ -3979,81 +3911,6 @@
             },
             "time": "2025-06-18T10:51:01+00:00",
             "published-time": "2025-06-18T10:51:39+00:00"
-        },
-        {
-            "name": "prooph/service-bus",
-            "version": "v6.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/prooph/service-bus.git",
-                "reference": "8645e3a15d104843b5c8aeb5ce345b16be6279de"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/prooph/service-bus/zipball/8645e3a15d104843b5c8aeb5ce345b16be6279de",
-                "reference": "8645e3a15d104843b5c8aeb5ce345b16be6279de",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.3 | ^8.0",
-                "prooph/common": "^4.0.0"
-            },
-            "conflict": {
-                "sandrokeil/interop-config": "<2.0.1"
-            },
-            "require-dev": {
-                "phpspec/prophecy": "^1.9",
-                "phpspec/prophecy-phpunit": "^2.0",
-                "phpunit/phpunit": "^9.3",
-                "prooph/bookdown-template": "^0.2.3",
-                "prooph/php-cs-fixer-config": "^0.4",
-                "psr/container": "^1.0",
-                "react/promise": "^2.4.1",
-                "sandrokeil/interop-config": "^2.0.1",
-                "satooshi/php-coveralls": "^1.0"
-            },
-            "suggest": {
-                "prooph/event-store-bus-bridge": "Let the EventBus dispatch persisted DomainEvents",
-                "prooph/service-bus-zfc-rbac-bridge": "Use ZfcRbac as authorization service for route and finalize guard",
-                "psr/container": "^1.0 for usage of provided factories",
-                "react/promise": "^2.4.1 for usage with provided QueryBus",
-                "sandrokeil/interop-config": "For usage of provided factories",
-                "zendframework/zend-servicemanager": "Use Zend ServiceManager to lazy load your handlers and listeners"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Prooph\\ServiceBus\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Alexander Miertsch",
-                    "email": "kontakt@codeliner.ws"
-                },
-                {
-                    "name": "Sascha-Oliver Prolic",
-                    "email": "saschaprolic@googlemail.com"
-                }
-            ],
-            "description": "PHP Enterprise Service Bus Implementation supporting CQRS and DDD",
-            "homepage": "http://getprooph.org/",
-            "keywords": [
-                "cqrs",
-                "ddd",
-                "messaging",
-                "prooph"
-            ],
-            "support": {
-                "issues": "https://github.com/prooph/service-bus/issues",
-                "source": "https://github.com/prooph/service-bus/tree/v6.3.0"
-            },
-            "time": "2021-08-25T17:08:43+00:00",
-            "published-time": "2021-08-25T17:09:14+00:00"
         },
         {
             "name": "psr/cache",
@@ -12139,16 +11996,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.2.1",
+            "version": "v2.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "42ad924300a9a1fa01863f29d58f01440fec83fb"
+                "reference": "6b17b892c69a86596da1b3b682763f256599201e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/42ad924300a9a1fa01863f29d58f01440fec83fb",
-                "reference": "42ad924300a9a1fa01863f29d58f01440fec83fb",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/6b17b892c69a86596da1b3b682763f256599201e",
+                "reference": "6b17b892c69a86596da1b3b682763f256599201e",
                 "shasum": ""
             },
             "require": {
@@ -12165,7 +12022,6 @@
                 "odolbeau/phone-number-bundle": "^3.0 || ^4.0",
                 "overblog/graphql-bundle": "^0.15.0 || ^1.0",
                 "php": "^8.3 || ^8.4 || ^8.5",
-                "prooph/event-store-bus-bridge": "^3.3",
                 "prooph/event-store-symfony-bundle": "^0.10.0 || ^0.11.0 || ^0.12.0",
                 "prooph/pdo-event-store": "^1.15",
                 "ramsey/collection": "^2.0",
@@ -12237,10 +12093,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.1"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.2"
             },
-            "time": "2026-11-28T19:56:41+00:00",
-            "published-time": "2026-11-28T19:58:21+00:00"
+            "time": "2026-12-02T04:51:34+00:00",
+            "published-time": "2026-12-02T04:52:42+00:00"
         }
     ],
     "packages-dev": [

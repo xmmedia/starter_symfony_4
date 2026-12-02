@@ -13,6 +13,12 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - `twig.yaml` had `form_themes` under `globals`, so it was a Twig variable & `Form/fields.html.twig` was never used. A
   project with Symfony forms gets the theme once it's moved up a level: check those forms still render as intended
 
+## prooph/event-store-bus-bridge removed (Dec 2026)
+
+- Nothing has used it since the prooph service bus was removed in 2018. `xm/symfony-bundle` required it until 2.2.2,
+  so update the bundle too, or `composer remove` leaves it (& `prooph/service-bus`) installed. Restore
+  `config/bundles.php` after: Flex rewrites it
+
 ## Date fields (`c77b1dc66`, Dec 2026)
 
 - A flatpickr in a modal opens its calendar on the body, behind the dialog, so it can't be seen or clicked. Take

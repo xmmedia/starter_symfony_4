@@ -25,7 +25,6 @@
         "overblog/graphql-bundle": "^1.0",
         "pentatrion/vite-bundle": "^8.0",
         "phpoffice/phpspreadsheet": "^5.0",
-        "prooph/event-store-bus-bridge": "^3.3",
         "prooph/event-store-symfony-bundle": "^0.12",
         "prooph/pdo-event-store": "^1.15.0",
         "ramsey/uuid": "^4.0",
@@ -62,7 +61,7 @@
         "twig/extra-bundle": "^3.0",
         "twig/twig": "^3.5",
         "webmozart/assert": "^2.4",
-        "xm/symfony-bundle": "^2.0"
+        "xm/symfony-bundle": "^2.2"
     },
     "require-dev": {
         "ekino/phpstan-banned-code": "^3.0",

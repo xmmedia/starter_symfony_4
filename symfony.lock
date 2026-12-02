@@ -285,18 +285,6 @@
     "prooph/event-store": {
         "version": "v7.5.0"
     },
-    "prooph/event-store-bus-bridge": {
-        "version": "3.1",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "master",
-            "version": "3.1",
-            "ref": "10441066e3792c8590cedad7ab968fad6ee9cdb6"
-        },
-        "files": [
-            "config/packages/prooph_event_store_bus_bridge.yaml"
-        ]
-    },
     "prooph/event-store-symfony-bundle": {
         "version": "0.10",
         "recipe": {
@@ -320,9 +308,6 @@
         "files": [
             "config/packages/prooph_pdo_event_store.yaml"
         ]
-    },
-    "prooph/service-bus": {
-        "version": "v6.2.2"
     },
     "psr/cache": {
         "version": "1.0.1"
