@@ -71,6 +71,8 @@ security:
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
+            # @todo Symfony 8.2: CSRF protect it like logout (a POST-only path & enable_csrf),
+            # see SwitchUserCsrfFunctionalTest
             switch_user: true
 
     # Note: Only the *first* matching rule is applied
