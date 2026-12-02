@@ -34,7 +34,7 @@
                     Showing {{ users.length }} of {{ Number(userCount).toLocaleString() }}
                 </div>
 
-                <RecordList :headings="[ 'Username', 'Name', 'Account Status', 'Last Login (Count)', 'Role', '' ]"
+                <RecordList :headings="[ 'Username', 'Name', 'Account Status', 'Last Login', 'Role', '' ]"
                             :items="users"
                             :cell-classes="[ null, null, null, null, null, 'record_list-col-actions' ]">
                     <template #col1="{ item }">
@@ -49,11 +49,7 @@
                         <AccountStatus :user="item" />
                     </template>
                     <template #col4="{ item }">
-                        <template v-if="item.loginCount > 0">
-                            <LocalTime v-if="item.lastLogin" :datetime="item.lastLogin" />
-                            ({{ item.loginCount }})
-                        </template>
-                        <i v-else>Never logged in</i>
+                        <LastLogin :user="item" />
                     </template>
                     <template #col5="{ item }">
                         {{ rootStore.availableRoles[item.roles[0]] }}
@@ -90,6 +86,7 @@ import { useRoute, useRouter } from 'vue-router';
 import Pagination from '@/common/pagination.vue';
 import RecordList from '@/common/record_list.vue';
 import AccountStatus from './component/account_status.vue';
+import LastLogin from './component/last_login.vue';
 
 const router = useRouter();
 const route = useRoute();

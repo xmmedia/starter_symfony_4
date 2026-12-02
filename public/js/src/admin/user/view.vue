@@ -90,23 +90,14 @@
                     </div>
                 </div>
                 <div class="record_view-item">
-                    <div class="record_view-item_label">Last Login</div>
-                    <div class="record_view-item_value">
-                        <LocalTime v-if="user.loginCount > 0 && user.lastLogin" :datetime="user.lastLogin" />
-                        <i v-else>Never logged in</i>
-                    </div>
-                </div>
-                <div v-if="user.loginCount > 0" class="record_view-item">
-                    <div class="record_view-item_label">Login Count</div>
-                    <div class="record_view-item_value">
-                        {{ user.loginCount }}
-                    </div>
-                </div>
-                <div class="record_view-item">
                     <div class="record_view-item_label">System Role</div>
                     <div class="record_view-item_value">
                         {{ rootStore.availableRoles[user.roles[0]] }}
                     </div>
+                </div>
+                <div class="record_view-item">
+                    <div class="record_view-item_label">Last Login</div>
+                    <div class="record_view-item_value"><LastLogin :user="user" /></div>
                 </div>
                 <div class="record_view-item">
                     <div class="record_view-item_label">Request Login Link</div>
@@ -149,6 +140,7 @@ import { useHead } from '@unhead/vue';
 import Copy from '@/common/copy.vue';
 import ViewPhone from '@/common/view_phone.vue';
 import AccountStatus from './component/account_status.vue';
+import LastLogin from './component/last_login.vue';
 import PostmarkSuppression from './component/postmark_suppression.vue';
 import SendActivation from './component/send_activation.vue';
 import Activate from './component/activate.vue';
