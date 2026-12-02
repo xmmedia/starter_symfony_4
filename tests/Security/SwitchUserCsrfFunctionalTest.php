@@ -8,10 +8,10 @@ use App\Entity\User;
 use App\Model\User\Role;
 use App\Security\UserProvider;
 use App\Tests\UsesFaker;
+use Composer\InstalledVersions;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Xm\SymfonyBundle\Util\Json;
@@ -30,7 +30,7 @@ class SwitchUserCsrfFunctionalTest extends WebTestCase
     #[\Override]
     protected function setUp(): void
     {
-        if (Kernel::VERSION_ID < 80200) {
+        if (version_compare((string) InstalledVersions::getVersion('symfony/security-bundle'), '8.2', '<')) {
             $this->markTestSkipped('switch_user can only be CSRF protected from Symfony 8.2');
         }
 
