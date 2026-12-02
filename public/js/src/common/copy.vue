@@ -1,10 +1,13 @@
 <template>
-    <button :title="shown.title"
-            :aria-label="shown.title"
-            class="relative inline-flex top-0.5 ml-1"
-            :class="shown.classes"
-            type="button"
-            @click="send({ type: 'COPY', text })">
+    <!-- its own space before it, so the gap's the same after an element (where Vue drops the line break) as after
+         text (where it's kept & the two spaces collapse into one) -->
+    {{ ' ' }}<button v-bind="$attrs"
+                     :title="shown.title"
+                     :aria-label="shown.title"
+                     class="relative inline-flex top-0.5 ml-1"
+                     :class="shown.classes"
+                     type="button"
+                     @click="send({ type: 'COPY', text })">
         <component :is="iconComponent" :icon="shown.icon" :class="iconClasses" />
         <span class="sr-only" role="status">{{ result?.title }}</span>
     </button>
@@ -54,6 +57,8 @@ const results = {
 <script setup>
 import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
+
+defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
     text: {
