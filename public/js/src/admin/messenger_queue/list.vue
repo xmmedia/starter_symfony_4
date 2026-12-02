@@ -27,9 +27,7 @@
                             :route-query-additions="{ filters }"
                             class="my-2" />
 
-                <div class="record_list-record_count">
-                    Showing {{ messages.length }} of {{ messageCount.toLocaleString() }}
-                </div>
+                <RecordCount :count="messages.length" :total="messageCount" noun="message" />
                 <RecordList :headings="headings"
                             :items="messages"
                             :cell-classes="[ null, null, null, null, null, null, 'record_list-col-actions' ]">
@@ -86,6 +84,7 @@ import {
 import { logError } from '@/common/lib';
 import { useFiltersStore } from '@/admin/stores/filters';
 import FilterForm from './component/filter_form.vue';
+import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Pagination from '@/common/pagination.vue';
 

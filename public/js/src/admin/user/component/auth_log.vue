@@ -18,9 +18,7 @@
                             :count="authLogsCount"
                             :offset="offset"
                             @update:offset="offset = $event" />
-                <div class="record_list-record_count">
-                    Showing {{ authLogs.length }} of {{ authLogsCount.toLocaleString() }}
-                </div>
+                <RecordCount :count="authLogs.length" :total="authLogsCount" noun="entry" />
                 <RecordList :headings="headings"
                             :items="authLogs"
                             :cell-classes="[ null, null, null, null, null, 'record_list-col-actions' ]">
@@ -83,6 +81,7 @@ import { useQuery } from '@vue/apollo-composable';
 import { GetUserAuthLogsQuery } from '@/admin/queries/user.query.graphql';
 import { logError } from '@/common/lib';
 import EventTypeLabel from '@/admin/auth_log/component/event_type_label.vue';
+import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Pagination from '@/common/pagination.vue';
 import Copy from '@/common/copy.vue';

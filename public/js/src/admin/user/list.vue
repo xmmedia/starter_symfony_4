@@ -30,9 +30,7 @@
                             :route-query-additions="{ filters }"
                             class="my-2" />
 
-                <div class="record_list-record_count">
-                    Showing {{ users.length }} of {{ Number(userCount).toLocaleString() }}
-                </div>
+                <RecordCount :count="users.length" :total="userCount" noun="user" />
 
                 <RecordList :headings="[ 'Username', 'Name', 'Account Status', 'Last Login', 'Role', '' ]"
                             :items="users"
@@ -84,6 +82,7 @@ import { GetUsersQuery, GetUserCountQuery } from '../queries/user.query.graphql'
 import FilterForm from './component/filter_form.vue';
 import { useRoute, useRouter } from 'vue-router';
 import Pagination from '@/common/pagination.vue';
+import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import AccountStatus from './component/account_status.vue';
 import LastLogin from './component/last_login.vue';

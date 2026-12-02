@@ -637,7 +637,7 @@
             <h2>Record List</h2>
             <h4 class="mt-8 mb-2">RecordList component</h4>
 
-            <div class="record_list-record_count">Showing X of X</div>
+            <RecordCount :count="recordListItems.length" :total="120" noun="record" />
             <!-- md:text-center is needed for the headings as the flexbox styling isn't applied to headings -->
             <RecordList :headings="[ 'Col 1', 'Col 1', 'Col Action', 'Long Value', 'Active', 'Inactive', '' ]"
                         :items="recordListItems"
@@ -1170,6 +1170,7 @@ import FieldRadios from '@/common/field_radios.vue';
 import FieldCheckbox from '@/common/field_checkbox.vue';
 import FieldCheckboxes from '@/common/field_checkboxes.vue';
 import PlaceSuggestions from '@/common/place_suggestions.vue';
+import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import CheckToggle from '@/common/check_toggle.vue';
 import ConfirmModal from '@/common/confirm_modal.vue';
