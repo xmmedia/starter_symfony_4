@@ -13,9 +13,11 @@ security:
     # https://symfony.com/doc/current/security.html#c-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-        harsh:
-            algorithm: auto
-            cost:      15
+        # only used when the user class implements PasswordHasherAwareInterface
+        # & getPasswordHasherName() returns 'harsh' (eg for admins)
+        # harsh:
+        #     algorithm: auto
+        #     cost:      15
 
     firewalls:
         dev:
