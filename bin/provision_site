@@ -406,7 +406,7 @@ else
     ENV_CONTENT=$(
         APP_ENV="$APP_ENV" \
         APP_SECRET="$(generate_password)" \
-        DATABASE_URL="\"mysql://$DB_NAME:$DB_PASSWORD@localhost:3306/$DB_NAME?serverVersion=8.4&charset=utf8mb4\"" \
+        DATABASE_URL="\"mysql://$DB_NAME:$DB_PASSWORD@localhost:3306/$DB_NAME?serverVersion=8.4.0&charset=utf8mb4\"" \
         REQUEST_CONTEXT_HOST="$DOMAIN" \
         REQUEST_CONTEXT_SCHEME=https \
         awk -v keys='APP_ENV APP_SECRET DATABASE_URL REQUEST_CONTEXT_HOST REQUEST_CONTEXT_SCHEME' '

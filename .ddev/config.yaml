@@ -19,7 +19,7 @@ database:
 disable_settings_management: true
 # a real env var, so it takes precedence over the .env files
 web_environment:
-    - DATABASE_URL=mysql://db:db@db:3306/db?serverVersion=8.4&charset=utf8mb4
+    - DATABASE_URL=mysql://db:db@db:3306/db?serverVersion=8.4.0&charset=utf8mb4
 # UTC, like the servers: DDEV otherwise uses the host's zone, so dates made without one (PHP's default
 # zone) differ from production & tests that assume UTC fail
 timezone: UTC
