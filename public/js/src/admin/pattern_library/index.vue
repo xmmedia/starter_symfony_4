@@ -649,6 +649,7 @@
                 </template>
                 <template #col2="{ item }">
                     {{ item.col2 }}
+                    <Copy :text="item.col2" title="Copy value" />
                 </template>
                 <template #col3="{ item }">
                     {{ item.col3 }}
@@ -886,11 +887,7 @@
             <div class="record_view-item">
                 <div class="record_view-item_label">Address</div>
                 <div class="record_view-item_value">
-                    Address
-                    123 Main Street<br>
-                    Cityville, Province<br>
-                    Zip Code: 12345<br>
-                    Country: Imaginaria
+                    <ViewAddress :address="address" />
                 </div>
             </div>
             <div class="record_view-item">
@@ -898,7 +895,8 @@
                     Email
                 </div>
                 <div class="record_view-item_value">
-                    email@example.com
+                    <a href="mailto:email@example.com">email@example.com</a>
+                    <Copy text="email@example.com" title="Copy email address" />
                 </div>
             </div>
             <div class="record_view-item">
@@ -906,7 +904,8 @@
                     Phone Number
                 </div>
                 <div class="record_view-item_value">
-                    780-123-4756
+                    <a href="tel:+17801234756">780-123-4756</a>
+                    <Copy text="780-123-4756" title="Copy phone number" />
                 </div>
             </div>
             <div class="record_view-item">
@@ -1174,6 +1173,8 @@ import PlaceSuggestions from '@/common/place_suggestions.vue';
 import RecordList from '@/common/record_list.vue';
 import CheckToggle from '@/common/check_toggle.vue';
 import ConfirmModal from '@/common/confirm_modal.vue';
+import Copy from '@/common/copy.vue';
+import ViewAddress from '@/common/view_address.vue';
 import { initPatternLibraryStates } from '@/common/pattern_library_states';
 
 useHead({
@@ -1266,6 +1267,15 @@ const placeSuggestions = [
     placeSuggestion('3', '10 Main Avenue', 'Villageton, SK, Canada'),
 ];
 const placeSuggestionsActiveIndex = ref(0);
+
+const address = {
+    line1: '123 Main Street',
+    line2: 'Suite 400',
+    city: 'Edmonton',
+    province: { abbreviation: 'AB' },
+    postalCode: 'T5J 0N3',
+    country: { name: 'Canada' },
+};
 
 const recordListItems = [
     {
