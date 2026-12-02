@@ -3,10 +3,10 @@ twig:
     file_name_pattern: '*.twig'
     debug:             '%kernel.debug%'
     strict_variables:  '%kernel.debug%'
+    form_themes:
+        - 'Form/fields.html.twig'
     globals:
         ga_tracking_id: '%env(GA_TRACKING_ID)%'
-        form_themes:
-            - 'Form/fields.html.twig'
 
 when@test:
     twig:

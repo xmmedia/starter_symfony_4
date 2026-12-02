@@ -8,6 +8,11 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Twig form theme (Dec 2026)
+
+- `twig.yaml` had `form_themes` under `globals`, so it was a Twig variable & `Form/fields.html.twig` was never used. A
+  project with Symfony forms gets the theme once it's moved up a level: check those forms still render as intended
+
 ## Date fields (`c77b1dc66`, Dec 2026)
 
 - A flatpickr in a modal opens its calendar on the body, behind the dialog, so it can't be seen or clicked. Take
