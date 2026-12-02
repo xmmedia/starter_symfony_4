@@ -12,7 +12,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 
 - The project's own code (models, mutations, finders) will have its own level 6 errors, mostly arrays without value
   types: type them the way the starter's files are, rather than adding a baseline. Models made with `make:model`
-  before the `xm/symfony-bundle` release after 2.2.2 need the same types the templates now add
+  before `xm/symfony-bundle` 2.2.3 need the same types the templates now add. Update the bundle to 2.2.3+ so new
+  models are generated with them
 
 ## Twig form theme (`8525c1668`, Dec 2026)
 
