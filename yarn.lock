@@ -1455,36 +1455,36 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/browser-utils@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/browser-utils@npm:11.17.0"
+"@sentry/browser-utils@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/browser-utils@npm:11.18.0"
   dependencies:
-    "@sentry/conventions": "npm:^0.35.0"
-    "@sentry/core": "npm:11.17.0"
+    "@sentry/conventions": "npm:^0.36.0"
+    "@sentry/core": "npm:11.18.0"
     web-vitals: "npm:^6.2.3"
-  checksum: 10/38e135711a7c34e13566314663fae4a6d15cb16ec0d66c64ee9954056ad5102fd01885f041c5ccefb8bfc89b483a796ab9b3723543cc59735ab95cc097b51ebd
+  checksum: 10/beedb922c5370e3b87577e067b69cc3888685925f8fe1c4aef3db8a7bf5706a253c8c2e8dadeaaef5f43e63ffae301c6452fee3a40bdeb6bbd7629545a5b6396
   languageName: node
   linkType: hard
 
-"@sentry/browser@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/browser@npm:11.17.0"
+"@sentry/browser@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/browser@npm:11.18.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.17.0"
-    "@sentry/conventions": "npm:^0.35.0"
-    "@sentry/core": "npm:11.17.0"
-    "@sentry/feedback": "npm:11.17.0"
-    "@sentry/replay": "npm:11.17.0"
-    "@sentry/replay-canvas": "npm:11.17.0"
-  checksum: 10/da08c737d6623cc8df77e86c5eb4c480581241c2fc91e62a97d36fb640fc2aee54d85226e3eac2bbcad7c8471aa34a301fe5e1b56f4b6f2a98ac9ed327a37c14
+    "@sentry/browser-utils": "npm:11.18.0"
+    "@sentry/conventions": "npm:^0.36.0"
+    "@sentry/core": "npm:11.18.0"
+    "@sentry/feedback": "npm:11.18.0"
+    "@sentry/replay": "npm:11.18.0"
+    "@sentry/replay-canvas": "npm:11.18.0"
+  checksum: 10/11655ad215ba8136cb8c08b921e4dd1e5cdc723b69cbef934c8ee34511e20cd780430eae49d80fd23d38f042f8fa0a76b307a0239b58ca5766c34f2c34ba65ec
   languageName: node
   linkType: hard
 
-"@sentry/bundler-plugins@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/bundler-plugins@npm:11.17.0"
+"@sentry/bundler-plugins@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/bundler-plugins@npm:11.18.0"
   dependencies:
-    "@sentry/core": "npm:11.17.0"
+    "@sentry/core": "npm:11.18.0"
     dotenv: "npm:^17.4.2"
     glob: "npm:^14.0.3"
     magic-string: "npm:~0.30.8 || ^1.0.0"
@@ -1498,71 +1498,71 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10/63474babfa332c0ae8cf9d4520a6a1fa90b8292a0d4ec88e1190c5e7a2336e9255be75a76c449b6f8c59ac4f67c19be01e09568590b4df8c72aaa5f546accd44
+  checksum: 10/0aa9078938e6b7e6276a6bca96ddc955201c22f9212dab6f829a431fe385bd320aceab2e6f5dc12bb3789c602012872c05646a6eb9798588e0ddcdc1fdb95c7c
   languageName: node
   linkType: hard
 
-"@sentry/conventions@npm:^0.35.0":
-  version: 0.35.0
-  resolution: "@sentry/conventions@npm:0.35.0"
-  checksum: 10/a03ad8e977dc1e896c9ea5702ce57647c4a1dee7aff1644315f4d6fff356e41345a807cc49638cb28cf67f061e3cd9ce10809dc4ab49e0c9979b9a123c802fcc
+"@sentry/conventions@npm:^0.36.0":
+  version: 0.36.0
+  resolution: "@sentry/conventions@npm:0.36.0"
+  checksum: 10/17eeded25ec76c01268f7d71ceb41ca8174f71702d738cfaf3becaaf4d82a2d59b6a02aba0cc96897ad40092f5a5a965e5015e1a96401446d34174fb6f15880a
   languageName: node
   linkType: hard
 
-"@sentry/core@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/core@npm:11.17.0"
+"@sentry/core@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/core@npm:11.18.0"
   dependencies:
-    "@sentry/conventions": "npm:^0.35.0"
-  checksum: 10/0204a4acdd480e2b8019925c54062cc388006cada799c533d41ad252d1e9ec8fa5930b2920b9730b25d1281a88abf4f54453f146158d7d23e282f80984c65e8a
+    "@sentry/conventions": "npm:^0.36.0"
+  checksum: 10/13f42a43e36028c3d6c05e7c882be6ec7ad8e93621e238e818f56ac8ddbafc3857b71aea96e86b9b5e1da8dff6de639df8cfe7005ddb5a2463ded9a629317789
   languageName: node
   linkType: hard
 
-"@sentry/feedback@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/feedback@npm:11.17.0"
+"@sentry/feedback@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/feedback@npm:11.18.0"
   dependencies:
-    "@sentry/core": "npm:11.17.0"
-  checksum: 10/7ade87999c0305efd230dc511330183848344892624ef84654bf5600e755faaab9c37d1aa4430ae7ee69388b33e259951cf1e89113dc671f862e30b0ad5cc1fd
+    "@sentry/core": "npm:11.18.0"
+  checksum: 10/7c4c036151a37cc8f9c88d1875cafbcbde9025fddc33dc24b311a270240b263d8c2d0ec43fd44c22076a26094d475ffba8ee5c053dece5da0c5e22eaee818881
   languageName: node
   linkType: hard
 
-"@sentry/replay-canvas@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/replay-canvas@npm:11.17.0"
+"@sentry/replay-canvas@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/replay-canvas@npm:11.18.0"
   dependencies:
-    "@sentry/core": "npm:11.17.0"
-    "@sentry/replay": "npm:11.17.0"
-  checksum: 10/604ce78e220ca66307bb90de097d0caf00bbc8ca87201b3c17c82a40a6f55d7b844dacef793b9fc15c45e5ce1e10d227e9cfd4ebb579b56e74dd18fdeb57e83b
+    "@sentry/core": "npm:11.18.0"
+    "@sentry/replay": "npm:11.18.0"
+  checksum: 10/1b03868fba3a2324e06ada6aeccc48aa5826df0dd407ede3bb90db47a4d65041a6aaa1591396afa20fe4f5ba14c3bd615d6ef0ec20511fab73fdd5d457a85770
   languageName: node
   linkType: hard
 
-"@sentry/replay@npm:11.17.0":
-  version: 11.17.0
-  resolution: "@sentry/replay@npm:11.17.0"
+"@sentry/replay@npm:11.18.0":
+  version: 11.18.0
+  resolution: "@sentry/replay@npm:11.18.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.17.0"
-    "@sentry/core": "npm:11.17.0"
-  checksum: 10/ddcba0aa1f1267c46acbac68c0e407184c8acc567b78473bbedf748632292b7fc783a7c2ca158b1186cff7c6b122e195e66459402872131c73718fd4be19f16f
+    "@sentry/browser-utils": "npm:11.18.0"
+    "@sentry/core": "npm:11.18.0"
+  checksum: 10/90717e18011e4585af851e7f47de95b5f1faa90c0134495d4044e922e3f5253a128c62b58ff0f1390b7bf7686cc11f503c11cf37b0df4d91996d270bf58287b3
   languageName: node
   linkType: hard
 
 "@sentry/vite-plugin@npm:^11.0.0":
-  version: 11.17.0
-  resolution: "@sentry/vite-plugin@npm:11.17.0"
+  version: 11.18.0
+  resolution: "@sentry/vite-plugin@npm:11.18.0"
   dependencies:
-    "@sentry/bundler-plugins": "npm:11.17.0"
-  checksum: 10/fda1c73c3cac01bc5263a1eb0d756d692f9e7a183e4dc3513342d667f1ddd10c243edd84ca43f111c58b66fbed5f34b4af409ef9fefff04698d2f0aad670ec63
+    "@sentry/bundler-plugins": "npm:11.18.0"
+  checksum: 10/5300a2cea6ee312aa2a2adb3319260b25be2d2f01baa8462d88bcc94c4a3fb911b54f62fa098f5cb50426fb88da431a0d4698a6282e123e97d0e993406b01b3e
   languageName: node
   linkType: hard
 
 "@sentry/vue@npm:^11.0.0":
-  version: 11.17.0
-  resolution: "@sentry/vue@npm:11.17.0"
+  version: 11.18.0
+  resolution: "@sentry/vue@npm:11.18.0"
   dependencies:
-    "@sentry/browser": "npm:11.17.0"
-    "@sentry/conventions": "npm:^0.35.0"
-    "@sentry/core": "npm:11.17.0"
+    "@sentry/browser": "npm:11.18.0"
+    "@sentry/conventions": "npm:^0.36.0"
+    "@sentry/core": "npm:11.18.0"
   peerDependencies:
     "@tanstack/vue-router": ^1.64.0
     pinia: 2.x || 3.x || 4.x
@@ -1572,7 +1572,7 @@ __metadata:
       optional: true
     pinia:
       optional: true
-  checksum: 10/b785f46c28f298f3c1bc0a09034903f5188988ee1ec725cdd57595a768dcccd109d4ae77e83f0f7ea2d2786b33c47fef6866c7ae943f418391c652ebc948320e
+  checksum: 10/c25a251aa762f69123984ac3eeb0e86370bad1b2113466c3faea84186023456a14b2e2c8679a7a54a9b4dae2da695ef299fbaecc6e89d0e77ea09dd17cfb3a3e
   languageName: node
   linkType: hard
 
@@ -1808,9 +1808,9 @@ __metadata:
   linkType: hard
 
 "@types/estree@npm:^1.0.0, @types/estree@npm:^1.0.6, @types/estree@npm:^1.0.8":
-  version: 1.0.10
-  resolution: "@types/estree@npm:1.0.10"
-  checksum: 10/dfc3b05946d9e99e959843eddd2ed11b9ba750d30abbbd998ad7d6565f459ef647b7ea935124de622d80b6aa1eaa0f86bfc65e665ac91c71f63fbf0262912a7d
+  version: 1.0.11
+  resolution: "@types/estree@npm:1.0.11"
+  checksum: 10/eebcef06c91f3e4e1c263c0018ef017a9a75a5ea0d8c3b4f201a305f7632834f50838d4683cc4c1f52b05610387ae3989ee4d7c516db96471f3ebf6e4e7b6ae5
   languageName: node
   linkType: hard
 
@@ -1836,11 +1836,11 @@ __metadata:
   linkType: hard
 
 "@types/node@npm:*":
-  version: 26.6.7
-  resolution: "@types/node@npm:26.6.7"
+  version: 26.6.10
+  resolution: "@types/node@npm:26.6.10"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10/6990282cd7f25609da26bca026f9ab62c94bf67b82c38b81608a8d6b34d51b7e91a95831b0dc55fa9c9d8066bc3b0def95308b1a61a275e6dd228ef82689bc44
+  checksum: 10/b4cd3369bcff5fa639b54748a6abda6e860e0c188a9b4c9f60cb6b58e683eff86697d1fc10eea1ce2c59c5daf21a91752387613b8b931062700a61b9b5ed2bf4
   languageName: node
   linkType: hard
 
@@ -2692,9 +2692,9 @@ __metadata:
   linkType: hard
 
 "colord@npm:^2.13.0":
-  version: 2.14.0
-  resolution: "colord@npm:2.14.0"
-  checksum: 10/a89d026b02ec3edc83c0edd668526d6a682579fd9fc57e5c824efb292abb145dbf27d92efda8fcf97b28621348adc53feb57328491d2bdb0ce2012cb1bc3bf92
+  version: 2.14.1
+  resolution: "colord@npm:2.14.1"
+  checksum: 10/344068c656c978b39432102e1277aa29aad9fd3878e356af401ae4a6f1eb37fb1775f230e9cdc17b4e04af9304b4e57b39c44bbaace6ebefd33cee13bd72cb9c
   languageName: node
   linkType: hard
 
@@ -3653,9 +3653,9 @@ __metadata:
   linkType: hard
 
 "ignore@npm:^7.0.14":
-  version: 7.0.16
-  resolution: "ignore@npm:7.0.16"
-  checksum: 10/1b7ce35ee1013f39b2b62135ab6ca4355a1b3b5a448f69355b17a62ee65a2fad7b90987f3d1fefefa596dbc8e2e92629c8a5d71648d707cdeb5c6b27a4c57b5f
+  version: 7.0.17
+  resolution: "ignore@npm:7.0.17"
+  checksum: 10/51f2101fc8fe56f9a12ceb2868b213b34864cc02fc2af17bd3b84486c0410382794fab06281fffc3e7c043d60c9dd1ef290e6489c553e3ae1b08289ca519ac58
   languageName: node
   linkType: hard
 
@@ -5250,21 +5250,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tldts-core@npm:^7.5.5":
-  version: 7.5.5
-  resolution: "tldts-core@npm:7.5.5"
-  checksum: 10/d7a8cadb05d30b03c6893e7806255eec12cccb456eadfd84d30e5568d0d6f220629474bd41cf7e5c1db0d639f18ed310849e2a4b5fd06424f9740339ce20ce14
+"tldts-core@npm:^7.6.0":
+  version: 7.6.0
+  resolution: "tldts-core@npm:7.6.0"
+  checksum: 10/36eb253975d180263fa4a7ac9950eba7f3677f76824af387210d3facc39e47028f5eb098637f8b2549fced9cc7e707bfd69016405cea7672ce2788d67654670c
   languageName: node
   linkType: hard
 
 "tldts@npm:^7.0.5":
-  version: 7.5.5
-  resolution: "tldts@npm:7.5.5"
+  version: 7.6.0
+  resolution: "tldts@npm:7.6.0"
   dependencies:
-    tldts-core: "npm:^7.5.5"
+    tldts-core: "npm:^7.6.0"
   bin:
     tldts: bin/cli.js
-  checksum: 10/1afad6389b23db748af7db3eea5c8fd84ed1d42c02e5e3caa291535586b9a07d9dd929cd69903e78ed02f6dcad7528045e17dad2c429258b0f9bc21de2a52b26
+  checksum: 10/32bf8fc6dbd22503f0d0a3b7a947ca58866235d89a2d0352586afd0589c09fe29d4da43cbb6ec410b18a2444308cd4f60365439cbdb243e2b33a9486b02d32e9
   languageName: node
   linkType: hard
 

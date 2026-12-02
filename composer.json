@@ -49,7 +49,7 @@
         "symfony/property-info": "*",
         "symfony/rate-limiter": "*",
         "symfony/runtime": "*",
-        "symfony/scheduler": "8.1.*",
+        "symfony/scheduler": "~8.1.0",
         "symfony/security-bundle": "*",
         "symfony/serializer": "*",
         "symfony/string": "*",

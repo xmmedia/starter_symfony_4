@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "91465bafdafc53beedd82422ca9c754c",
+    "content-hash": "435d3fd0915cf9ea799125283389b1de",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -2828,16 +2828,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.15.1",
+            "version": "3.15.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+                "reference": "43b160763c066ffa86450b215fde6253e5c866b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/ce0e5636fae7d1e99856eb70cae4c719a284aa08",
-                "reference": "ce0e5636fae7d1e99856eb70cae4c719a284aa08",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
+                "reference": "43b160763c066ffa86450b215fde6253e5c866b1",
                 "shasum": ""
             },
             "require": {
@@ -2856,13 +2856,13 @@
             "require-dev": {
                 "doctrine/dbal": "^3.6.3 || ^4.0",
                 "doctrine/orm": "^2.15.2 || ^3.0",
-                "friendsofphp/php-cs-fixer": "^v3.87.1",
-                "kylekatarnls/multi-tester": "^2.5.3",
-                "phpmd/phpmd": "^3.0@dev",
+                "friendsofphp/php-cs-fixer": "^3.95.32",
+                "kylekatarnls/multi-tester": "^2.6.1",
+                "phpmd/phpmd": "^3.0.0",
                 "phpstan/extension-installer": "^1.4.3",
-                "phpstan/phpstan": "^2.1.22",
-                "phpunit/phpunit": "^10.5.53",
-                "squizlabs/php_codesniffer": "^3.13.4 || ^4.0.0"
+                "phpstan/phpstan": "^2.3.7",
+                "phpunit/phpunit": "^10.5.67",
+                "squizlabs/php_codesniffer": "^4.0.4"
             },
             "bin": [
                 "bin/carbon"
@@ -2930,8 +2930,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-25T14:32:48+00:00",
-            "published-time": "2026-10-25T14:41:05+00:00"
+            "time": "2026-12-02T10:25:43+00:00",
+            "published-time": "2026-12-02T10:36:48+00:00"
         },
         {
             "name": "odolbeau/phone-number-bundle",
@@ -11962,16 +11962,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.43.0",
+            "version": "v15.44.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "46c339b13a6e4e3c3699c88c5e356bd9267ac79f"
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/46c339b13a6e4e3c3699c88c5e356bd9267ac79f",
-                "reference": "46c339b13a6e4e3c3699c88c5e356bd9267ac79f",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
+                "reference": "7b1a52a52d0959f06b21212a36fe2c0afdb209aa",
                 "shasum": ""
             },
             "require": {
@@ -12024,7 +12024,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.43.0"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.44.3"
             },
             "funding": [
                 {
@@ -12036,8 +12036,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-30T16:07:47+00:00",
-            "published-time": "2026-11-30T16:11:46+00:00"
+            "time": "2026-12-02T16:27:26+00:00",
+            "published-time": "2026-12-02T16:29:25+00:00"
         },
         {
             "name": "wildbit/postmark-php",
@@ -12082,16 +12082,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.2.4",
+            "version": "v2.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754"
+                "reference": "6c3c1843edab2067cd34bae496b2dddc06b77a17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754",
-                "reference": "9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/6c3c1843edab2067cd34bae496b2dddc06b77a17",
+                "reference": "6c3c1843edab2067cd34bae496b2dddc06b77a17",
                 "shasum": ""
             },
             "require": {
@@ -12184,10 +12184,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.4"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.5"
             },
-            "time": "2026-12-02T16:51:58+00:00",
-            "published-time": "2026-12-02T16:53:04+00:00"
+            "time": "2026-12-02T19:02:22+00:00",
+            "published-time": "2026-12-02T19:03:14+00:00"
         }
     ],
     "packages-dev": [
@@ -13197,16 +13197,16 @@
         },
         {
             "name": "fidry/cpu-core-counter",
-            "version": "1.4.1",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/theofidry/cpu-core-counter.git",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032"
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theofidry/cpu-core-counter/zipball/d384a7d0d6e67aa497327260ca95023e92dc2032",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032",
+                "url": "https://api.github.com/repos/theofidry/cpu-core-counter/zipball/89ae8704b52a5a762789503878ed632fc172b3cc",
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc",
                 "shasum": ""
             },
             "require": {
@@ -13247,7 +13247,7 @@
             ],
             "support": {
                 "issues": "https://github.com/theofidry/cpu-core-counter/issues",
-                "source": "https://github.com/theofidry/cpu-core-counter/tree/1.4.1"
+                "source": "https://github.com/theofidry/cpu-core-counter/tree/1.5.0"
             },
             "funding": [
                 {
@@ -13255,8 +13255,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-29T22:11:39+00:00",
-            "published-time": "2026-09-29T22:12:43+00:00"
+            "time": "2026-12-02T09:50:32+00:00",
+            "published-time": "2026-12-02T09:53:45+00:00"
         },
         {
             "name": "friendsofphp/php-cs-fixer",
