@@ -130,6 +130,9 @@ class AuthLogUserAgentFunctionalTest extends WebTestCase
         self::getContainer()->set(AuthLogFinder::class, $authLogFinder);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function query(string $query): array
     {
         // a token & cookie like csrfToken() in csrf.js makes

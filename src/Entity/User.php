@@ -48,6 +48,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
     #[ORM\Column]
     private bool $active = false;
 
+    /** @var string[] */
     #[ORM\Column]
     private array $roles = [];
 
@@ -63,6 +64,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $lastName = null;
 
+    /** @var array<string, mixed>|null */
     #[ORM\Column(nullable: true)]
     private ?array $userData = null;
 
@@ -144,6 +146,9 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
         return $this->active;
     }
 
+    /**
+     * @return string[]
+     */
     public function roles(): array
     {
         $roles = $this->roles;

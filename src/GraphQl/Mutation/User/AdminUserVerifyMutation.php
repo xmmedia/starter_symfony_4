@@ -15,6 +15,9 @@ final readonly class AdminUserVerifyMutation implements MutationInterface
     {
     }
 
+    /**
+     * @return array{userId: UserId}
+     */
     public function __invoke(UserId $userId): array
     {
         $this->commandBus->dispatch(VerifyUserByAdmin::now($userId));

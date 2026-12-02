@@ -6,6 +6,7 @@ namespace App\GraphQl\Mutation\User;
 
 use App\Model\User\Command\ActivateUserByAdmin;
 use App\Model\User\Command\DeactivateUserByAdmin;
+use App\Model\User\UserId;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
 use Overblog\GraphQLBundle\Error\UserError;
@@ -17,6 +18,9 @@ final readonly class AdminUserActivateMutation implements MutationInterface
     {
     }
 
+    /**
+     * @return array{userId: UserId}
+     */
     public function __invoke(Argument $args): array
     {
         $userId = $args['user']['userId'];

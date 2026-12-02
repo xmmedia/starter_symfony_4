@@ -20,6 +20,8 @@ class RunProjectionMiddleware implements MiddlewareInterface
 
     /**
      * Event namespace to projections.
+     *
+     * @var array<string, string[]>
      */
     private array $namespaceToProjection = [
         'App\Model\Auth\Event' => [
@@ -65,6 +67,9 @@ class RunProjectionMiddleware implements MiddlewareInterface
         $this->paused = false;
     }
 
+    /**
+     * @return string[]
+     */
     private function getProjectionName(AggregateChanged $message): array
     {
         $class = new \ReflectionClass($message);

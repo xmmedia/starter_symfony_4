@@ -9,16 +9,15 @@ use App\Model\User\Exception\UserNotFound;
 use App\Model\User\UserId;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use JetBrains\PhpStorm\ArrayShape;
 
 /**
  * @extends ServiceEntityRepository<User>
  *
  * @method User|null find(UserId $id, \Doctrine\DBAL\LockMode|int|null $lockMode = null, int|null $lockVersion = null)
- * @method User|null findOneBy(array $criteria, array $orderBy = null)
+ * @method User|null findOneBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null)
  * @method User[]    findAll()
- * @method User[]    findBy(array $criteria, array $orderBy = null, int|null $limit = null, int|null $offset = null)
- * @method User|null findOneByEmail(\Xm\SymfonyBundle\Model\Email $email, array $orderBy = null)
+ * @method User[]    findBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null, int|null $limit = null, int|null $offset = null)
+ * @method User|null findOneByEmail(\Xm\SymfonyBundle\Model\Email $email, array<string, string>|null $orderBy = null)
  */
 class UserFinder extends ServiceEntityRepository
 {
@@ -50,7 +49,9 @@ class UserFinder extends ServiceEntityRepository
         return $user;
     }
 
-    #[ArrayShape([User::class])]
+    /**
+     * @return User[]
+     */
     public function findByFilters(UserFilters $filters): array
     {
         $rsm = $this->createResultSetMappingBuilder('u');

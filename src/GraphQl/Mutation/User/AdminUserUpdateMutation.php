@@ -11,6 +11,7 @@ use App\Model\User\Command\AdminUpdateUser;
 use App\Model\User\Name;
 use App\Model\User\Role;
 use App\Model\User\UserData;
+use App\Model\User\UserId;
 use App\Security\PasswordHasher;
 use App\Security\RoleAssignment;
 use App\Util\Assert;
@@ -35,6 +36,9 @@ final readonly class AdminUserUpdateMutation implements MutationInterface
     ) {
     }
 
+    /**
+     * @return array{userId: UserId}
+     */
     public function __invoke(#[\SensitiveParameter] Argument $args): array
     {
         $userId = $args['user']['userId'];

@@ -124,6 +124,9 @@ class UserUpdatedProfileProcessManagerTest extends BaseTestCase
         $processManager($thirdUpdate);
     }
 
+    /**
+     * @param AggregateChanged[] $events
+     */
     private function createUserRepo(UserId $userId, array $events): UserList|\Mockery\MockInterface
     {
         $userRepo = \Mockery::mock(UserList::class);

@@ -14,6 +14,9 @@ final readonly class UserCountQuery implements QueryInterface
     {
     }
 
+    /**
+     * @param array<string, mixed>|null $filters
+     */
     public function __invoke(?array $filters): int
     {
         return $this->userFinder->countByFilters(UserFilters::fromArray($filters));

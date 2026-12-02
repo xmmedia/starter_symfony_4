@@ -15,8 +15,12 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
+/**
+ * @implements UserProviderInterface<User>
+ */
 class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {
+    /** @var EntityUserProvider<User> */
     private readonly EntityUserProvider $entityUserProvider;
 
     public function __construct(

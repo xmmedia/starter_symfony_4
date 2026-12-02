@@ -46,6 +46,9 @@ EOT;
         $this->connection->executeQuery($sql);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     protected function insert(array $data): void
     {
         $this->connection->insert(self::TABLE, $data, self::TYPES);

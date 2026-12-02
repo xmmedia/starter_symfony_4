@@ -10,6 +10,9 @@ use Xm\SymfonyBundle\Util\StringUtil;
 
 final readonly class UserData implements ValueObject
 {
+    /**
+     * @param array<string, mixed> $data
+     */
     public static function fromArray(array $data): self
     {
         $phoneNumber = StringUtil::trim($data['phoneNumber'] ?? null);
@@ -33,6 +36,9 @@ final readonly class UserData implements ValueObject
         return $this->phoneNumber;
     }
 
+    /**
+     * @return array{phoneNumber: array<string, mixed>|null}
+     */
     public function toArray(): array
     {
         return [

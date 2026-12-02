@@ -10,6 +10,7 @@ use App\Model\User\Command\AdminAddUser;
 use App\Model\User\Name;
 use App\Model\User\Role;
 use App\Model\User\UserData;
+use App\Model\User\UserId;
 use App\Security\PasswordHasher;
 use App\Security\RoleAssignment;
 use App\Util\Assert;
@@ -34,6 +35,9 @@ final readonly class AdminUserAddMutation implements MutationInterface
     ) {
     }
 
+    /**
+     * @return array{userId: UserId, email: Email, active: bool}
+     */
     public function __invoke(#[\SensitiveParameter] Argument $args): array
     {
         $userId = $args['user']['userId'];

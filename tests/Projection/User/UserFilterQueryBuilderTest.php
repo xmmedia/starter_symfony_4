@@ -15,7 +15,7 @@ class UserFilterQueryBuilderTest extends BaseTestCase
         .'(u.first_name LIKE :firstWord AND u.last_name LIKE :lastWord) DESC, ';
 
     /**
-     * @var array<string|array>
+     * @var array<string, string|array<string, mixed>>
      */
     private array $defaultParts = [
         'join'           => '',

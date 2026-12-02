@@ -9,15 +9,14 @@ use App\Entity\User;
 use App\Model\User\UserId;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use JetBrains\PhpStorm\ArrayShape;
 
 /**
  * @extends ServiceEntityRepository<AuthLog>
  *
  * @method AuthLog|null find(\App\Model\AuthLog\AuthLogId|string $id, \Doctrine\DBAL\LockMode|int|null $lockMode = null, int|null $lockVersion = null)
- * @method AuthLog|null findOneBy(array $criteria, array $orderBy = null)
+ * @method AuthLog|null findOneBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null)
  * @method AuthLog[]    findAll()
- * @method AuthLog[]    findBy(array $criteria, array $orderBy = null, int|null $limit = null, int|null $offset = null)
+ * @method AuthLog[]    findBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null, int|null $limit = null, int|null $offset = null)
  */
 class AuthLogFinder extends ServiceEntityRepository
 {
@@ -26,7 +25,9 @@ class AuthLogFinder extends ServiceEntityRepository
         parent::__construct($registry, AuthLog::class);
     }
 
-    #[ArrayShape([AuthLog::class])]
+    /**
+     * @return AuthLog[]
+     */
     public function findByUserId(User|UserId $user, int $limit = 30, int $offset = 0): array
     {
         return $this->createQueryBuilder('a')
@@ -49,7 +50,9 @@ class AuthLogFinder extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    #[ArrayShape([AuthLog::class])]
+    /**
+     * @return AuthLog[]
+     */
     public function findByFilters(AuthLogFilters $filters): array
     {
         $rsm = $this->createResultSetMappingBuilder('a');

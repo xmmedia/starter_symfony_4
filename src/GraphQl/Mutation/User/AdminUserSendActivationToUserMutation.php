@@ -21,6 +21,9 @@ final readonly class AdminUserSendActivationToUserMutation implements MutationIn
     ) {
     }
 
+    /**
+     * @return array{userId: UserId}
+     */
     public function __invoke(UserId $userId): array
     {
         $user = $this->userFinder->find($userId);

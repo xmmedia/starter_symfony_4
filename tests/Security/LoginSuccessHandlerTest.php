@@ -239,6 +239,9 @@ class LoginSuccessHandlerTest extends BaseTestCase
         return $httpUtils;
     }
 
+    /**
+     * @param array{0: string, 1?: array<string, string>} $returnValue
+     */
     private function createDefaultRouteProvider(array $returnValue): DefaultRouteProvider
     {
         $security = \Mockery::mock(Security::class);

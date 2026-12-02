@@ -16,6 +16,9 @@ class UrlGenerator
     {
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     private function generate(string $name, array $params = []): string
     {
         return $this->router->generate(

@@ -20,6 +20,9 @@ class RunProjectionMiddlewareTest extends BaseTestCase
 {
     use MessengerMiddlewareTestTrait;
 
+    /**
+     * @param string[] $projectionNames
+     */
     #[DataProvider('messageDataProvider')]
     public function test(AggregateChanged $message, array $projectionNames): void
     {

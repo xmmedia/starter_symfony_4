@@ -12,7 +12,7 @@ use App\Tests\BaseTestCase;
 class AuthLogFilterQueryBuilderTest extends BaseTestCase
 {
     /**
-     * @var array<string, string|array>
+     * @var array<string, string|array<string, mixed>>
      */
     private array $defaultParts = [
         'join'           => '',

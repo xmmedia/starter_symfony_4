@@ -16,6 +16,9 @@ final readonly class UserPasswordValidQuery implements QueryInterface
     ) {
     }
 
+    /**
+     * @return array{valid: bool}
+     */
     public function __invoke(#[\SensitiveParameter] string $password): array
     {
         $currentUser = $this->security->getUser();

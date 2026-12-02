@@ -7,7 +7,6 @@ namespace App\GraphQl\Query\User;
 use App\Entity\User;
 use App\Projection\User\UserFilters;
 use App\Projection\User\UserFinder;
-use JetBrains\PhpStorm\ArrayShape;
 use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 final readonly class UsersQuery implements QueryInterface
@@ -16,7 +15,11 @@ final readonly class UsersQuery implements QueryInterface
     {
     }
 
-    #[ArrayShape([User::class])]
+    /**
+     * @param array<string, mixed>|null $filters
+     *
+     * @return User[]
+     */
     public function __invoke(?array $filters): array
     {
         return $this->userFinder->findByFilters(UserFilters::fromArray($filters));

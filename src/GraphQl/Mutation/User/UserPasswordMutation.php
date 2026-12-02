@@ -31,6 +31,9 @@ final readonly class UserPasswordMutation implements MutationInterface
     ) {
     }
 
+    /**
+     * @return array{success: bool}
+     */
     public function __invoke(#[\SensitiveParameter] Argument $args): array
     {
         $user = $this->security->getUser();

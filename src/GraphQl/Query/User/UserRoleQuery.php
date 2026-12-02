@@ -14,6 +14,9 @@ final readonly class UserRoleQuery implements QueryInterface
     {
     }
 
+    /**
+     * @return string[]
+     */
     public function __invoke(User $user): array
     {
         return array_unique($this->roleHierarchy->getReachableRoleNames($user->roles()));

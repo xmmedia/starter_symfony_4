@@ -14,9 +14,9 @@ use SymfonyCasts\Bundle\ResetPassword\Persistence\ResetPasswordRequestRepository
  * @extends ServiceEntityRepository<UserToken>
  *
  * @method UserToken|null find($id, $lockMode = null, $lockVersion = null)
- * @method UserToken|null findOneBy(array $criteria, array $orderBy = null)
+ * @method UserToken|null findOneBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null)
  * @method UserToken[]    findAll()
- * @method UserToken[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ * @method UserToken[]    findBy(array<string, mixed> $criteria, array<string, string>|null $orderBy = null, $limit = null, $offset = null)
  */
 class UserTokenFinder extends ServiceEntityRepository implements ResetPasswordRequestRepositoryInterface
 {

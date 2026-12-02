@@ -58,6 +58,9 @@ final class AuthLogEventTypeType extends EnumType implements AliasedInterface
         return $this->parseValue($valueNode->value);
     }
 
+    /**
+     * @return string[]
+     */
     #[\Override]
     public static function getAliases(): array
     {

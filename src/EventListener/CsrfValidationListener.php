@@ -21,6 +21,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
  */
 class CsrfValidationListener
 {
+    /** @var string[] */
     private array $routes = [
         'overblog_graphql_endpoint',
         'overblog_graphql_batch_endpoint',

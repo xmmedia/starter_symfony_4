@@ -21,6 +21,8 @@ final readonly class UserEmailUniqueQuery implements QueryInterface
     /**
      * Returns unique => false when the email address is not used or only used by the current user.
      * As the email address is stored in lower case, the email is compared in lowercase.
+     *
+     * @return array{unique: bool}
      */
     public function __invoke(string $email): array
     {

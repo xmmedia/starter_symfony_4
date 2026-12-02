@@ -119,6 +119,9 @@ class CsrfValidationFunctionalTest extends WebTestCase
         $this->fail(\sprintf('Cookie "%s" was not cleared.', $name));
     }
 
+    /**
+     * @param array<string, string> $server
+     */
     private function request(array $server, bool $batch = false): void
     {
         $this->client->request(

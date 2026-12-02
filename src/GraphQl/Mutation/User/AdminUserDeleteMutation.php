@@ -15,6 +15,9 @@ final readonly class AdminUserDeleteMutation implements MutationInterface
     {
     }
 
+    /**
+     * @return array{success: bool}
+     */
     public function __invoke(UserId $userId): array
     {
         $this->commandBus->dispatch(

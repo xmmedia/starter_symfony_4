@@ -28,11 +28,17 @@ final class UserReadModel extends AbstractReadModel
         $this->initUserTable();
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     protected function insert(array $data): void
     {
         $this->connection->insert(self::TABLE, $data, self::TYPES);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     protected function update(string $userId, array $data): void
     {
         $this->connection->update(

@@ -14,6 +14,9 @@ final readonly class MessengerQueueMessageCountQuery implements QueryInterface
     {
     }
 
+    /**
+     * @param array<string, mixed>|null $filters
+     */
     public function __invoke(?array $filters): int
     {
         return $this->finder->countByFilters(MessengerQueueMessageFilters::fromArray($filters));

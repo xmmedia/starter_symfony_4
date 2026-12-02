@@ -11,7 +11,7 @@ includes:
     - vendor/ekino/phpstan-banned-code/extension.neon
 
 parameters:
-    level: 5
+    level: 6
     checkMissingOverrideMethodAttribute: true
     # in the project (not the system temp dir) so CI can cache the result cache between runs
     tmpDir: var/phpstan

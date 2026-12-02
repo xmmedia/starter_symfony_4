@@ -14,6 +14,7 @@ use App\Tests\BaseTestCase;
 use Carbon\CarbonImmutable;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\EventSourcing\AggregateChanged;
 use Xm\SymfonyBundle\Test\EventCreatedAtSetter;
 
 class ChangedPasswordProcessManagerTest extends BaseTestCase
@@ -227,6 +228,9 @@ class ChangedPasswordProcessManagerTest extends BaseTestCase
         return ChangedPassword::now($userId);
     }
 
+    /**
+     * @param AggregateChanged[] $events
+     */
     private function createUserRepo(UserId $userId, array $events): UserList|\Mockery\MockInterface
     {
         $userRepo = \Mockery::mock(UserList::class);

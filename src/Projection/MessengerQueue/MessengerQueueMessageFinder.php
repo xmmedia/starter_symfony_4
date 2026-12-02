@@ -7,6 +7,16 @@ namespace App\Projection\MessengerQueue;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
 
+/**
+ * @phpstan-type MessengerQueueMessage array{
+ *     id: int,
+ *     queueName: string,
+ *     messageClass: class-string|null,
+ *     createdAt: string,
+ *     availableAt: string,
+ *     deliveredAt: string|null,
+ * }
+ */
 class MessengerQueueMessageFinder
 {
     public function __construct(
@@ -15,6 +25,9 @@ class MessengerQueueMessageFinder
     ) {
     }
 
+    /**
+     * @return list<MessengerQueueMessage>
+     */
     public function findByFilters(MessengerQueueMessageFilters $filters): array
     {
         $queryParts = new MessengerQueueMessageFilterQueryBuilder()->queryParts($filters);
@@ -54,6 +67,9 @@ Query;
             ->fetchNumeric()[0];
     }
 
+    /**
+     * @return MessengerQueueMessage|null
+     */
     public function find(int $id): ?array
     {
         $sql = <<<Query
@@ -73,6 +89,11 @@ Query;
         return $this->hydrateRow($row);
     }
 
+    /**
+     * @param array<string, mixed> $row
+     *
+     * @return MessengerQueueMessage
+     */
     private function hydrateRow(array $row): array
     {
         try {

@@ -19,6 +19,9 @@ final readonly class UserUpdateProfileMutation implements MutationInterface
     {
     }
 
+    /**
+     * @return array{success: bool}
+     */
     public function __invoke(Argument $args): array
     {
         $this->commandBus->dispatch(
@@ -33,6 +36,11 @@ final readonly class UserUpdateProfileMutation implements MutationInterface
         ];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     *
+     * @return array{Email, Name, Name, UserData}
+     */
     private function transformData(array $data): array
     {
         return [

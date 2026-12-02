@@ -23,6 +23,9 @@ final readonly class UserLoginLinkMutation implements MutationInterface
     ) {
     }
 
+    /**
+     * @return array{success: bool}
+     */
     public function __invoke(Argument $args): array
     {
         if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')) {

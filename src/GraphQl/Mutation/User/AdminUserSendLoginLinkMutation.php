@@ -8,7 +8,6 @@ use App\Entity\User;
 use App\Model\User\Command\SendLoginLink;
 use App\Model\User\UserId;
 use App\Projection\User\UserFinder;
-use JetBrains\PhpStorm\ArrayShape;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
 use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -19,7 +18,9 @@ final readonly class AdminUserSendLoginLinkMutation implements MutationInterface
     {
     }
 
-    #[ArrayShape(['success' => 'bool', 'user' => User::class.'|null'])]
+    /**
+     * @return array{success: bool, user: User|null}
+     */
     public function __invoke(UserId $userId): array
     {
         $user = $this->userFinder->find($userId);

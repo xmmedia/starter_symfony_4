@@ -12,6 +12,9 @@ readonly class DefaultRouteProvider
     {
     }
 
+    /**
+     * @return array{0: string, 1?: array<string, string>}
+     */
     public function __invoke(): array
     {
         // @todo-symfony if building an admin only app (adjust ApplicationAvailabilityFunctionalTest accordingly)

@@ -26,6 +26,9 @@ final readonly class UserVerifyMutation implements MutationInterface
     ) {
     }
 
+    /**
+     * @return array{success: bool}
+     */
     public function __invoke(): array
     {
         if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')) {

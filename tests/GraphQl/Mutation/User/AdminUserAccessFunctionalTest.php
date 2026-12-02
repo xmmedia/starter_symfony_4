@@ -87,6 +87,11 @@ class AdminUserAccessFunctionalTest extends WebTestCase
         return $user;
     }
 
+    /**
+     * @param array<string, mixed> $variables
+     *
+     * @return array<string, mixed>
+     */
     private function query(string $query, array $variables): array
     {
         // a token & cookie like csrfToken() in csrf.js makes
