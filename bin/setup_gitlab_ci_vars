@@ -276,9 +276,6 @@ for var in "${SCOPED_VARS[@]}"; do
         EXISTING+=("$var")
     fi
 done
-if [[ "$SCOPE" == "production" ]] && var_exists_scope "REQUEST_CONTEXT_HOST" "static"; then
-    EXISTING+=("REQUEST_CONTEXT_HOST (static scope)")
-fi
 if [[ "${#EXISTING[@]}" -gt 0 ]]; then
     echo ""
     die "The following variables already exist for scope '$SCOPE': ${EXISTING[*]}"
@@ -373,9 +370,6 @@ printf "  %-35s scope: %s  = %s\n" "VITE_SENTRY_DSN" "$SCOPE" "$VITE_SENTRY_DSN"
 if [[ -n "$SENTRY_AUTH_TOKEN" ]]; then
     printf "  %-35s scope: %s  (masked & protected)\n" "SENTRY_AUTH_TOKEN" "$SCOPE"
 fi
-if [[ "$SCOPE" == "production" ]]; then
-    printf "  %-35s scope: %s  = %s\n" "REQUEST_CONTEXT_HOST" "static" "$CONTEXT_HOST"
-fi
 if [[ "$NEED_PORT" == "true" ]]; then
     printf "  %-35s scope: %s  = %s\n" "REMOTE_PORT" "*" "$REMOTE_PORT"
 fi
@@ -406,9 +400,6 @@ set_var "REQUEST_CONTEXT_HOST"   "$CONTEXT_HOST"   "$SCOPE"
 set_var "VITE_SENTRY_DSN"        "$VITE_SENTRY_DSN" "$SCOPE"
 if [[ -n "$SENTRY_AUTH_TOKEN" ]]; then
     set_var "SENTRY_AUTH_TOKEN"  "$SENTRY_AUTH_TOKEN" "$SCOPE" secret
-fi
-if [[ "$SCOPE" == "production" ]]; then
-    set_var "REQUEST_CONTEXT_HOST" "$CONTEXT_HOST" "static"
 fi
 if [[ "$NEED_PORT" == "true" ]]; then
     set_var "REMOTE_PORT" "$REMOTE_PORT" "*"
