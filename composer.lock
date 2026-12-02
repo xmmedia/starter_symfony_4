@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "23241803142b311b264a902080f33864",
+    "content-hash": "91465bafdafc53beedd82422ca9c754c",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -8996,6 +8996,92 @@
             "published-time": "2026-11-25T09:30:53+00:00"
         },
         {
+            "name": "symfony/scheduler",
+            "version": "v8.1.12",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/scheduler.git",
+                "reference": "85e7a2cc8bbe4504607f85f8db415a9f7f6b7d3b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/scheduler/zipball/85e7a2cc8bbe4504607f85f8db415a9f7f6b7d3b",
+                "reference": "85e7a2cc8bbe4504607f85f8db415a9f7f6b7d3b",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4.1",
+                "symfony/clock": "^7.4|^8.0"
+            },
+            "require-dev": {
+                "dragonmantank/cron-expression": "^3.1",
+                "symfony/cache": "^7.4.8|^8.0.8",
+                "symfony/console": "^7.4|^8.0",
+                "symfony/dependency-injection": "^7.4|^8.0",
+                "symfony/event-dispatcher": "^7.4|^8.0",
+                "symfony/lock": "^7.4|^8.0",
+                "symfony/messenger": "^7.4|^8.0",
+                "symfony/serializer": "^7.4|^8.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\Scheduler\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sergey Rabochiy",
+                    "email": "upyx.00@gmail.com"
+                },
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides scheduling through Symfony Messenger",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "cron",
+                "schedule",
+                "scheduler"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/scheduler/tree/v8.1.12"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-11-23T09:20:57+00:00",
+            "published-time": "2026-11-25T09:29:50+00:00"
+        },
+        {
             "name": "symfony/security-bundle",
             "version": "v8.1.12",
             "source": {
@@ -11996,16 +12082,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.2.3",
+            "version": "v2.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "6d70c7f6fa5881140c47ee83f66ac7ded6465258"
+                "reference": "9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/6d70c7f6fa5881140c47ee83f66ac7ded6465258",
-                "reference": "6d70c7f6fa5881140c47ee83f66ac7ded6465258",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754",
+                "reference": "9fa1b252eef6c4f30bccf10b30ab3f1fdbd32754",
                 "shasum": ""
             },
             "require": {
@@ -12066,8 +12152,13 @@
                 "symfony/debug-pack": "^1.0.0",
                 "symfony/maker-bundle": "^1.0",
                 "symfony/phpunit-bridge": "^7.3 || ^8.0",
+                "symfony/scheduler": "^7.3 || ^8.0",
                 "symfony/webpack-encore-bundle": "^2.0",
                 "symfony/yaml": "^7.3 || ^8.0"
+            },
+            "suggest": {
+                "symfony/monolog-bundle": "For the worker & scheduled job logs (the worker & scheduler channels)",
+                "symfony/scheduler": "To log each scheduled job's runs to its own file (ScheduledJobLogListener)"
             },
             "type": "symfony-bundle",
             "autoload": {
@@ -12093,10 +12184,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.3"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.4"
             },
-            "time": "2026-12-02T05:13:01+00:00",
-            "published-time": "2026-12-02T05:15:55+00:00"
+            "time": "2026-12-02T16:51:58+00:00",
+            "published-time": "2026-12-02T16:53:04+00:00"
         }
     ],
     "packages-dev": [

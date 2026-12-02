@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Scheduler & worker logs (Dec 2026)
+
+- The scheduler needs its own worker: add the second cron line (README, "Cron Jobs") on each server by hand, as
+  `bin/provision_site` only adds it to new sites. Without it nothing scheduled runs. Locally, `ddev messenger` runs both
+- A project that already has a Scheduler: keep its state in `var/scheduler`, not `cache.app` (the cache dir is per
+  release, so a deploy loses it), & replace its own scheduled job logger & `scheduler` handler with the bundle's
+  (`xm/symfony-bundle` 2.2.4+), or each run's logged twice
+
 ## Logout CSRF (Dec 2026)
 
 - `/logout` now needs `?_csrf_token=csrf-token` (`logoutUrl` in `common/csrf.js`), or it returns a 403. Switch every

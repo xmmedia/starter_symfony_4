@@ -8,7 +8,7 @@
 #   4. Upload and run setup_staging.sh or setup_prod.sh as the site user
 #   5. (optional) Generate the Let's Encrypt SSL certificate
 #   6. Write shared/.env.local, filling in what's known
-#   7. (optional) Add the Messenger worker & log rotation cron jobs
+#   7. (optional) Add the Messenger & scheduler worker & log rotation cron jobs
 #   8. Run bin/setup_gitlab_ci_vars locally
 #
 # The SSL certificate needs DNS in place — if it fails, it's left as a manual step in
@@ -220,7 +220,7 @@ if [[ "$DO_SSL" == "y" ]]; then
     [[ "$SCOPE" == "production" ]] && www_default=y || www_default=n
     confirm "  Include www.$DOMAIN (needs its own DNS record)?" "$www_default" && SSL_WWW=y || true
 fi
-DO_CRON=n;   confirm "Add the Messenger worker cron job?" y && DO_CRON=y || true
+DO_CRON=n;   confirm "Add the Messenger & scheduler worker cron jobs?" y && DO_CRON=y || true
 DO_LOGROTATE=n; confirm "Add the log rotation cron job (weekly)?" y && DO_LOGROTATE=y || true
 
 # --- Summary -----------------------------------------------------------------
@@ -437,8 +437,11 @@ heading "7/8 Cron jobs"
 if [[ "$DO_CRON" == "y" ]]; then
     add_cron "Messenger worker" '*/5' '*' '*' \
         "cd $SITE_BASE/current && flock -n var/messenger.lock bin/console messenger:consume async --time-limit=3600 --memory-limit=128M --quiet 2>&1"
+    # runs the scheduled jobs (src/Schedule.php), separate from the async worker so a long job doesn't hold up the queue
+    add_cron "scheduler worker" '*/5' '*' '*' \
+        "cd $SITE_BASE/current && flock -n var/scheduler.lock bin/console messenger:consume scheduler_default --time-limit=3600 --memory-limit=128M --quiet 2>&1"
 else
-    echo "  Messenger worker: skipped."
+    echo "  Messenger & scheduler workers: skipped."
 fi
 # Rotates var/log/*.log (config/packages/logrotate.conf) every Monday at 3am. var/ is shared
 # between releases, so the state file survives deploys.

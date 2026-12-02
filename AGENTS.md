@@ -234,6 +234,29 @@ without bound. Archive & prune it with `ddev console app:command-log:archive [be
 - Load an archive back with `--import=<file>` (gzipped or not). It runs in a transaction, so a
   failure part way through leaves the table untouched; `--dry-run` counts the statements
 
+### Scheduled jobs
+Recurring jobs are run by Symfony's Scheduler, through Messenger, so a job's added or changed in the code, not in each
+server's cron. Schedule a command with `#[AsCronTask]` (or `#[AsPeriodicTask]`) on its class, eg
+`#[AsCronTask('15 */2 * * *', arguments: '--no-progress')]`: it's added to the `default` schedule (`src/Schedule.php`,
+which only holds its settings) & sent as a `RunCommandMessage` when it's due. `ddev console debug:scheduler` lists
+them & when they next run.
+
+- The scheduler worker (`messenger:consume scheduler_default`) is a cron job on each server (`bin/provision_site`
+  adds it; the README has the line), separate from the `async` worker so a long job doesn't hold up the queue.
+  Locally, `ddev messenger` consumes both. Like the `async` worker, it pauses in maintenance mode & is restarted by
+  a deploy
+- It's stateful, in `var/scheduler` (`var/` is shared between releases; the cache dir isn't), so a run missed while no
+  worker was running (eg during a deploy) is run when one starts, once even if several were missed
+- Each run's logged to `var/log/scheduler.<job>.log` (the command without `app:`, eg `scheduler.report-send.log`): when
+  it finished, how long it took & the exit code, then the command's output. `xm/symfony-bundle`'s
+  `ScheduledJobLogListener` & `ScheduledJobLogHandler` do it (see the bundle's AGENTS.md), so a new job needs no
+  config. The `scheduler` channel is kept out of `prod.log`, but a failed run is still logged by the worker
+  (critical), so it reaches Sentry
+- `var/log/messenger.log` shows the workers are running (the bundle's `WorkerLogListener`, the `worker` channel): each
+  worker's start & stop (with its transports) & each message it handles or fails. A worker restarts at least hourly,
+  so a gap of more than an hour means one isn't running. The cron lines keep `--quiet`: the log is written by the app
+- A scheduled command can't be interactive: pass `-n` (or whatever skips its confirmation) & `--no-progress`
+
 ### Email templates
 Emails are sent with Postmark templates through `EmailGatewayInterface` (`xm/symfony-bundle`).
 Each template's alias is a case of the `App\Infrastructure\Email\EmailTemplate` enum, which is
@@ -310,7 +333,7 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
 - Run Symfony console: `ddev console <command>`
 - Import database: `ddev import-db --file=<file.sql[.gz]>` — replaces the database
 - Run the Messenger worker: `ddev messenger` — sends what's routed to `async` (e.g.
-  notification emails); runs in the foreground, stop it with Ctrl-C. It restarts when anything
+  notification emails) & runs the scheduled jobs (see [Scheduled jobs](#scheduled-jobs)); runs in the foreground, stop it with Ctrl-C. It restarts when anything
   in `config/`, `src/`, `templates/` or `vendor/` changes (`symfony run --watch`)
   - Messages that fail after their retries go to the `failed` queue: list, retry or remove them
     with `messenger:failed:show|retry|remove`. Workers name the transports they consume

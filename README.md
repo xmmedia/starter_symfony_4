@@ -66,8 +66,8 @@ _Note:_ Make sure your git configuration is set to use the correct line endings:
 
 For sites on an InterWorx server, `bin/provision_site` (run locally) does the whole setup:
 1Password items, the SiteWorx account, the database, `setup_staging.sh`/`setup_prod.sh`, `shared/.env.local`
-(the repo's `.env` with the environment, app secret, database & request context filled in), the Messenger worker
-& log rotation cron jobs, the GitLab CI/CD variables and the CI public key in the site user's `~/.ssh/authorized_keys`.
+(the repo's `.env` with the environment, app secret, database & request context filled in), the Messenger & scheduler
+worker & log rotation cron jobs, the GitLab CI/CD variables and the CI public key in the site user's `~/.ssh/authorized_keys`.
 
   - Requires an ssh Host with passwordless sudo, [`op`](https://developer.1password.com/docs/cli/)
     signed in, [`glab`](https://gitlab.com/gitlab-org/cli) authenticated and `jq` installed.
@@ -92,13 +92,18 @@ To do it by hand instead:
 
 ### Cron Jobs
 
-`bin/provision_site` adds the Messenger worker & log rotation jobs. To add them by hand, or any others, add them in
+`bin/provision_site` adds the Messenger & scheduler worker & log rotation jobs. To add them by hand, or any others, add them in
 SiteWorx (Cron), replacing `[site_base]` with the domain dir, where `current` is:
 
   - Start a Messenger worker every 5 minutes, unless one's running (`flock`). The worker exits after an hour, or when
     a deploy runs `messenger:stop-workers`, & the next run starts a new one:
     ```
     */5 * * * * cd [site_base]/current && flock -n var/messenger.lock bin/console messenger:consume async --time-limit=3600 --memory-limit=128M --quiet 2>&1
+    ```
+  - Start a scheduler worker the same way, to run the scheduled jobs (`src/Schedule.php`). It's separate from the
+    Messenger worker, so a long job doesn't hold up the queue:
+    ```
+    */5 * * * * cd [site_base]/current && flock -n var/scheduler.lock bin/console messenger:consume scheduler_default --time-limit=3600 --memory-limit=128M --quiet 2>&1
     ```
   - Rotate the logs in `var/log/` (`config/packages/logrotate.conf`), every Monday at 3am. `var/` is shared between
     releases, so the state file is kept across deploys:
@@ -171,7 +176,7 @@ but the Node version is then up to you.
   - Linting:
     - JS ([ESLint](https://eslint.org/)): `ddev yarn lint:js` or `ddev yarn lint:js:fix`
     - CSS: `ddev yarn lint:css` or `ddev yarn lint:css:fix`
-  - Messenger worker: `ddev messenger` – processes the `async` queue (e.g. notification emails) until stopped with Ctrl-C, restarting on code changes
+  - Messenger worker: `ddev messenger` – processes the `async` queue (e.g. notification emails) & runs the scheduled jobs until stopped with Ctrl-C, restarting on code changes
   - Install PHP packages: `ddev composer install` or `composer install`
   - Install JS packages: `ddev yarn install` — also the fix for `Couldn't find the node_modules state file`
   - PHP Tests ([PhpUnit](https://phpunit.de/)): 

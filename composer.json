@@ -49,6 +49,7 @@
         "symfony/property-info": "*",
         "symfony/rate-limiter": "*",
         "symfony/runtime": "*",
+        "symfony/scheduler": "8.1.*",
         "symfony/security-bundle": "*",
         "symfony/serializer": "*",
         "symfony/string": "*",
@@ -61,7 +62,7 @@
         "twig/extra-bundle": "^3.0",
         "twig/twig": "^3.5",
         "webmozart/assert": "^2.4",
-        "xm/symfony-bundle": "^2.2"
+        "xm/symfony-bundle": "^2.2.4"
     },
     "require-dev": {
         "ekino/phpstan-banned-code": "^3.0",
