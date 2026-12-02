@@ -8,6 +8,11 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Logout CSRF (Dec 2026)
+
+- `/logout` now needs `?_csrf_token=csrf-token` (`logoutUrl` in `common/csrf.js`), or it returns a 403. Switch every
+  sign out link the project added, in Vue & Twig (`logout_path()` adds it), not just the starter's three
+
 ## PHPStan level 6 (`0d42079b2`, Dec 2026)
 
 - The project's own code (models, mutations, finders) will have its own level 6 errors, mostly arrays without value

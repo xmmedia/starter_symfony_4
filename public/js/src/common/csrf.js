@@ -1,4 +1,14 @@
+// must match framework.csrf_protection.cookie_name
+const csrfCookieName = 'csrf-token';
+
 let csrfTokenValue = null;
+
+/**
+ * Sign out link. Logout is CSRF protected with a stateless token: passing the cookie name as the
+ * token makes Symfony check the request came from the same site (Sec-Fetch-Site, Origin or Referer),
+ * so another site can't sign the user out.
+ */
+export const logoutUrl = `/logout?_csrf_token=${csrfCookieName}`;
 
 /**
  * Returns the stateless CSRF token to send back in the csrf-token header or the _csrf_token
@@ -15,9 +25,6 @@ let csrfTokenValue = null;
  * @returns {string}
  */
 export const csrfToken = () => {
-    // must match framework.csrf_protection.cookie_name
-    const csrfCookieName = 'csrf-token';
-
     if (!csrfTokenValue) {
         // 18 bytes because it's divisible by 3, so base64 adds no "=" padding, which isn't
         // legal in the cookie name below. Encodes to 24 characters, Symfony's minimum.

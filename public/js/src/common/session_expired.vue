@@ -52,7 +52,7 @@
                     <button type="button" class="button" @click="send({ type: 'EXTEND' })">
                         Keep me signed in
                     </button>
-                    <a href="/logout" class="form-action button-link">Sign out now</a>
+                    <a :href="logoutUrl" class="form-action button-link">Sign out now</a>
                 </div>
             </div>
         </Modal>
@@ -64,6 +64,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useMachine } from '@xstate/vue';
 import Modal from '@/common/modal.vue';
+import { logoutUrl } from '@/common/csrf';
 import { maintenance } from '@/common/maintenance';
 import { onSignedOut, useSessionStore } from '@/common/session';
 import { sessionMachine, WARNING_SECONDS } from '@/common/session_machine';

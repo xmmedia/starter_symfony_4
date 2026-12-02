@@ -50,7 +50,9 @@ security:
                 max_attempts: 10
                 interval:     '15 minutes'
             logout:
-                path: '/logout'
+                path:        '/logout'
+                # stateless: see framework.csrf_protection. Link to logoutUrl in csrf.js
+                enable_csrf: true
                 # the available options are 'cache', 'cookies', 'storage', 'executionContexts'
                 # you can also use the '*' wildcard to clear all data
                 clear_site_data:

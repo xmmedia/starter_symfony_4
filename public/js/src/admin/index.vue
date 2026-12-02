@@ -41,7 +41,7 @@
                     <!-- an icon, so the name has the room: the menu's narrow on small screens -->
                     <div v-if="loggedIn" class="ml-auto pb-2 pl-3">
                         <!-- h-5: the name's line height, so the icon's centred on it -->
-                        <a href="/logout" class="sidebar_nav-bottom_links flex items-center h-5" title="Sign Out">
+                        <a :href="logoutUrl" class="sidebar_nav-bottom_links flex items-center h-5" title="Sign Out">
                             <AdminIcon icon="sign-out"
                                        class="size-4"
                                        width="16"
@@ -114,6 +114,7 @@ import Maintenance from '@/common/maintenance.vue';
 import NavigationProgress from '@/common/navigation_progress.vue';
 import SessionExpired from '@/common/session_expired.vue';
 import { navigating } from '@/common/router_helpers';
+import { logoutUrl } from '@/common/csrf';
 
 const rootStore = useRootStore();
 

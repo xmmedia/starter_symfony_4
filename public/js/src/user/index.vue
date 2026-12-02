@@ -27,7 +27,7 @@
                 <a v-if="rootStore.hasRole('ROLE_ADMIN')" href="/admin" class="px-4">
                     Admin
                 </a>
-                <a href="/logout" class="px-4">Sign Out</a>
+                <a :href="logoutUrl" class="px-4">Sign Out</a>
             </div>
             <div v-else class="header_nav-nav">
                 <RouterLink :to="{ name: 'login' }">
@@ -67,6 +67,7 @@ import Maintenance from '@/common/maintenance.vue';
 import NavigationProgress from '@/common/navigation_progress.vue';
 import SessionExpired from '@/common/session_expired.vue';
 import { navigating } from '@/common/router_helpers';
+import { logoutUrl } from '@/common/csrf';
 
 const rootStore = useRootStore();
 
