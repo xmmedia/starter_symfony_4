@@ -8,6 +8,15 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Date fields (`c77b1dc66`, Dec 2026)
+
+- A flatpickr in a modal opens its calendar on the body, behind the dialog, so it can't be seen or clicked. Take
+  `field_date.vue`, `common/flatpickr.css` (imported after flatpickr's CSS) & the modal's `.flatpickr-wrapper` rule
+  together, & give each `FieldDate` in a modal `in-modal`, including those in form fields only used in modals
+- The project's own date fields don't have to switch to `FieldDate`, but one in a modal needs flatpickr's `static`
+  (or `inline`) & the two CSS rules: without `flatpickr.css`, Tailwind's `static` utility puts the calendar over the
+  input
+
 ## Session expiry state machine (`f46bc54bf`, Dec 2026)
 
 - `common/session.js` no longer exports `sessionExpired`, `sessionModalOpen` or `expireSession()`: the state's in
