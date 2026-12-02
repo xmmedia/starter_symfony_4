@@ -1,6 +1,6 @@
 <template>
     <button :title="title"
-            class="text-gray-400 focus-visible:text-gray-600 hover:text-gray-600"
+            class="relative inline-flex top-0.5 ml-1 text-gray-400 focus-visible:text-gray-600 hover:text-gray-600"
             type="button"
             @click="copy">
         <component :is="iconComponent" icon="copy" :class="iconClasses" />
@@ -15,7 +15,7 @@ const props = defineProps({
     },
     title: {
         type: String,
-        default: null,
+        default: 'Copy',
     },
     iconClasses: {
         type: [ String, Array ],

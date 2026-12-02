@@ -54,22 +54,22 @@
                     <div class="record_view-item_value">{{ user.name }}</div>
                 </div>
                 <div class="record_view-item">
-                    <div class="record_view-item_label">
-                        Email
-                        <Copy :text="user.email" />
-                    </div>
+                    <div class="record_view-item_label">Email</div>
                     <div class="record_view-item_value">
-                        <a :href="'mailto:' + user.email">{{ user.email }}</a>
+                        <div>
+                            <a :href="'mailto:' + user.email">{{ user.email }}</a>
+                            <Copy :text="user.email" title="Copy email address" />
+                        </div>
                         <PostmarkSuppression :email="user.email" />
                     </div>
                 </div>
                 <div class="record_view-item">
-                    <div class="record_view-item_label">
-                        Phone Number
-                        <Copy v-if="user.userData?.phoneNumber" :text="formatPhone(user.userData.phoneNumber)" />
-                    </div>
+                    <div class="record_view-item_label">Phone Number</div>
                     <div class="record_view-item_value">
-                        <ViewPhone v-if="user.userData?.phoneNumber" :phone-number="user.userData.phoneNumber" />
+                        <template v-if="user.userData?.phoneNumber">
+                            <ViewPhone :phone-number="user.userData.phoneNumber" />
+                            <Copy :text="formatPhone(user.userData.phoneNumber)" title="Copy phone number" />
+                        </template>
                         <template v-else>–</template>
                     </div>
                 </div>
@@ -109,11 +109,11 @@
                     </div>
                 </div>
                 <div class="record_view-item">
-                    <div class="record_view-item_label">
-                        Request Login Link
-                        <Copy :text="requestLoginLink" />
+                    <div class="record_view-item_label">Request Login Link</div>
+                    <div class="record_view-item_value">
+                        {{ requestLoginLink }}
+                        <Copy :text="requestLoginLink" title="Copy login link" />
                     </div>
-                    <div class="record_view-item_value">{{ requestLoginLink }}</div>
                 </div>
             </div>
 
