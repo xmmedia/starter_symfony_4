@@ -16,7 +16,7 @@
 
             <ul class="sidebar_nav-nav">
                 <template v-if="loggedIn">
-                    <!--<li class="mb-2 lg:mb-0">
+                    <!--<li class="mb-2 lg:mb-1">
                         <RouterLink :to="{ name: 'admin-page' }" class="sidebar_nav-link">
                             <MenuLink label="Pages" icon="gear" />
                         </RouterLink>

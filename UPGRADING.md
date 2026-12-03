@@ -8,6 +8,11 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Menu item gap (`595b8c613`, Dec 2026)
+
+- The gap between menu items is now on the `li` (`mb-1`), not the link, so a plain link's `li` with `lg:mb-0` loses its
+  4px gap on desktop. Change those to `mb-2 lg:mb-1`, & drop the classes from a submenu's `li` (`MenuSubnav`)
+
 ## Scheduler & worker logs (Dec 2026)
 
 - The scheduler needs its own worker: add the second cron line (README, "Cron Jobs") on each server by hand, as
