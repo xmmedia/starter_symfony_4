@@ -78,6 +78,15 @@ export const dateTime = function (_dateTime, format = 'l F j, Y \\a\\t h:iK') {
     return Flatpickr.formatDate(_dateTime, format);
 };
 
+// a file's size in bytes, as KB (rounded up) or MB
+export const fileSize = (bytes) => {
+    if (bytes < 1024 * 1024) {
+        return `${Math.ceil(bytes / 1024)} KB`;
+    }
+
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+};
+
 export const money = function (value, decimals = 2) {
     const price = parseFloat(value / 100);
 

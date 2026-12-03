@@ -186,6 +186,9 @@
                 <FieldFile v-model="imageValue" accept="image/*" :preview="true">
                     Image field component with preview
                 </FieldFile>
+                <FieldFile v-model="existingPdfPreviewValue" :preview="true">
+                    File field component with preview & an existing PDF (other files show an icon & the name)
+                </FieldFile>
                 <FieldFile v-model="existingFileValue">
                     File field component with an existing file
                 </FieldFile>
@@ -1241,6 +1244,7 @@ const fileValue = ref(null);
 const imageValue = ref(null);
 const existingFileValue = ref({ file: '#', originalFilename: 'existing-file.pdf' });
 const notRemovableFileValue = ref({ file: '#', originalFilename: 'existing-file.pdf' });
+const existingPdfPreviewValue = ref({ file: '#', originalFilename: 'existing-file.pdf', mimeType: 'application/pdf' });
 const checkboxValue = ref(false);
 const checkboxPillValue = ref(false);
 

@@ -21,25 +21,30 @@
         <div v-if="!!$slots.help" class="field-help"><slot name="help" /></div>
 
         <div v-if="file" class="mt-2">
-            <template v-if="preview">
-                <img v-if="file instanceof UploadableFile && file.isImage"
-                     :src="file.url"
-                     class="w-50 border border-gray-300"
-                     alt="">
-                <template v-else-if="!(file instanceof UploadableFile) && file.file">
-                    <div>Existing:</div>
-                    <img v-if="!existingImageError"
-                         :src="file.file"
+            <template v-if="preview && url">
+                <div v-if="!isNew">Existing:</div>
+                <div v-if="isImage && imageError" class="text-sm italic text-gray-500">Image missing</div>
+                <a v-else-if="isImage" :href="url" target="_blank" class="inline-block">
+                    <img :src="url"
                          class="w-50 border border-gray-300"
-                         alt="Existing image"
-                         @error="existingImageError = true">
-                    <div v-else class="text-sm italic text-gray-500">Image missing</div>
-                </template>
+                         :alt="filename"
+                         @error="imageError = true">
+                </a>
+                <!-- eg a PDF: an icon & its name, opening it in a new tab -->
+                <a v-else :href="url" target="_blank" class="inline-flex items-center gap-2">
+                    <component :is="iconComponent"
+                               icon="file"
+                               class="size-10 shrink-0 fill-gray-500"
+                               width="40"
+                               height="40" />
+                    <span>
+                        {{ filename }}
+                        <span v-if="isNew" class="block text-sm text-gray-600">{{ fileSize(file.file.size) }}</span>
+                    </span>
+                </a>
             </template>
             <!-- an existing file that's already saved -->
-            <a v-else-if="!(file instanceof UploadableFile) && file.file" :href="file.file" target="_blank">
-                {{ file.originalFilename ?? 'Existing file' }}
-            </a>
+            <a v-else-if="!isNew && url" :href="url" target="_blank">{{ filename }}</a>
 
             <button v-if="removable" class="button-link block text-sm" type="button" @click="remove">
                 × Remove
@@ -49,11 +54,13 @@
 </template>
 
 <script setup>
-import { ref, useTemplateRef, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
 import { createId } from '@paralleldrive/cuid2';
 import { UploadableFile } from '@/common/classes/uploadableFile';
+import { fileSize } from '@/common/lib';
 
-// an UploadableFile once one's picked, or an existing file ({ file: url, originalFilename })
+// an UploadableFile once one's picked, or an existing file ({ file: url, originalFilename, mimeType }):
+// without a mimeType, an existing file's previewed as an image
 const file = defineModel({ type: Object, default: null });
 
 const props = defineProps({
@@ -67,7 +74,7 @@ const props = defineProps({
         type: Number,
         default: 1,
     },
-    // show an image's preview
+    // show an image's preview, or an icon & the name for other files (eg a PDF)
     preview: {
         type: Boolean,
         default: false,
@@ -76,6 +83,11 @@ const props = defineProps({
     removable: {
         type: Boolean,
         default: true,
+    },
+    // the icon for a file that isn't an image
+    iconComponent: {
+        type: String,
+        default: 'AdminIcon',
     },
     inputClasses: {
         type: [ String, Array, Object ],
@@ -93,13 +105,45 @@ const props = defineProps({
 
 const input = useTemplateRef('input');
 const tooSmall = ref(false);
-const existingImageError = ref(false);
+const imageError = ref(false);
+
+const isNew = computed(() => file.value instanceof UploadableFile);
+const url = computed(() => {
+    if (isNew.value) {
+        return file.value.url;
+    }
+
+    return file.value?.file ?? null;
+});
+const filename = computed(() => {
+    if (isNew.value) {
+        return file.value.file.name;
+    }
+
+    return file.value?.originalFilename ?? 'Existing file';
+});
+const isImage = computed(() => {
+    if (isNew.value) {
+        return file.value.isImage;
+    }
+
+    return !file.value?.mimeType || file.value.mimeType.startsWith('image/');
+});
 
 // the input's cleared when the file is, eg when the form's reset
-watch(file, (value) => {
-    existingImageError.value = false;
+watch(file, (value, oldValue) => {
+    imageError.value = false;
+    if (oldValue instanceof UploadableFile) {
+        URL.revokeObjectURL(oldValue.url);
+    }
     if (null === value && input.value) {
         input.value.value = '';
+    }
+});
+
+onBeforeUnmount(() => {
+    if (isNew.value) {
+        URL.revokeObjectURL(file.value.url);
     }
 });
 
