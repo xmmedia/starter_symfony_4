@@ -25,8 +25,9 @@
 }
 
 .sidebar_nav-nav li {
-    /* so we can control the positioning of the submenu arrow */
-    @apply relative;
+    /* relative so we can control the positioning of the submenu arrow; the gap between items is here, not on
+       the link, as a button keeps a child's margin inside its hover */
+    @apply relative mb-1;
 }
 
 .sidebar_nav-bottom_links {
