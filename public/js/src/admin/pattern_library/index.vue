@@ -1024,6 +1024,26 @@
             </ul>
         </div>
 
+        <p>
+            Anything else directly in the box (a note, errors, an empty message) is padded to line up with the
+            items, headers & lists, so it doesn't need <code>px-2</code>.
+        </p>
+        <div class="record_view-item_wrap">
+            <div class="record_view-header_wrap">
+                <h3 class="m-0">Section with a Note</h3>
+                <div class="record_view-header_actions">
+                    <a href="">Action Link</a>
+                </div>
+            </div>
+            <p class="mt-0 mb-2 text-sm text-gray-600">
+                A note about the section, lined up with the heading & items.
+            </p>
+            <ul class="field-errors" role="alert">
+                <li>An error from the last change.</li>
+            </ul>
+            <div class="italic">Nothing has been added yet.</div>
+        </div>
+
         <!-- ############################# -->
         <!-- ######### Alerts ############ -->
         <!-- ############################# -->

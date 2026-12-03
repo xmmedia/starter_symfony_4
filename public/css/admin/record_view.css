@@ -6,6 +6,16 @@
     > .record_list-wrap-wrap {
         @apply p-2;
     }
+    /* line everything else up with the items, headers & lists, which pad themselves */
+    > :not(
+        .record_view-item,
+        .record_view-item_group_wrap,
+        .record_view-header_wrap,
+        .record_list-wrap-wrap,
+        .record_list-wrap
+    ) {
+        @apply px-2;
+    }
     /* the count's margin is the space above the list */
     > .record_list-record_count + .record_list-wrap-wrap {
         @apply pt-0;
