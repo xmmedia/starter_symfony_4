@@ -78,8 +78,10 @@ export default defineConfig(({ command, mode, isPreview }) => {
                 '@': fileURLToPath(new URL('./public/js/src', import.meta.url)),
             },
         },
-        css: {
-            devSourcemap: true,
+        dev: {
+            sourcemap: {
+                css: true,
+            },
         },
         server: {
             host: true,
