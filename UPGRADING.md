@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## vue-draggable-plus (Dec 2026)
+
+- `vuedraggable` (unmaintained) is replaced by `vue-draggable-plus`. Swap each `<draggable>` for
+  `<VueDraggable>` (`import { VueDraggable } from 'vue-draggable-plus'`): drop `item-key` & the `#item="{ element }"`
+  slot for a plain `v-for` over the same `v-model` array, keyed on its ID. Sortable options (`handle`, `ghost-class`,
+  `animation`…) & events (`@end`, `@update`…) stay as props
+- `vuedraggable` brought in `sortablejs`: if the project imports it directly, add it to `package.json` itself
+
 ## Menu item gap (`595b8c613`, Dec 2026)
 
 - The gap between menu items is now on the `li` (`mb-1`), not the link, so a plain link's `li` with `lg:mb-0` loses its
