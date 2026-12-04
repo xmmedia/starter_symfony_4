@@ -1,5 +1,5 @@
 <template>
-    <AdminModal @opened="opened" @closed="emit('closed')">
+    <AdminModal @closed="emit('closed')">
         <template #default="{ close }">
             <LoadingSpinner v-if="working" class="p-12 text-center">
                 <slot name="working" />
@@ -11,12 +11,12 @@
                 </div>
                 <slot name="additional" />
                 <div class="mt-8">
-                    <button ref="confirmButton"
-                            :class="confirmButtonClasses"
+                    <button :class="confirmButtonClasses"
+                            :autofocus="!critical"
                             type="button"
                             @click="emit('confirm', close)"><slot name="confirm-text">{{ confirmText }}</slot></button>
-                    <button ref="cancelButton"
-                            class="form-action button-link"
+                    <button class="form-action button-link"
+                            :autofocus="critical"
                             type="button"
                             @click="close"><slot name="cancel-text">{{ cancelText }}</slot></button>
                 </div>
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { computed, useTemplateRef } from 'vue';
+import { computed } from 'vue';
 
 /**
  * Emits `confirm` with the modal's `close()`: the modal stays open until it's called (eg to show `working`). Cancel,
@@ -58,9 +58,6 @@ const props = defineProps({
     },
 });
 
-const confirmButton = useTemplateRef('confirmButton');
-const cancelButton = useTemplateRef('cancelButton');
-
 const confirmButtonClasses = computed(() => {
     if (props.critical) {
         return 'button button-critical button-critical-solid';
@@ -68,10 +65,4 @@ const confirmButtonClasses = computed(() => {
 
     return 'button';
 });
-
-// focus moved by code after a click doesn't match :focus-visible, so the button wouldn't show
-// it's the one Enter presses
-const opened = () => {
-    (props.critical ? cancelButton : confirmButton).value?.focus({ focusVisible: true });
-};
 </script>

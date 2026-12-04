@@ -1,5 +1,5 @@
 <template>
-    <div class="field-wrap">
+    <div class="field-wrap" data-opens-on-focus>
         <slot :id="id" name="label">
             <label :for="id"><slot /></label>
         </slot>

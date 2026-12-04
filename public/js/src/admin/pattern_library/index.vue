@@ -1135,6 +1135,10 @@
         <!-- ########## Modal ############ -->
         <!-- ############################# -->
         <h2>Modal</h2>
+        <p>
+            When it opens, it focuses what has <code>autofocus</code>, the first field, or the main button when the
+            first field's a date picker or multiselect, not the ×.
+        </p>
         <button type="button" class="button" @click="modalOpen = true">Open Modal</button>
 
         <AdminModal v-if="modalOpen" @closed="modalOpen = false">

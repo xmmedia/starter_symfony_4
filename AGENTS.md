@@ -474,6 +474,10 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
   it would otherwise (eg close a modal) once it's empty
 - A date field is `FieldDate` (`common/field_date.vue`, flatpickr through `vue-flatpickr-component`, `v-model` a
   `Y-m-d` string). In a modal it needs `in-modal`, or its calendar's behind the dialog
+- A modal (`common/modal.vue`), when it opens, focuses the element with `autofocus`, the first field, or the first
+  enabled submit or `.button` (eg Save) when the first field's a date picker or multiselect (they open when focused),
+  not the ×. Put `autofocus` on Cancel when the main action's scary. Wrap any other field that opens when focused in
+  `data-opens-on-focus` (`FieldDate` is). A modal that shows a spinner first calls its exposed `focus()` once loaded
 - To ask before an action, use `common/confirm_modal.vue` (`AdminDelete` & `CheckToggle` do). Set `critical` for a
   scary one (a delete, revoke…): a red button & Cancel focused, so Enter cancels. Focus moved by code needs
   `focus({ focusVisible: true })`, or the ring doesn't show after a click

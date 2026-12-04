@@ -71,6 +71,7 @@ onMounted(() => {
 
     nextTick(() => {
         dialog.value.showModal();
+        focus();
         emit('opened');
     });
 });
@@ -88,6 +89,47 @@ const close = () => {
     }
 
     closed();
+};
+
+// the browser focuses the first thing it can, the ×, so focus the one with autofocus (eg Cancel on a scary action),
+// the first field, or the main button. A date picker or multiselect opens when it's focused, covering the form (&
+// they're usually filled in), so when the first field's one, it's the button. Focus moved by code after a click doesn't
+// match :focus-visible, so it wouldn't show what has it. A modal that shows a spinner first calls focus() once loaded
+const pickers = '.flatpickr-input, .multiselect, [data-opens-on-focus]';
+const textFields = 'input:not([type="checkbox"], [type="radio"]), textarea';
+const actions = '[type="submit"], .button';
+
+// skips ones in a modal opened from this one
+const find = (selector) => [ ...dialog.value.querySelectorAll(selector) ]
+    .find((el) => el.closest('dialog') === dialog.value && !el.disabled && el.checkVisibility());
+
+const focusTarget = () => {
+    const autofocus = find('[autofocus]');
+    if (autofocus) {
+        return autofocus;
+    }
+
+    const field = find(`${textFields}, select, ${pickers}`);
+    if (field && !field.matches(pickers)) {
+        return field;
+    }
+
+    return find(actions);
+};
+
+const focus = () => {
+    const target = focusTarget();
+    if (!target) {
+        return;
+    }
+
+    // the browser's already focused one with autofocus, & focusing it again wouldn't show it. Text fields always show
+    // it, & blurring one would run its blur handlers (eg validation)
+    if (document.activeElement === target && !target.matches(textFields)) {
+        target.blur();
+    }
+    // the button's often at the bottom of a long form: leave it scrolled to the top
+    target.focus({ focusVisible: true, preventScroll: target.matches(actions) });
 };
 
 // Escape: browsers only let the first one be prevented, so a second in a row still closes it
@@ -108,10 +150,11 @@ const backdropClicked = () => {
 const open = () => {
     if (!dialog.value.open) {
         dialog.value.showModal();
+        focus();
     }
 };
 
-defineExpose({ open });
+defineExpose({ open, focus });
 
 const closed = () => {
     setTimeout(() => {
