@@ -23,6 +23,7 @@ import FormButton from './common/form_button.vue';
 import PublicIcon from './common/public_icon.vue';
 import UserModal from './common/modal.vue';
 import LocalTime from './common/local_time.vue';
+import Alert from './common/alert.vue';
 
 import { MeQuery } from './user/queries/user.query.graphql';
 import { reloadOnChangedBuild } from './common/router_helpers';
@@ -73,7 +74,8 @@ apolloClient.query({ query: MeQuery })
             .component('FormButton', FormButton)
             .component('PublicIcon', PublicIcon)
             .component('UserModal', UserModal)
-            .component('LocalTime', LocalTime);
+            .component('LocalTime', LocalTime)
+            .component('Alert', Alert);
 
         app.mount('#app');
     })

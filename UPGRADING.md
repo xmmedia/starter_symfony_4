@@ -8,6 +8,17 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Alert component (Dec 2026)
+
+- `PublicAlert` is replaced by the global `Alert` (`common/alert.vue`). Swap each `<PublicAlert class="alert-success">`
+  for `<Alert type="success" class="max-w-lg my-8">` & drop its import. Move an action into `#action`, & use
+  `action-below` where the action sat under the message (`flex-wrap` & `mt-4`). Switch the project's raw `.alert`
+  divs in Vue to `Alert` too. Success & info alerts are now `role="status"` (`PublicAlert` was always `alert`), so
+  screen readers don't interrupt for them
+- `.alert` now centres & spaces its message & action, & wraps the action below on narrow screens: drop `pl-4` from
+  actions & `items-center gap-x-4` from alerts. In a raw `.alert` (Twig) with an action, the message has to be in an
+  element, not bare text, or the action always wraps below it
+
 ## vue-draggable-plus (Dec 2026)
 
 - `vuedraggable` (unmaintained) is replaced by `vue-draggable-plus`. Swap each `<draggable>` for

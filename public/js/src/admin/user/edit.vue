@@ -23,9 +23,7 @@
             <p><RouterLink :to="{ name: 'admin-user' }">Return to user list</RouterLink></p>
         </div>
 
-        <div v-else-if="!canEdit" class="alert alert-warning">
-            Only a super admin can change a super admin.
-        </div>
+        <Alert v-else-if="!canEdit" type="warning">Only a super admin can change a super admin.</Alert>
 
         <form v-else-if="showForm" method="post" novalidate @submit.prevent="submit">
             <FormError :v="v$" />

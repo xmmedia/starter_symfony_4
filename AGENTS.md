@@ -463,6 +463,8 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
 - State stores (Pinia): `public/js/src/admin/stores/`, `public/js/src/user/stores/`
 - Validators (Vuelidate): Files ending in `.validation.js`
 - State machines (XState): `public/js/src/common/state_machines.js`
+- An alert is `Alert` (`common/alert.vue`, global): a `type` (sets the colour & role), the message & at most one action
+  (a link or `button-link`, never a `.button`) in `#action`, which wraps below on narrow screens (`action-below`: always)
 - A tick on a record list or view is `AdminIconCheck` (`common/admin_icon_check.vue`, global): green-600 when it's
   checked, gray-400 when it isn't. In a list column where few rows are checked & the tick isn't clickable (eg a
   default), show it only when it's checked, with `sr-only` text saying what it means

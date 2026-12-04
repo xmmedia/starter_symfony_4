@@ -11,9 +11,9 @@
                 </span>
 
                 {% if flashMessage.action is defined %}
-                    <span>{{ flashMessage.action|raw }}</span>
+                    <span class="whitespace-nowrap">{{ flashMessage.action|raw }}</span>
                 {% elseif flashMessage.dismiss is defined and flashMessage.dismiss %}
-                    <span><a href="">Dismiss</a></span>
+                    <span class="whitespace-nowrap"><a href="">Dismiss</a></span>
                 {% endif %}
 
             {% else %}

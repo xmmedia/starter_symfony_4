@@ -2,10 +2,12 @@
     <PublicFormWrap>
         <template #heading>Password Reset</template>
 
-        <PublicAlert v-if="state.matches('changed')" class="alert-success">
+        <Alert v-if="state.matches('changed')" type="success" class="max-w-lg my-8">
             Your password has been reset.
-            <RouterLink :to="{ name: 'login' }" class="pl-4">Sign In</RouterLink>
-        </PublicAlert>
+            <template #action>
+                <RouterLink :to="{ name: 'login' }">Sign In</RouterLink>
+            </template>
+        </Alert>
 
         <form v-if="showForm" method="post" @submit.prevent="submit">
             <FormError :v="v$" />
@@ -63,7 +65,6 @@ import { required, sameAs } from '@vuelidate/validators';
 import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
 import FieldPassword from '@/common/field_password_with_errors.vue';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
-import PublicAlert from '@/common/public_alert.vue';
 import { UserRecoverReset } from '@/user/queries/user.mutation.graphql';
 import userValidation, { useRejectedPasswords } from '@/common/validation/user';
 

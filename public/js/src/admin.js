@@ -26,6 +26,7 @@ import AdminModal from './common/modal.vue';
 import ActionMenu from './common/action_menu.vue';
 import AdminDelete from './admin/admin_delete/index.vue';
 import LocalTime from './common/local_time.vue';
+import Alert from './common/alert.vue';
 
 import { MeQuery } from './admin/queries/user.query.graphql';
 import { reloadOnChangedBuild } from './common/router_helpers';
@@ -79,7 +80,8 @@ apolloClient.query({ query: MeQuery })
             .component('AdminModal', AdminModal)
             .component('ActionMenu', ActionMenu)
             .component('AdminDelete', AdminDelete)
-            .component('LocalTime', LocalTime);
+            .component('LocalTime', LocalTime)
+            .component('Alert', Alert);
 
         app.mount('#app');
     })

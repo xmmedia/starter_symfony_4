@@ -1048,25 +1048,43 @@
         <!-- ######### Alerts ############ -->
         <!-- ############################# -->
         <h2>Alerts</h2>
-        <div class="alert alert-success">
-            <div>Success Message!</div>
-            <a href="" class="pl-4">×</a>
-        </div>
-        <div class="alert alert-info">
-            <div>Information Message<br>With two lines</div>
-            <a href="" class="pl-4">×</a>
-        </div>
-        <div class="alert alert-warning">
-            <div>Warning Message<br>Don't do that</div>
-            <a href="" class="pl-4">×</a>
-        </div>
-        <div class="alert alert-danger">
-            <div>Danger Warning – You are going to break something. Donec ullamcorper nulla non metus auctor fringilla.
-                Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec ullamcorper nulla non metus auctor
-                fringilla. Donec sed odio dui. Donec ullamcorper nulla non metus auctor fringilla.
-            </div>
-            <a href="" class="pl-4">×</a>
-        </div>
+        <Alert type="success">
+            Success Message!
+            <template #action><a href="">×</a></template>
+        </Alert>
+        <Alert type="info">
+            Information Message<br>With two lines
+            <template #action><a href="">×</a></template>
+        </Alert>
+        <Alert type="warning">
+            Warning Message<br>Don't do that
+            <template #action><a href="">×</a></template>
+        </Alert>
+        <Alert type="danger">
+            Danger Warning – You are going to break something. Donec ullamcorper nulla non metus auctor fringilla.
+            Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec ullamcorper nulla non metus auctor
+            fringilla. Donec sed odio dui. Donec ullamcorper nulla non metus auctor fringilla.
+            <template #action><a href="">×</a></template>
+        </Alert>
+
+        <h3>With messages</h3>
+        <Alert type="warning">
+            You're looking at another user's dashboard.
+            <template #action>
+                <button type="button" class="button-link">Back to yours</button>
+            </template>
+        </Alert>
+        <Alert type="danger">
+            There was a problem deactivating the users. Please try again.
+            <template #action>
+                <button type="button" class="button-link">Dismiss</button>
+            </template>
+        </Alert>
+        <Alert type="success" action-below>
+            A password reset link has been sent by email.
+            Please follow the instructions within the email to reset your password.
+            <template #action><a href="">Return to Sign In</a></template>
+        </Alert>
 
         <!-- ############################# -->
         <!-- ######### Badges ############ -->
@@ -1148,9 +1166,7 @@
                     Paragraph text with <a href="">a link</a>
                     and <button type="button" class="button-link">a button link</button>.
                 </p>
-                <div class="alert alert-info">
-                    <div>An alert in a modal, with <a href="">a link</a>.</div>
-                </div>
+                <Alert type="info">An alert in a modal, with <a href="">a link</a>.</Alert>
                 <div class="field-wrap">
                     <label for="pattern-library-modal-text">Text field</label>
                     <ul class="field-errors">

@@ -4,15 +4,13 @@
 
         <form class="p-4" method="post" novalidate @submit.prevent="submit">
             <FormError :v="v$" />
-            <div v-if="state.matches('saved')"
-                 class="alert alert-success mb-4"
-                 role="alert">
-                <div>
-                    Your password has been updated.<br>
-                    You will need to login again.
-                </div>
-                <a href="/login" class="pl-4">Go to Sign In</a>
-            </div>
+            <Alert v-if="state.matches('saved')" type="success" class="mb-4">
+                Your password has been updated.<br>
+                You will need to login again.
+                <template #action>
+                    <a href="/login">Go to Sign In</a>
+                </template>
+            </Alert>
 
             <!-- this is for the browser so it can generate a new password -->
             <div class="hidden">

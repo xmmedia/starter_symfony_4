@@ -2,14 +2,13 @@
     <PublicFormWrap>
         <template #heading>Password Reset</template>
 
-        <PublicAlert v-if="state.matches('requested')" class="alert-success flex-wrap">
+        <Alert v-if="state.matches('requested')" type="success" action-below class="max-w-lg my-8">
             A password reset link has been sent by email.
             Please follow the instructions within the email to reset your password.
-            <RouterLink v-if="!rootStore.loggedIn"
-                        :to="{ name: 'login' }"
-                        class="mt-4">Return to Sign In
-            </RouterLink>
-        </PublicAlert>
+            <template v-if="!rootStore.loggedIn" #action>
+                <RouterLink :to="{ name: 'login' }">Return to Sign In</RouterLink>
+            </template>
+        </Alert>
 
         <form v-if="showForm" method="post" @submit.prevent="submit">
             <FormError :v="v$" />
@@ -54,7 +53,6 @@ import { email as emailValidator, required } from '@vuelidate/validators';
 import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
 import FieldEmail from '@/common/field_email.vue';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
-import PublicAlert from '@/common/public_alert.vue';
 import { UserRecoverInitiate } from '@/user/queries/user.mutation.graphql';
 import { useRoute } from 'vue-router';
 

@@ -2,7 +2,7 @@
     <PublicFormWrap>
         <template #heading>Sign In</template>
 
-        <PublicAlert v-if="lastErrorMessage" ref="alertEl" class="alert-warning">{{ lastErrorMessage }}</PublicAlert>
+        <Alert v-if="lastErrorMessage" ref="alertEl" type="warning" class="max-w-lg my-8">{{ lastErrorMessage }}</Alert>
 
         <form v-if="state.matches('ready')" method="post" @submit.prevent="submitStep1">
             <!-- field names match what Symfony uses by default -->
@@ -81,14 +81,16 @@
             </RouterLink>
         </form>
 
-        <div v-if="state.matches('sent')" class="alert alert-success">
-            <div>A magic link has been sent to your email. Click the link in the email to access your account.</div>
-            <button type="button"
-                    class="button-link flex items-center gap-x-1 pl-4 fill-current"
-                    @click="sendEvent({ type: 'BACK' })">
-                <PublicIcon icon="arrow-section" width="12" height="12" class="rotate-90" /> Back
-            </button>
-        </div>
+        <Alert v-if="state.matches('sent')" type="success">
+            A magic link has been sent to your email. Click the link in the email to access your account.
+            <template #action>
+                <button type="button"
+                        class="button-link flex items-center gap-x-1 fill-current"
+                        @click="sendEvent({ type: 'BACK' })">
+                    <PublicIcon icon="arrow-section" width="12" height="12" class="rotate-90" /> Back
+                </button>
+            </template>
+        </Alert>
     </PublicFormWrap>
 </template>
 
@@ -106,7 +108,6 @@ import { AuthLast } from '@/user/queries/auth.query.graphql';
 import { UserLoginLink } from '@/user/queries/user.mutation.graphql';
 import FieldPassword from '@/common/field_password.vue';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
-import PublicAlert from '@/common/public_alert.vue';
 import { email as emailValidator } from '@vuelidate/validators';
 
 const router = useRouter();

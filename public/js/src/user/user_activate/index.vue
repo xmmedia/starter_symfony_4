@@ -2,10 +2,12 @@
     <PublicFormWrap>
         <template #heading>Activate Account</template>
 
-        <PublicAlert v-if="state.matches('verified')" class="alert-success">
+        <Alert v-if="state.matches('verified')" type="success" class="max-w-lg my-8">
             Your account is now active.
-            <RouterLink :to="{ name: 'login' }" class="pl-4">Sign In</RouterLink>
-        </PublicAlert>
+            <template #action>
+                <RouterLink :to="{ name: 'login' }">Sign In</RouterLink>
+            </template>
+        </Alert>
 
         <form v-if="showForm" method="post" @submit.prevent="submit">
             <FormError :v="v$" />
@@ -68,7 +70,6 @@ import userValidation, { useRejectedPasswords } from '@/common/validation/user';
 import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
 import { useMutation } from '@vue/apollo-composable';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
-import PublicAlert from '@/common/public_alert.vue';
 
 const router = useRouter();
 const rootStore = useRootStore();

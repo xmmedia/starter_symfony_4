@@ -24,7 +24,7 @@
 
         <!-- shown if they dismiss the modal while still signed out -->
         <div v-else-if="inSession({ signedOut: 'banner' })"
-             class="alert alert-warning fixed z-50 items-center gap-x-4 inset-x-4 bottom-4 shadow-lg text-gray-900"
+             class="alert alert-warning fixed z-50 inset-x-4 bottom-4 shadow-lg text-gray-900"
              role="alert">
             <div>You've been signed out. Sign in again to continue.</div>
             <div class="flex items-center gap-x-4 shrink-0">
