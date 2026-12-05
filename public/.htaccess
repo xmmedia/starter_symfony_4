@@ -346,9 +346,14 @@ Options -MultiViews
 <IfModule mod_headers.c>
 
     # The `Permissions-Policy` response header allows a site to control which features and APIs can be used in the browser.
-    # Generated from: https://www.permissionspolicy.com/
-    # everything, excluding picture-in-picture, publickey-credentials-get, sync-xhr, clipboard-write, hid, sync-script
-    Header set Permissions-Policy "interest-cohort=(), accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), cross-origin-isolated=(), display-capture=(), document-domain=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), fullscreen=(), geolocation=(), gyroscope=(), keyboard-map=(), magnetometer=(), microphone=(), midi=(), navigation-override=(), payment=(), screen-wake-lock=(), usb=(), web-share=(), xr-spatial-tracking=(), clipboard-read=(), gamepad=(), speaker-selection=(), conversion-measurement=(), focus-without-user-activation=(), idle-detection=(), serial=(), trust-token-redemption=(), unload=(), window-management=(), vertical-scroll=()"
+    # Only Chromium browsers read this header & they ignore names they don't know (incl. ones behind a flag).
+    # There's no "deny all", so each feature is listed. Blocked: everything that can prompt the user (most people
+    # click Allow) or reads device/sensor data. When Chrome ships a new feature, add it only if it does either.
+    # Allowed on purpose: passkeys (publickey-credentials-*), FedCM (identity-credentials-get), storage-access
+    # (embeds' cookies), encrypted-media (DRM in embeds), autoplay, fullscreen, picture-in-picture, clipboard-write,
+    # sync-xhr & unload (old scripts), plus the features that don't prompt & expose little (gamepad, AI APIs, etc.)
+    # Remove a feature from the list if the site needs it (eg local-fonts for a font picker in an editor).
+    Header set Permissions-Policy "accelerometer=(), bluetooth=(), camera=(), captured-surface-control=(), clipboard-read=(), compute-pressure=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), local-network=(), local-network-access=(), loopback-network=(), magnetometer=(), microphone=(), midi=(), otp-credentials=(), payment=(), serial=(), speaker-selection=(), usb=(), web-app-installation=(), window-management=(), xr-spatial-tracking=()"
 
     # `mod_headers` cannot match based on the content-type, however,
     # the `Permissions-Policy` response header should be send only for
