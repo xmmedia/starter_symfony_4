@@ -22,6 +22,7 @@
                     :to="{ name: 'admin-user-edit', params: { userId: props.userId } }"
                     class="header-action header-action-main">Edit User</RouterLink>
         <div class="header-secondary_actions">
+            <button v-if="state.matches('loaded')" type="button" class="button-link" @click="refresh">Refresh</button>
             <RouterLink :to="{ name: 'admin-user' }">Return to list</RouterLink>
         </div>
     </Teleport>
@@ -60,7 +61,7 @@
                             <a :href="'mailto:' + user.email">{{ user.email }}</a>
                             <Copy :text="user.email" title="Copy email address" />
                         </div>
-                        <PostmarkSuppression :email="user.email" />
+                        <PostmarkSuppression ref="postmarkSuppression" :email="user.email" />
                     </div>
                 </div>
                 <div class="record_view-item">
@@ -108,7 +109,9 @@
                 </div>
             </div>
 
-            <AuthLog :user-id="props.userId" :email="user.email" />
+            <AuthLog ref="authLog"
+                     :user-id="props.userId"
+                     :email="user.email" />
 
             <div v-if="canEdit" class="record_view-actions">
                 <AdminDelete record-desc="user" @delete="deleteUser">
@@ -127,7 +130,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useRootStore } from '@/admin/stores/root';
@@ -171,7 +174,10 @@ useHead({
     title: () => (state.value.matches('loaded') ? user.value.name + ' | ' : '') + 'Users | Admin',
 });
 
-const { onResult, onError } = useQuery(GetUserViewQuery, { userId: props.userId });
+const authLog = useTemplateRef('authLog');
+const postmarkSuppression = useTemplateRef('postmarkSuppression');
+
+const { onResult, onError, refetch } = useQuery(GetUserViewQuery, { userId: props.userId });
 onResult(({ data: { User } }) => {
     if (!User) {
         sendEvent({ type: 'NOT_FOUND' });
@@ -187,6 +193,12 @@ onResult(({ data: { User } }) => {
 onError(() => {
     sendEvent({ type: 'ERROR' });
 });
+
+const refresh = () => {
+    refetch();
+    authLog.value?.refresh();
+    postmarkSuppression.value?.refresh();
+};
 
 const showView = computed(
     () => state.value.matches('loaded') || state.value.matches('deleting') || state.value.matches('deleted'),

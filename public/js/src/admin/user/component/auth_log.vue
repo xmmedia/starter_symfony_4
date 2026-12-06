@@ -112,7 +112,7 @@ const offset = ref(0);
 const copyAuthLogIds = computed(() => latestAuthLogIdsPerIp(authLogs.value));
 const headings = [ 'Date/Time', 'Event', 'IP Address', 'User Agent', 'Error', '' ];
 
-const { onResult, onError } = useQuery(
+const { onResult, onError, refetch } = useQuery(
     GetUserAuthLogsQuery,
     () => ({ userId: props.userId, offset: offset.value, limit: 30 }),
 );
@@ -137,6 +137,8 @@ const authLogRoute = computed(() => ({
     name:  'admin-auth-log',
     query: { filters: { q: props.email, dateRange: 'ALL', eventType: 'ALL' } },
 }));
+
+defineExpose({ refresh: () => refetch() });
 
 const userViewRoute = (user) => ({ name: 'admin-user-view', params: { userId: user.userId } });
 </script>

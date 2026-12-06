@@ -57,7 +57,7 @@ const suppressionData = ref({
     espUrl: '',
 });
 
-const { onResult, onError } = useQuery(GetEmailSuppressionQuery, { email: props.email });
+const { onResult, onError, refetch } = useQuery(GetEmailSuppressionQuery, () => ({ email: props.email }));
 
 onResult(({ data }) => {
     if (data?.EmailSuppression) {
@@ -72,4 +72,6 @@ onError((error) => {
     logError(error);
     sendEvent({ type: 'ERROR' });
 });
+
+defineExpose({ refresh: () => refetch() });
 </script>
