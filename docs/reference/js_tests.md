@@ -1,0 +1,42 @@
+# JS tests
+
+Vitest, with `@vue/test-utils` & `@pinia/testing`.
+
+## Running
+
+- Run them: `ddev yarn test:unit`; watch mode: `ddev yarn test:unit:watch`
+- One file: `ddev yarn vitest run public/js/tests/common/lib.spec.js`
+- They run in `bin/check` & both CI pipelines
+
+## Setup & conventions
+
+- `vitest.config.mjs` is standalone, not merged with `vite.config.mjs`: it only has the Vue &
+  GraphQL plugins & the `@` alias. It runs in jsdom, in the `America/Edmonton` time zone
+- Specs are `public/js/tests/**/*.spec.js`, mirroring `public/js/src/` (eg
+  `public/js/tests/admin/stores/root.spec.js`). Helpers are in `public/js/tests/helpers/`
+- `public/js/tests/` is excluded from the deploy's rsync (`.gitlab-ci.yml`): it's under the
+  web root, so it would otherwise be publicly accessible
+- `public/js/tests/setup.js` registers the globals `admin.js` & `user.js` register (`v-focus`,
+  `FieldError`), stubs `IntersectionObserver` & unmounts components after each test
+- Import `describe`/`it`/`expect`/`vi` from `vitest` (no globals). Mocks & stubbed globals are
+  reset after each test
+- Mount components with `@vue/test-utils`. Anything that uses the router gets a real memory
+  router from `createTestRouter()`. Route leave guards (`addLeaveConfirmation()`) only run for
+  a component rendered by a route, through `RouterView`
+- Stores: `createTestingPinia()` from `@pinia/testing`, with `createSpy: vi.fn`. Pass
+  `stubActions: false` to test a store's own actions. Otherwise its actions are stubbed & getters
+  can be set directly (eg `rootStore.loggedIn = true`)
+- `setup.js` loads `field_error.vue`, which loads `lib.js`, so `lib.js` is already imported before a spec's
+  `vi.mock()` applies: to mock one of `lib.js`'s own imports (eg `@sentry/vue`), `vi.resetModules()` & import
+  `lib.js` dynamically (see `lib.spec.js`)
+- jsdom can't navigate or reload. Swap `location` for a plain object with `vi.stubGlobal('location', …)` (eg
+  `{ origin, reload: vi.fn() }`): assigning `window.location` then replaces it, so the test can check where it went
+  (see `router_helpers.spec.js`). Don't silence jsdom's "Not implemented" with a `console.error` spy: it doesn't reach it
+- jsdom has no `<dialog>` methods, `checkVisibility()` or popover methods, & no `URL.createObjectURL()`:
+  `helpers/components_dom.js` stubs the first three, & `field_file.spec.js` stubs the object URLs
+- Mock `@/common/apollo` with `vi.mock()` rather than making requests. To test an Apollo link,
+  use `run()` & `flush()` from `helpers/apollo_link.js`: Apollo delivers results asynchronously
+- Validation rules: run a rule with `validate()` from `helpers/validation.js` (mock `hibp` for
+  the password rules). To test them through `useVuelidate()`, call it in a component's `setup`
+  (eg `admin/user/form.spec.js`). Lazy rules (`$lazy`) don't run until the field's `$touch()`ed
+- Use `@faker-js/faker` for test data

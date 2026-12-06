@@ -49,7 +49,8 @@ This is a Symfony 8 starter template for creating web applications at XM Media. 
 - Single PHP test: `bin/phpunit tests/Path/To/TestFile.php`
 - Test with coverage (HTML): `ddev composer test:coverage` (PCOV, so Xdebug can stay off)
 - Show deprecations: `composer test:deprecations`
-- JS/Frontend tests: `yarn test:unit` – not working at the moment
+- JS/Vue tests (Vitest): `ddev yarn test:unit`; watch mode: `ddev yarn test:unit:watch`. Specs are in
+  `public/js/tests/`, mirroring `public/js/src/`; see `docs/reference/js_tests.md` for how they're set up
 
 ### Code Quality & Linting
 - Run all checks: `bin/check_full` (runs composer normalize, rector, php-cs-fixer, bin/generate_schema, then bin/check)

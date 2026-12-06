@@ -26,6 +26,7 @@ step "Container lint" ddev exec php bin/console lint:container
 # runs on the host, not in DDEV, with runtime indexing, so it boots the app
 step "Symfony Language Tools" symfony lsp:check
 step "PHPUnit tests" ddev exec composer test
+step "Vitest (JS tests)" ddev exec yarn test:unit
 
 # security checks
 step "Symfony security check" symfony security:check

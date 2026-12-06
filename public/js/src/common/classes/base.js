@@ -28,7 +28,7 @@ export default class BaseClass {
             throw new ReferenceError(
                 'Keys missing in class/object.\nMissing key(s): ' + missingKeys.join(', ')
                 + '\nRequired key(s): ' + requiredKeys.join(', ')
-                + '\nIncluded in class: ' + Object.keys(object).join(', '),
+                + '\nIncluded in class: ' + Object.keys(object).filter((key) => this.hasKeys([ key ], object)).join(', '),
             );
         }
     }

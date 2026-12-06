@@ -8,6 +8,18 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## JS tests (Dec 2026)
+
+- Vitest now has real specs (`public/js/tests/`, see `docs/reference/js_tests.md`) & runs in `bin/check` & CI. Take
+  the whole of `vitest.config.mjs` & `public/js/tests/` (delete `vitest.config.js` & `jest.config.js`), plus
+  `@pinia/testing` & the `test:unit`/`test:unit:watch` scripts: `test:unit` is now `vitest run`, so CI doesn't hang in
+  watch mode
+- Take Vitest 5 & jsdom 30 or later too. jsdom needs Node 22.22, 24.15 or 26+, & `@pinia/testing` needs Pinia 4.1+
+  (`"pinia": "^4.1.0"`), or the specs won't run
+- The specs test the starter's own components & modules, so a spec fails where the project has changed one: update
+  the spec to the project's behaviour, & delete the specs for anything the project removed
+- `public/js/tests/` is under the web root, so add `--exclude "/public/js/tests/"` to the deploy's rsync
+
 ## Alert component (Dec 2026)
 
 - `PublicAlert` is replaced by the global `Alert` (`common/alert.vue`). Swap each `<PublicAlert class="alert-success">`

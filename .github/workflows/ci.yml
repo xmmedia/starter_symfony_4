@@ -115,6 +115,9 @@ jobs:
       - name: Lint CSS
         run: yarn lint:css
 
+      - name: Run JS tests
+        run: yarn test:unit
+
       - name: Run PHPUnit tests
         run: |
           mkdir -p public/build
