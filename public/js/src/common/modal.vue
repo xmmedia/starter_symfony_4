@@ -156,8 +156,15 @@ const open = () => {
 
 defineExpose({ open, focus });
 
+// close() & the dialog's close event both call it, so it's only sent once per close
+let closedTimer = null;
 const closed = () => {
-    setTimeout(() => {
+    if (closedTimer) {
+        return;
+    }
+
+    closedTimer = setTimeout(() => {
+        closedTimer = null;
         emit('closed');
     }, 1000); // time matches the CSS dialog + bg animation duration + extra buffer
 };
