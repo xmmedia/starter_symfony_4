@@ -12,7 +12,10 @@ const pageNumbers = (wrapper) => wrapper.findAll('button, a, span')
 // the component uses the router even when it isn't linking to pages, as it always has one in the app
 const mountPagination = async (options) => mount(Pagination, {
     ...options,
-    global: { plugins: [ await createTestRouter([ 'user-list' ]) ] },
+    global: {
+        ...options.global,
+        plugins: [ await createTestRouter([ 'user-list' ]), ...(options.global?.plugins ?? []) ],
+    },
 });
 
 describe('Pagination', () => {
