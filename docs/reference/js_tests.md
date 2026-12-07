@@ -48,5 +48,10 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   use `run()` & `flush()` from `helpers/apollo_link.js`: Apollo delivers results asynchronously
 - Validation rules: run a rule with `validate()` from `helpers/validation.js` (mock `hibp` for
   the password rules). To test them through `useVuelidate()`, call it in a component's `setup`
-  (eg `admin/user/form.spec.js`). Lazy rules (`$lazy`) don't run until the field's `$touch()`ed
+  (`setUpForm()` from `helpers/form.js`, eg `admin/user/form.spec.js`). Lazy rules (`$lazy`) don't run until the
+  field's `$touch()`ed
+- Find things the way a user would, with `helpers/wrapper.js`, rather than writing the lookup out in a spec:
+  `fieldByLabel()`, `hasLabel()`, `buttonByText()`, `normalizedText()`, `submitForm()`, `confirmDialog()` &
+  `confirmButtons()` (a `ConfirmModal`'s), & `graphQlError()` for a rejected mutation (but write the error out in a
+  spec of the code that reads it, so its shape's visible)
 - Use `@faker-js/faker` for test data

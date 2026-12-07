@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Pagination from '@/common/pagination.vue';
 import { createTestRouter } from '../helpers/router';
+import { buttonByText } from '../helpers/wrapper';
 
 // the page numbers, as shown: the links & the current page
 const pageNumbers = (wrapper) => wrapper.findAll('button, a, span')
@@ -47,7 +48,7 @@ describe('Pagination', () => {
             props: { count: 300, itemsPerPage: 30 },
         });
 
-        await wrapper.findAll('button').find((button) => '3' === button.text()).trigger('click');
+        await buttonByText(wrapper, '3').trigger('click');
 
         expect(wrapper.emitted('update:offset')).toEqual([ [ 60 ] ]);
     });
@@ -57,7 +58,7 @@ describe('Pagination', () => {
             props: { count: 300, itemsPerPage: 30 },
         });
 
-        await wrapper.findAll('button').find((button) => '>>' === button.text()).trigger('click');
+        await buttonByText(wrapper, '>>').trigger('click');
 
         expect(wrapper.emitted('update:offset')).toEqual([ [ 270 ] ]);
     });

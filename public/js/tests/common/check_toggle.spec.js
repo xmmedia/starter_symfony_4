@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { faker } from '@faker-js/faker';
 import CheckToggle from '@/common/check_toggle.vue';
 import { adminGlobals, restoreDomStubs, stubDom } from '../helpers/components_dom';
+import { confirmButtons } from '../helpers/wrapper';
 
 const mountToggle = (props = {}, options = {}) => mount(CheckToggle, {
     props: {
@@ -17,13 +18,6 @@ const mountToggle = (props = {}, options = {}) => mount(CheckToggle, {
 });
 
 const toggleButton = (wrapper) => wrapper.findAll('button')[0];
-
-// the ConfirmModal's buttons, after the ×
-const modalButtons = (wrapper) => {
-    const [ , confirm, cancel ] = wrapper.findAll('dialog button');
-
-    return { confirm, cancel };
-};
 
 describe('CheckToggle', () => {
     beforeAll(stubDom);
@@ -152,7 +146,7 @@ describe('CheckToggle', () => {
             expect(save).not.toHaveBeenCalled();
             expect(wrapper.get('dialog').text()).toContain(message);
 
-            await modalButtons(wrapper).confirm.trigger('click');
+            await confirmButtons(wrapper).confirm.trigger('click');
             await flushPromises();
 
             expect(save).toHaveBeenCalledWith(true);
@@ -165,7 +159,7 @@ describe('CheckToggle', () => {
 
             await toggleButton(wrapper).trigger('click');
             await flushPromises();
-            await modalButtons(wrapper).cancel.trigger('click');
+            await confirmButtons(wrapper).cancel.trigger('click');
             await flushPromises();
 
             expect(save).not.toHaveBeenCalled();
@@ -182,9 +176,9 @@ describe('CheckToggle', () => {
 
             expect(confirm).toHaveBeenCalledWith(false);
             expect(wrapper.get('dialog').text()).toContain('Deactivate it?');
-            expect(modalButtons(wrapper).confirm.text()).toBe('Deactivate');
-            expect(modalButtons(wrapper).confirm.classes()).toContain('button-critical');
-            expect(document.activeElement).toBe(modalButtons(wrapper).cancel.element);
+            expect(confirmButtons(wrapper).confirm.text()).toBe('Deactivate');
+            expect(confirmButtons(wrapper).confirm.classes()).toContain('button-critical');
+            expect(document.activeElement).toBe(confirmButtons(wrapper).cancel.element);
         });
 
         it('skips the confirmation when it\'s null for the new value', async () => {

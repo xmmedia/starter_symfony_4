@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { defineComponent, nextTick, ref } from 'vue';
-import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
 import { faker } from '@faker-js/faker';
 import { useForm } from '@/admin/user/form';
+import { readyState, setUpForm } from '../../helpers/form';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },
@@ -12,26 +12,9 @@ vi.mock('hibp', () => ({
     pwnedPassword: vi.fn().mockResolvedValue(0),
 }));
 
-// the value of an XState snapshot that addEditedWatcher() checks
-const stateIn = (value) => ref({ matches: (match) => match === value });
-
-// useVuelidate() needs a component instance
-const setUpForm = (state = stateIn('ready'), userId = null) => {
-    let form;
-    mount(defineComponent({
-        setup () {
-            form = useForm(state, userId);
-
-            return () => null;
-        },
-    }));
-
-    return form;
-};
-
 describe('admin user form', () => {
     it('starts with a new user', () => {
-        const { user, edited } = setUpForm();
+        const { user, edited } = setUpForm(useForm, readyState(), null);
 
         expect(user.value.role).toBe('ROLE_USER');
         expect(user.value.active).toBe(true);
@@ -40,7 +23,7 @@ describe('admin user form', () => {
     });
 
     it('requires the password only when setting it', async () => {
-        const { user, v$ } = setUpForm();
+        const { user, v$ } = setUpForm(useForm, readyState(), null);
         // the password rules are lazy: they don't run until it's touched
         v$.value.user.password.$touch();
         await nextTick();
@@ -54,7 +37,7 @@ describe('admin user form', () => {
     });
 
     it('is edited once the user changes while ready', () => {
-        const { user, edited } = setUpForm();
+        const { user, edited } = setUpForm(useForm, readyState(), null);
 
         user.value.firstName = faker.person.firstName();
 
@@ -62,7 +45,7 @@ describe('admin user form', () => {
     });
 
     it('isn\'t edited by changes while loading', () => {
-        const { user, edited } = setUpForm(stateIn('loading'));
+        const { user, edited } = setUpForm(useForm, readyState('loading'), null);
 
         user.value.firstName = faker.person.firstName();
 
@@ -70,7 +53,7 @@ describe('admin user form', () => {
     });
 
     it('rejects a password the server didn\'t allow', async () => {
-        const { user, v$, rejectPassword } = setUpForm();
+        const { user, v$, rejectPassword } = setUpForm(useForm, readyState(), null);
         const password = faker.internet.password({ length: 20 });
         user.value.setPassword = true;
         user.value.password = password;
