@@ -9,15 +9,21 @@ const pageNumbers = (wrapper) => wrapper.findAll('button, a, span')
     .filter((text) => /^\d+$/.test(text))
     .map(Number);
 
+// the component uses the router even when it isn't linking to pages, as it always has one in the app
+const mountPagination = async (options) => mount(Pagination, {
+    ...options,
+    global: { plugins: [ await createTestRouter([ 'user-list' ]) ] },
+});
+
 describe('Pagination', () => {
-    it('shows nothing for a single page', () => {
-        const wrapper = mount(Pagination, { props: { count: 30 } });
+    it('shows nothing for a single page', async () => {
+        const wrapper = await mountPagination({ props: { count: 30 } });
 
         expect(wrapper.html()).toBe('<!--v-if-->');
     });
 
-    it('shows the pages around the current page', () => {
-        const wrapper = mount(Pagination, {
+    it('shows the pages around the current page', async () => {
+        const wrapper = await mountPagination({
             props: { count: 300, offset: 150, itemsPerPage: 30 },
         });
 
@@ -25,8 +31,8 @@ describe('Pagination', () => {
         expect(wrapper.get('.border').text()).toBe('6');
     });
 
-    it('shows the last pages at the end', () => {
-        const wrapper = mount(Pagination, {
+    it('shows the last pages at the end', async () => {
+        const wrapper = await mountPagination({
             props: { count: 300, offset: 270, itemsPerPage: 30 },
         });
 
@@ -34,7 +40,7 @@ describe('Pagination', () => {
     });
 
     it('emits the offset of the clicked page', async () => {
-        const wrapper = mount(Pagination, {
+        const wrapper = await mountPagination({
             props: { count: 300, itemsPerPage: 30 },
         });
 
@@ -44,7 +50,7 @@ describe('Pagination', () => {
     });
 
     it('emits the offset of the last page', async () => {
-        const wrapper = mount(Pagination, {
+        const wrapper = await mountPagination({
             props: { count: 300, itemsPerPage: 30 },
         });
 
@@ -54,7 +60,7 @@ describe('Pagination', () => {
     });
 
     it('moves with the arrow keys', async () => {
-        const wrapper = mount(Pagination, {
+        const wrapper = await mountPagination({
             props: { count: 300, offset: 60, itemsPerPage: 30 },
             attachTo: document.body,
         });
@@ -66,8 +72,7 @@ describe('Pagination', () => {
     });
 
     it('links to the pages in router mode', async () => {
-        const router = await createTestRouter([ 'user-list' ]);
-        const wrapper = mount(Pagination, {
+        const wrapper = await mountPagination({
             props: {
                 count: 100,
                 offset: 30,
@@ -75,7 +80,6 @@ describe('Pagination', () => {
                 routeName: 'user-list',
                 routeQueryAdditions: { q: 'smith' },
             },
-            global: { plugins: [ router ] },
         });
 
         const next = wrapper.findAll('a').find((a) => '>' === a.text());

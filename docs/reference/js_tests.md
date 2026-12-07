@@ -12,6 +12,9 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
 
 - `vitest.config.mjs` is standalone, not merged with `vite.config.mjs`: it only has the Vue &
   GraphQL plugins & the `@` alias. It runs in jsdom, in the `America/Edmonton` time zone
+- It has two projects: `vm` runs the specs in the `vmThreads` pool, which creates jsdom once per worker instead of
+  once per file (still isolating each file), & `location` runs the specs listed in `stubsLocation` in the default
+  pool (see below)
 - Specs are `public/js/tests/**/*.spec.js`, mirroring `public/js/src/` (eg
   `public/js/tests/admin/stores/root.spec.js`). Helpers are in `public/js/tests/helpers/`
 - `public/js/tests/` is excluded from the deploy's rsync (`.gitlab-ci.yml`): it's under the
@@ -21,8 +24,14 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
 - Import `describe`/`it`/`expect`/`vi` from `vitest` (no globals). Mocks & stubbed globals are
   reset after each test
 - Mount components with `@vue/test-utils`. Anything that uses the router gets a real memory
-  router from `createTestRouter()`. Route leave guards (`addLeaveConfirmation()`) only run for
-  a component rendered by a route, through `RouterView`
+  router from `createTestRouter()`. Give a route its path (`{ name, path: '/user/:userId/view' }`) when a link
+  passes it params, or they're dropped with a warning. Route leave guards (`addLeaveConfirmation()`) only run for
+  a component rendered by a route, through `RouterView`. A component that adds one but isn't what's being tested
+  for it mounts with `global: routeGlobals(router)`, which gives it the current route as `RouterView` would
+- A test that makes the component call `logError()` spies on `console.error` (& checks it was called), so the run
+  stays free of console output. Keep it that way: a run with none makes a new warning stand out. Vitest hides
+  console output from passing tests when an agent runs it, so check with
+  `ddev yarn vitest run --reporter=default --silent=false`
 - Stores: `createTestingPinia()` from `@pinia/testing`, with `createSpy: vi.fn`. Pass
   `stubActions: false` to test a store's own actions. Otherwise its actions are stubbed & getters
   can be set directly (eg `rootStore.loggedIn = true`)
@@ -31,7 +40,8 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   `lib.js` dynamically (see `lib.spec.js`)
 - jsdom can't navigate or reload. Swap `location` for a plain object with `vi.stubGlobal('location', …)` (eg
   `{ origin, reload: vi.fn() }`): assigning `window.location` then replaces it, so the test can check where it went
-  (see `router_helpers.spec.js`). Don't silence jsdom's "Not implemented" with a `console.error` spy: it doesn't reach it
+  (see `router_helpers.spec.js`). Under `vmThreads` the global is jsdom's own window, where `location` can't be
+  redefined, so add a spec that does this to `stubsLocation` in `vitest.config.mjs`. Don't silence jsdom's "Not implemented" with a `console.error` spy: it doesn't reach it
 - jsdom has no `<dialog>` methods, `checkVisibility()` or popover methods, & no `URL.createObjectURL()`:
   `helpers/components_dom.js` stubs the first three, & `field_file.spec.js` stubs the object URLs
 - Mock `@/common/apollo` with `vi.mock()` rather than making requests. To test an Apollo link,

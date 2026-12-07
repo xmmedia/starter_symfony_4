@@ -7,6 +7,12 @@ import graphqlPlugin from '@rollup/plugin-graphql';
 // Set here so the test workers inherit it: it can't be changed once a process has read it
 process.env.TZ = 'America/Edmonton';
 
+// the specs that replace window.location (vi.stubGlobal): under vmThreads the global is jsdom's own window, where
+// location can't be redefined, so these run in the default pool
+const stubsLocation = [
+    'public/js/tests/common/router_helpers.spec.js',
+];
+
 // not merged with vite.config.mjs: the tests need none of its dev server, build, Symfony, Sentry
 // or Tailwind config, & mkcert would try to install a CA
 export default defineConfig({
@@ -24,12 +30,30 @@ export default defineConfig({
     },
     test: {
         environment: 'jsdom',
-        include: [ 'public/js/tests/**/*.spec.js' ],
         // Claude Code's git worktrees are a whole second copy of the project
         exclude: [ ...configDefaults.exclude, '.claude/**' ],
         setupFiles: [ 'public/js/tests/setup.js' ],
         clearMocks: true,
         restoreMocks: true,
         unstubGlobals: true,
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: 'vm',
+                    include: [ 'public/js/tests/**/*.spec.js' ],
+                    exclude: [ ...configDefaults.exclude, '.claude/**', ...stubsLocation ],
+                    // creates jsdom once per worker, instead of once per file, & still isolates each file
+                    pool: 'vmThreads',
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    name: 'location',
+                    include: stubsLocation,
+                },
+            },
+        ],
     },
 });

@@ -3,13 +3,13 @@ import { h } from 'vue';
 import { RouterView } from 'vue-router';
 import { mount } from '@vue/test-utils';
 import FormButton from '@/common/form_button.vue';
-import { createTestRouter } from '../helpers/router';
+import { createTestRouter, routeGlobals } from '../helpers/router';
 
 const mountButton = async (props = {}) => {
     const router = await createTestRouter([ 'edit', 'list' ]);
     const wrapper = mount(FormButton, {
         props,
-        global: { plugins: [ router ] },
+        global: routeGlobals(router),
     });
 
     return { router, wrapper };
