@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { faker } from '@faker-js/faker';
 import { apolloClient } from '@/common/apollo';
 import userValidation from '@/admin/user/user.validation';
-import { validate } from '../../helpers/validation';
+import { validate } from '@tests/helpers/validation';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },

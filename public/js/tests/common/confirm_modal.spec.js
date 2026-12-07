@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { flushPromises, mount } from '@vue/test-utils';
 import { faker } from '@faker-js/faker';
 import ConfirmModal from '@/common/confirm_modal.vue';
-import { adminGlobals, restoreDomStubs, stubDom } from '../helpers/components_dom';
+import { adminGlobals, restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
 
 const mountModal = async (options = {}) => {
     const wrapper = mount(ConfirmModal, {

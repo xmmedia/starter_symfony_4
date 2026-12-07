@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { faker } from '@faker-js/faker';
 import addressValidation from '@/common/validation/address';
-import { validate } from '../../helpers/validation';
+import { validate } from '@tests/helpers/validation';
 
 describe('address validation', () => {
     const rules = addressValidation();

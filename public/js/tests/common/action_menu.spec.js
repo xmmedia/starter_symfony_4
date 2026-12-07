@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import ActionMenu from '@/common/action_menu.vue';
-import { adminGlobals, restoreDomStubs, stubDom } from '../helpers/components_dom';
+import { adminGlobals, restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
 
 const items = `
     <a href="/edit">Edit</a>

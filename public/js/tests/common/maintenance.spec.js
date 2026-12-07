@@ -10,7 +10,7 @@ import {
     startMaintenance,
 } from '@/common/maintenance';
 import { GraphQlErrorCodes } from '@/common/lib';
-import { flush, run } from '../helpers/apollo_link';
+import { flush, run } from '@tests/helpers/apollo_link';
 
 const maintenanceBody = (message, until = null) => ({
     errors: [ { message, extensions: { code: GraphQlErrorCodes.MAINTENANCE, until } } ],

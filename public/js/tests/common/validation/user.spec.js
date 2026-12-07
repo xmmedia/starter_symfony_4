@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import { pwnedPassword } from 'hibp';
 import { apolloClient } from '@/common/apollo';
 import userValidation, { passwordMinLength, useRejectedPasswords } from '@/common/validation/user';
-import { validate } from '../../helpers/validation';
+import { validate } from '@tests/helpers/validation';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { faker } from '@faker-js/faker';
 import { useForm } from '@/admin/user/form';
-import { readyState, setUpForm } from '../../helpers/form';
+import { readyState, setUpForm } from '@tests/helpers/form';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },

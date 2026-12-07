@@ -16,7 +16,8 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   once per file (still isolating each file), & `location` runs the specs listed in `stubsLocation` in the default
   pool (see below)
 - Specs are `public/js/tests/**/*.spec.js`, mirroring `public/js/src/` (eg
-  `public/js/tests/admin/stores/root.spec.js`). Helpers are in `public/js/tests/helpers/`
+  `public/js/tests/admin/stores/root.spec.js`). Helpers are in `public/js/tests/helpers/`, imported
+  through the `@tests` alias (`@tests/helpers/wrapper`), like `@` for `public/js/src`
 - `public/js/tests/` is excluded from the deploy's rsync (`.gitlab-ci.yml`): it's under the
   web root, so it would otherwise be publicly accessible
 - `public/js/tests/setup.js` registers the globals `admin.js` & `user.js` register (`v-focus`,

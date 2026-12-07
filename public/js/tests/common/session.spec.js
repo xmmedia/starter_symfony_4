@@ -10,7 +10,7 @@ import {
 } from '@/common/session';
 import { endMaintenance, maintenance, MaintenanceError } from '@/common/maintenance';
 import { GraphQlErrorCodes } from '@/common/lib';
-import { flush, run } from '../helpers/apollo_link';
+import { flush, run } from '@tests/helpers/apollo_link';
 
 const unauthenticated = { code: GraphQlErrorCodes.UNAUTHENTICATED };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import RecordCount from '@/common/record_count.vue';
-import { normalizedText } from '../helpers/wrapper';
+import { normalizedText } from '@tests/helpers/wrapper';
 
 describe('RecordCount', () => {
     it('shows the count', () => {

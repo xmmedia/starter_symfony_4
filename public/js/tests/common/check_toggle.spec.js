@@ -2,8 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { flushPromises, mount } from '@vue/test-utils';
 import { faker } from '@faker-js/faker';
 import CheckToggle from '@/common/check_toggle.vue';
-import { adminGlobals, restoreDomStubs, stubDom } from '../helpers/components_dom';
-import { confirmButtons } from '../helpers/wrapper';
+import { adminGlobals, restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
+import { confirmButtons } from '@tests/helpers/wrapper';
 
 const mountToggle = (props = {}, options = {}) => mount(CheckToggle, {
     props: {

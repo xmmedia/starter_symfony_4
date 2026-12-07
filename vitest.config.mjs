@@ -26,6 +26,8 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./public/js/src', import.meta.url)),
+            // the tests' helpers, so a spec imports them the same way however deep it is
+            '@tests': fileURLToPath(new URL('./public/js/tests', import.meta.url)),
         },
     },
     test: {

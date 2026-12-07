@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Pagination from '@/common/pagination.vue';
-import { createTestRouter } from '../helpers/router';
-import { buttonByText } from '../helpers/wrapper';
+import { createTestRouter } from '@tests/helpers/router';
+import { buttonByText } from '@tests/helpers/wrapper';
 
 // the page numbers, as shown: the links & the current page
 const pageNumbers = (wrapper) => wrapper.findAll('button, a, span')

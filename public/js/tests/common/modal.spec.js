@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import Modal from '@/common/modal.vue';
-import { restoreDomStubs, stubDom } from '../helpers/components_dom';
+import { restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
 
 const mountModal = async () => {
     const wrapper = mount(Modal, {
