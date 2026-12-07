@@ -29,7 +29,7 @@
             <tbody>
                 <slot name="tableRow" :items="items">
                     <tr v-for="(item, i) in items"
-                        :key="i"
+                        :key="rowKey(item, i)"
                         class="record_list-item"
                         :class="itemClasses(item)"
                         @dblclick="rowDoubleClicked(item, $event)">
@@ -57,7 +57,7 @@
         <ul class="record_list-wrap md:hidden">
             <slot name="listRow" :items="items">
                 <li v-for="(item, i) in items"
-                    :key="i"
+                    :key="rowKey(item, i)"
                     class="record_list-item"
                     :class="itemClasses(item)"
                     @dblclick="rowDoubleClicked(item, $event)">
@@ -154,7 +154,9 @@ const props = defineProps({
         default: false,
     },
     /**
-     * The item's property that identifies it in selected, eg expenseId. Required when selectable.
+     * The item's property that identifies it in selected, eg expenseId. Required when selectable. When it's given, it's
+     * the row's key too, so a row stays with its item as items are added & removed (without it, the rows after them
+     * are reused for other items & their colours fade between them).
      */
     itemKey: {
         type: String,
@@ -189,6 +191,7 @@ watchEffect(() => {
 });
 
 const keyOf = (item) => item[props.itemKey];
+const rowKey = (item, i) => (props.itemKey ? keyOf(item) : i);
 const isSelected = (item) => props.selectable && selected.value.includes(keyOf(item));
 const itemClasses = (item) => [ props.rowClasses(item), { 'record_list-item-selected': isSelected(item) } ];
 
