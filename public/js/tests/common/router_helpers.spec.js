@@ -151,8 +151,25 @@ describe('router helpers', () => {
 
                 await guard(to, route('dashboard'));
                 stubLocation();
+                const info = vi.spyOn(globalThis.console, 'info').mockImplementation(() => {});
 
                 await expect(guard(to, route('dashboard'))).resolves.toBeUndefined();
+                expect(info).toHaveBeenCalledOnce();
+            });
+
+            // eg a tab the browser restored from its cache, with sessionStorage, after a later deploy
+            it('reloads for the build again after a minute', async () => {
+                vi.useFakeTimers();
+                changedBuild();
+                stubLocation();
+
+                await guard(to, route('dashboard'));
+                vi.advanceTimersByTime(60 * 1000);
+                const { origin } = stubLocation();
+
+                await expect(guard(to, route('dashboard'))).resolves.toBe(false);
+                expect(window.location).toBe(origin + to.fullPath);
+                vi.useRealTimers();
             });
         });
 
@@ -233,7 +250,7 @@ describe('router helpers', () => {
     });
 
     describe('reloadOnChangedBuild', () => {
-        const reloadedForKey = 'reloadedForBuild:admin';
+        const reloadedForKey = 'buildReload:admin';
         let rootStore;
         let preloadError;
         let location;
@@ -253,8 +270,8 @@ describe('router helpers', () => {
             reloadOnChangedBuild(useRootStore, 'admin');
         });
 
-        // the build is reloaded for: set when it reloads
-        const reloadedFor = () => sessionStorage.getItem(reloadedForKey);
+        // the build it reloaded for: set when it reloads
+        const reloadedFor = () => JSON.parse(sessionStorage.getItem(reloadedForKey))?.hash ?? null;
 
         it('reloads when the JS has changed', async () => {
             const hash = faker.string.alphanumeric(64);
@@ -282,15 +299,27 @@ describe('router helpers', () => {
 
         it('only reloads once for a build', async () => {
             const hash = faker.string.alphanumeric(64);
-            sessionStorage.setItem(reloadedForKey, hash);
+            sessionStorage.setItem(reloadedForKey, JSON.stringify({ hash, at: Date.now() }));
             apolloClient.query.mockResolvedValue({ data: { EntrypointIntegrity: hash } });
             // the guard's only written when it reloads
             const setItem = vi.spyOn(Storage.prototype, 'setItem');
+            const info = vi.spyOn(globalThis.console, 'info').mockImplementation(() => {});
 
             await preloadError();
 
             expect(setItem).not.toHaveBeenCalled();
             expect(location.reload).not.toHaveBeenCalled();
+            expect(info).toHaveBeenCalledOnce();
+        });
+
+        it('reloads for the build again after a minute', async () => {
+            const hash = faker.string.alphanumeric(64);
+            sessionStorage.setItem(reloadedForKey, JSON.stringify({ hash, at: Date.now() - (60 * 1000) }));
+            apolloClient.query.mockResolvedValue({ data: { EntrypointIntegrity: hash } });
+
+            await preloadError();
+
+            expect(location.reload).toHaveBeenCalledOnce();
         });
 
         it('runs one check at a time', async () => {

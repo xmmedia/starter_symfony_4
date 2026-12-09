@@ -70,10 +70,10 @@ DirectoryIndex index.php
 #    RewriteCond %{REQUEST_FILENAME} -s
 #    RewriteRule ^files/(.*)$ $1 [QSA,L,NC]
 
-    # a missing build file is most likely a chunk removed by a deploy, so 404 instead of serving the app's HTML
-    # (in dev, the files are served from /vite-dev/, not /build/)
+    # 404 a missing static file instead of serving the app's HTML: a missing build file is most likely a chunk
+    # removed by a deploy (in dev, the build files are served from /vite-dev/, not /build/)
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^build/ - [R=404,L]
+    RewriteRule ^(build|css|images|js)/ - [R=404,L]
 
     # If the requested filename exists, simply serve it.
     # We only want to let Apache serve files and not directories.
@@ -707,6 +707,15 @@ FileETag None
 
     ExpiresByType text/x-cross-domain-policy            "access plus 1 week"
 
+</IfModule>
+
+# Don't let the browser keep HTML pages: a tab it restores from its cache
+# (eg after it's restarted) would load the JS build the page was saved with,
+# which a deploy may have deleted.
+# The JS & CSS are still cached, as their file names change with each build.
+
+<IfModule mod_headers.c>
+    Header merge Cache-Control "no-store" "expr=%{CONTENT_TYPE} =~ m#^text/html#"
 </IfModule>
 
 # ----------------------------------------------------------------------

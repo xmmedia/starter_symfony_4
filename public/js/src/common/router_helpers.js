@@ -39,21 +39,32 @@ export const logPageView = function (to) {
     }
 };
 
-// true when the JS has changed since the page loaded & it hasn't already reloaded for this build:
-// if the HTML is cached with the old build, reloading again would only loop
+// true when the JS has changed since the page loaded & it hasn't just reloaded for this build:
+// if the HTML is still the old build after reloading (eg cached by a proxy), reloading again would only loop.
+// It's only for a minute, as sessionStorage is kept when the browser restores a tab: a page restored on an old
+// build days later must still reload
 const shouldReloadForBuild = function (useRootStore, integrityHashKey, currentHash) {
     const loadedHash = useRootStore().entrypointIntegrityHashes[integrityHashKey];
     if (!loadedHash || !currentHash || loadedHash === currentHash) {
         return false;
     }
 
-    const reloadedForKey = 'reloadedForBuild:' + integrityHashKey;
+    const reloadedForKey = 'buildReload:' + integrityHashKey;
+    // how long after reloading for a build it won't reload for it again
+    const reloadGuardMs = 60 * 1000;
     try {
-        if (sessionStorage.getItem(reloadedForKey) === currentHash) {
+        const reloadedFor = JSON.parse(sessionStorage.getItem(reloadedForKey));
+        if (reloadedFor?.hash === currentHash && Date.now() - reloadedFor.at < reloadGuardMs) {
+            // eslint-disable-next-line no-console -- explains why a page on an old build isn't reloading
+            console.info(
+                'The ' + integrityHashKey + ' JS has changed, but the page just reloaded for this build, '
+                + 'so it won\'t reload again yet. Loaded: ' + loadedHash + ', current: ' + currentHash,
+            );
+
             return false;
         }
 
-        sessionStorage.setItem(reloadedForKey, currentHash);
+        sessionStorage.setItem(reloadedForKey, JSON.stringify({ hash: currentHash, at: Date.now() }));
     } catch {
         // storage is unavailable (such as when blocked), so reload without the guard
     }
