@@ -66,7 +66,12 @@ export default defineConfig([
             "@stylistic/quote-props": "off",
 
             // spaces inside arrays, as in objects: [ a ] & { a }
-            "@stylistic/array-bracket-spacing": [ "error", "always" ],
+            "@stylistic/list-style": [ "error", {
+                "overrides": {
+                    "[]": { "singleLine": { "spacing": "always" } },
+                    "{}": { "singleLine": { "spacing": "always" } },
+                },
+            } ],
             // minimum allows values aligned with extra spaces
             "@stylistic/key-spacing": [ "error", { "mode": "minimum" } ],
             "@stylistic/no-multi-spaces": [ "error", {
@@ -82,6 +87,8 @@ export default defineConfig([
             "@stylistic/max-statements-per-line": [ "error", { "max": 2 } ],
 
             "vue/multi-word-component-names": "off",
+            // the same in templates, which list-style doesn't check. These wrap @stylistic rules deprecated in v6,
+            // hence the warnings, until eslint-plugin-vue has a list-style
             "vue/object-curly-spacing": [ "error", "always" ],
             "vue/array-bracket-spacing": [ "error", "always" ],
             "vue/space-infix-ops": "error",
