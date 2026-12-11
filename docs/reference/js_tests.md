@@ -47,6 +47,13 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   `helpers/components_dom.js` stubs the first three, & `field_file.spec.js` stubs the object URLs
 - Mock `@/common/apollo` with `vi.mock()` rather than making requests. To test an Apollo link,
   use `run()` & `flush()` from `helpers/apollo_link.js`: Apollo delivers results asynchronously
+- Components using `@vue/apollo-composable`: mock it with `helpers/apollo_composable.js`
+  (`vi.mock('@vue/apollo-composable', async () => await import('@tests/helpers/apollo_composable'))`). Fakes are keyed
+  by document: `resolveQuery()` sends a result (clearing `error`) & `rejectQuery()` an error (sets `error`, calls
+  `onError`), to every call or to the nth with `{ call: n }`. A result sent before the component calls `useQuery()`
+  is what its calls start with. `variablesOf()` & `optionsOf()` read the first (or nth) call's getters,
+  `queryCallCount()` counts the calls, `refetchOf()` is the document's `refetch` spy & `mutationOf()` a mutation's
+  `mutate`. Call `resetApollo()` in `beforeEach`
 - Validation rules: run a rule with `validate()` from `helpers/validation.js` (mock `hibp` for
   the password rules). To test them through `useVuelidate()`, call it in a component's `setup`
   (`setUpForm()` from `helpers/form.js`, eg `admin/user/form.spec.js`). Lazy rules (`$lazy`) don't run until the
