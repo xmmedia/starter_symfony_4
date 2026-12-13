@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## mbstring & intl polyfills (Dec 2026)
+
+- `symfony/polyfill-mbstring` & the `symfony/polyfill-intl-*` polyfills (grapheme, icu, idn, normalizer) are now in
+  `replace`, & `ext-intl` is required, so the extensions are the only implementation. Check
+  `php -m | grep -E 'mbstring|intl'` on the staging & prod servers (& any older CI image) first: deploys install with
+  `--ignore-platform-reqs`, so the deploy's `check-platform-reqs` is what fails, before the release switch
+- After `composer update` removes them, Flex rewrites `config/bundles.php`: restore it
+
 ## JS tests (Dec 2026)
 
 - Vitest now has real specs (`public/js/tests/`, see `docs/reference/js_tests.md`) & runs in `bin/check` & CI. Take
