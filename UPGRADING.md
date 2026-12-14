@@ -26,6 +26,10 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   (`"pinia": "^4.1.0"`), or the specs won't run
 - The specs test the starter's own components & modules, so a spec fails where the project has changed one: update
   the spec to the project's behaviour, & delete the specs for anything the project removed
+- `helpers/components_dom.js` imports `common/admin_icon_check.vue`, so every spec that mounts with it fails to load
+  in a project without it (eg one with no admin app): keep or restore the component (`CheckToggle` uses it too) rather
+  than changing the helper. `sentry.spec.js` & `router_helpers.spec.js` import `@/admin/stores/root`, so without an
+  admin app they need the project's own store, or rewriting for a project with none
 - `public/js/tests/` is under the web root, so add `--exclude "/public/js/tests/"` to the deploy's rsync
 
 ## Alert component (Dec 2026)
