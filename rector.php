@@ -17,8 +17,8 @@ return RectorConfig::configure()
         doctrineCodeQuality: true,
         symfonyCodeQuality: true,
         symfonyConfigs: true,
-        // no typeDeclarationDocblocks, privatization, naming, namedArgs, instanceOf,
-        // rectorPreset, phpunitCodeQuality, and phpunitNarrowAsserts
+        // no typeDeclarationDocblocks, privatization, namedArgs, rectorPreset,
+        // phpunitCodeQuality, and phpunitNarrowAsserts
     )
     ->withAttributesSets(symfony: true, doctrine: true, phpunit: true)
     ->withComposerBased(twig: true, doctrine: true, phpunit: true, symfony: true)
@@ -56,8 +56,6 @@ return RectorConfig::configure()
         Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
         // from set "deadCode"
         Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector::class,
-        // temporarily disabled because it adds newlines between traits
-        Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector::class,
         // temporarily disabled: Rector 2.9.3 rewrites the existing $token param of checkPostAuth()
         // with a fully qualified type, which PHP CS Fixer then imports again
         Rector\Arguments\Rector\ClassMethod\ArgumentAdderRector::class => [
