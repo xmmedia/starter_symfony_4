@@ -168,10 +168,13 @@ static:
     # the image's 128M isn't enough for cache:clear in a debug env (it serialises the container for the debug dump)
     - echo "memory_limit=256M" > "$PHP_INI_DIR/conf.d/zz-memory-limit.ini"
     - *security-checks
-    # install PHP dependencies
-    - php composer.phar install --no-interaction --no-progress --ignore-platform-reqs
     # Install node/JS dependencies
     - yarn install --immutable
+    # the JS checks run alongside the PHP ones (they take about as long), so the job takes the time of the longer.
+    # Their output is shown at the end, so it isn't mixed in with the PHP checks'
+    - (yarn lint:js && yarn lint:css && yarn test:unit) > js-checks.log 2>&1 & JS_CHECKS=$!
+    # install PHP dependencies
+    - php composer.phar install --no-interaction --no-progress --ignore-platform-reqs
     # make sure composer.lock is up to date
     - php composer.phar normalize --dry-run
     # PSR-4 mapping & duplicate class check (deploys use --classmap-authoritative)
@@ -184,14 +187,13 @@ static:
     - bin/console lint:container
     # Symfony Language Tools; source-only so CI never boots the app
     - symfony lsp:check --source-only
-    # lint JS
-    - yarn lint:js
-    - yarn lint:css
-    # run JS tests
-    - yarn test:unit
     # run PHP unit tests
     - mkdir -p public/build; printf "{}" > public/build/manifest.json
     - bin/phpunit
+    # wait for the JS checks: lint JS & CSS, then the JS tests
+    - JS_STATUS=0; wait "$JS_CHECKS" || JS_STATUS=$?
+    - cat js-checks.log
+    - '[ "$JS_STATUS" -eq 0 ]'
     # @todo artifacts
 
 deploy to staging:
