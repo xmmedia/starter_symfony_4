@@ -9,8 +9,8 @@
         <RouterLink :to="{ name: 'dashboard' }" class="mt-4 md:mt-0">
             <!-- @todo-symfony -->
             <img src="../../../images/logo.svg"
-                 width="200"
-                 height="206"
+                 width="100"
+                 height="103"
                  loading="lazy"
                  decoding="async"
                  alt="Logo">
