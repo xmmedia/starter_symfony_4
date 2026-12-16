@@ -6,16 +6,18 @@
     transition: background-color 0.25s ease-in-out, border 0.25s ease-in-out;
     &:nth-child(1) {
         border-radius: 3px 0 0 3px;
-        border-right-color: transparent;
     }
+    /* the buttons share the middle border: the hovered one is on top */
     &:nth-child(2) {
+        @apply -ml-px;
         border-radius: 0 3px 3px 0;
     }
 }
 .button_pair-button {
-    @apply block px-5 py-2 hover:bg-white border border-blue-600 hover:border-blue-500 rounded;
+    @apply relative block px-5 py-2 hover:z-10 hover:bg-white border border-blue-600 hover:border-blue-500 rounded;
     @apply text-sm no-underline text-blue-500;
 }
+/* it has button_pair-button's look, but isn't a link: no hover */
 .button_pair-inactive {
-    @apply border-gray-200 text-gray-400;
+    @apply pointer-events-none border-gray-200 text-gray-400;
 }
