@@ -86,6 +86,11 @@ https://blog.logrocket.com/animating-dialog-popover-elements-css-starting-style/
         @apply block;
     }
 
+    /* the loading dot is black, so it's nearly invisible on the dark background */
+    .loading {
+        @apply bg-white;
+    }
+
     /* secondary actions, eg cancel: the default link colour is too dark on the background */
     .form-action {
         @apply ring-offset-4 text-slate-300 hover:text-slate-400;

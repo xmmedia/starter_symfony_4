@@ -1129,24 +1129,28 @@
         <h2>Confirm Modal</h2>
         <p>
             Asks before an action (<code>common/confirm_modal.vue</code>). The confirm button is focused, or Cancel
-            for a critical (scary) one, so Enter cancels it.
+            for a critical (scary) one, so Enter cancels it. "Working" shows the spinner that replaces the message
+            once it's confirmed, until it's closed with the × or Escape.
         </p>
         <div class="flex flex-wrap gap-x-4">
             <button type="button" class="button" @click="confirmModalOpen = 'normal'">Confirm</button>
             <button type="button" class="button button-critical" @click="confirmModalOpen = 'critical'">
                 Critical
             </button>
+            <button type="button" class="button" @click="confirmModalOpen = 'working'">Working</button>
         </div>
 
         <ConfirmModal v-if="confirmModalOpen"
                       :critical="'critical' === confirmModalOpen"
                       :confirm-text="'critical' === confirmModalOpen ? 'Remove' : 'Send'"
-                      @confirm="(close) => close()"
-                      @closed="confirmModalOpen = null">
+                      :working="confirmModalWorking"
+                      @confirm="confirmModalConfirmed"
+                      @closed="confirmModalClosed">
             <template v-if="'critical' === confirmModalOpen">
                 Remove the example? It can't be put back.
             </template>
             <template v-else>Send the example now?</template>
+            <template #working>Sending the example…</template>
         </ConfirmModal>
 
         <!-- ############################# -->
@@ -1230,6 +1234,20 @@ onMounted(initPatternLibraryStates);
 const modalOpen = ref(false);
 
 const confirmModalOpen = ref(null);
+const confirmModalWorking = ref(false);
+const confirmModalConfirmed = (close) => {
+    if ('working' === confirmModalOpen.value) {
+        confirmModalWorking.value = true;
+
+        return;
+    }
+
+    close();
+};
+const confirmModalClosed = () => {
+    confirmModalOpen.value = null;
+    confirmModalWorking.value = false;
+};
 
 const checkToggleValue = ref(true);
 const checkToggleLabelValue = ref(false);
