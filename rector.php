@@ -55,10 +55,5 @@ return RectorConfig::configure()
         Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector::class,
         // from set "deadCode"
         Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector::class,
-        // temporarily disabled: Rector 2.9.3 rewrites the existing $token param of checkPostAuth()
-        // with a fully qualified type, which PHP CS Fixer then imports again
-        Rector\Arguments\Rector\ClassMethod\ArgumentAdderRector::class => [
-            __DIR__.'/src/Security/UserChecker.php',
-        ],
     ])
 ;
