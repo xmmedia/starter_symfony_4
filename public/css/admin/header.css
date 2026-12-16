@@ -5,8 +5,8 @@
 .header-wrap {
     /* bg-gray-100 hides side menu bg color on mobile. Otherwise content is transparent */
     /* on small screens, the actions are beside the title when they fit & wrap below it when they don't */
-    @apply flex flex-wrap md:flex-nowrap justify-between items-center gap-y-2;
-    @apply min-h-[var(--header-height)] py-2 md:py-0 bg-gray-100 border-b border-gray-300;
+    @apply flex flex-wrap md:flex-nowrap justify-between items-center gap-y-1;
+    @apply min-h-[var(--header-height)] py-1 md:py-0 bg-gray-100 border-b border-gray-300;
 }
 
 .header-wrap-small {
@@ -23,7 +23,7 @@
 }
 
 .header-page_title {
-    @apply truncate grow md:shrink-0 md:w-10 px-4 text-xl md:text-3xl font-extralight font-headings text-blue-600;
+    @apply truncate grow md:shrink-0 md:w-10 my-0 px-4 text-xl md:text-3xl font-extralight font-headings text-blue-600;
 }
 
 /* the order of the HTML elements should match how the elements
@@ -44,7 +44,7 @@
 
 /* for the main action(s) */
 .header-action-main {
-    @apply order-3 my-2 min-[55rem]:my-0 bg-blue-500 hover:bg-blue-600 focus-visible:bg-blue-600;
+    @apply order-3 my-0.5 min-[55rem]:my-0 bg-blue-500 hover:bg-blue-600 focus-visible:bg-blue-600;
     @apply border-blue-500 hover:border-blue-600;
     @apply text-sm text-center text-white hover:text-white focus-visible:text-white active:text-white;
 }
