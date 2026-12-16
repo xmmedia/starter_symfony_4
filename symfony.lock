@@ -143,9 +143,6 @@
     "murtukov/php-code-generator": {
         "version": "v0.1.6"
     },
-    "myclabs/deep-copy": {
-        "version": "1.8.1"
-    },
     "nesbot/carbon": {
         "version": "2.4.1"
     },
