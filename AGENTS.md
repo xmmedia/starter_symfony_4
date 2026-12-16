@@ -162,8 +162,11 @@ writes it into `entrypoints.json`, so the bundle needs no separate config. The V
 
 ### Event Store & Projections
 - Create event stream: `ddev console event-store:event-stream:create <stream_name>`
-- Run projection once: `ddev console event-store:projection:run <projection_name> -o`
-- Show all projection commands: `ddev console event-store:projection`
+- Run projection once: `ddev console app:projection:run <projection_name> -o` (all: `--run-all`). Use the bundle's
+  `app:*` projection commands, not Prooph's `event-store:projection:run`: it skips the bundle's lock timeout (Prooph's
+  1 second), so it can run a projection at the same time as `RunProjectionMiddleware`
+- Rebuild a projection: `ddev console app:projection:rebuild <projection_name>`
+- Show all projection commands: `ddev console list app:projection` (Prooph's own: `ddev console event-store:projection`)
 
 Existing event streams: `user`, `auth`
 Existing projections: `user_projection`, `auth_projection`, `auth_log_projection`

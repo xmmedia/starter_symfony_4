@@ -195,8 +195,9 @@ but the Node version is then up to you.
     - `.symfony-lsp.json` runs the app through `ddev exec php` (`ddev php` would sync Mutagen on every call), so runtime analysis doesn't depend on the host's PHP version — editors share this config too
     - The [Symfony CLI](https://symfony.com/download) downloads & caches the Language Tools binary itself, outside the repo
   - Projections:
-    - Show all commands: `bin/console event-store:projection`
-    - Run once: `bin/console event-store:projection:run user_projection -o`
+    - Show all commands: `bin/console list app:projection`
+    - Run once: `bin/console app:projection:run user_projection -o` (all: `--run-all`)
+    - Rebuild: `bin/console app:projection:rebuild user_projection`
   - Makers (PHP):
     - Make aggregate root/model (including its projection): `bin/console make:model`
   - Upgrade JS packages: `ddev yarn up -R "**"`
