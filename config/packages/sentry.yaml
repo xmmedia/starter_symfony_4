@@ -41,25 +41,28 @@ when@prod: &prod
                     mode: off
             # replaces the tokens in URLs, which aren't filtered (sentry_scrubber in xm_symfony.yaml)
             before_send: Xm\SymfonyBundle\Infrastructure\Sentry\TokenScrubber
-            # Enables Sentry's Logs product, which ships structured monolog records (see the
-            # `sentry_logs` handler in monolog.yaml) to Sentry in addition to errors/exceptions.
-            # Disabled by default since it adds continuous log volume beyond errors.
-            enable_logs:       false
 
     # monolog integration in monolog.yaml
 
     services:
         Monolog\Processor\PsrLogMessageProcessor:
-            tags: { name: monolog.processor, handler: sentry }
+            tags:
+                - { name: monolog.processor, handler: sentry }
+                - { name: monolog.processor, handler: sentry_exception }
 
-        Sentry\Monolog\Handler:
+        # log records without an exception, as Sentry issues
+        Sentry\Monolog\LogToSentryIssueHandler:
             arguments:
-                $hub:              '@Sentry\State\HubInterface'
                 $level:            !php/const Monolog\Logger::ERROR
                 $fillExtraContext: true
 
+        # log records with an exception in their context, as Sentry issues (LogToSentryIssueHandler skips them)
+        Sentry\Monolog\ExceptionToSentryIssueHandler:
+            arguments:
+                $level: !php/const Monolog\Logger::ERROR
+
         # Only needed if the `sentry_logs` handler in monolog.yaml is enabled.
-        # Sentry\SentryBundle\Monolog\LogsHandler:
+        # Sentry\Monolog\LogsHandler:
         #     arguments:
         #         $level: !php/const Monolog\Logger::INFO
 

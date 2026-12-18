@@ -310,9 +310,12 @@ It's on while `var/maintenance` exists — `var/` is shared between releases, so
 Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` builds with a
 `VITE_SENTRY_DSN`).
 
-- Backend errors reach Sentry through Monolog (`Sentry\Monolog\Handler`), so the SDK's own error
-  handlers are off. Don't add `FatalError` to `ignore_exceptions`: Monolog is the only way fatal
-  errors get there
+- Backend errors reach Sentry through Monolog (`sentry` & `sentry_exception` in `monolog.yaml`), so the SDK's own
+  error handlers are off. `LogToSentryIssueHandler` skips records with an exception in their context, so it needs
+  `ExceptionToSentryIssueHandler` beside it. Don't add `FatalError` to `ignore_exceptions`: Monolog is the only way
+  fatal errors get there
+- There's no hub in the SDK (v5+): inject `Sentry\SentryBundle\Sentry` or use the `\Sentry\…()` functions. Each
+  request, command & Messenger message gets its own scope, so data for all of them goes on `\Sentry\getGlobalScope()`
 - `data_collection` (not `send_default_pii`) decides what request data is sent: the defaults
   include the body, so the GraphQL query, but filter values whose names look sensitive
   (password, token, key, session…) in headers, query params & JSON/form bodies. Cookies aren't

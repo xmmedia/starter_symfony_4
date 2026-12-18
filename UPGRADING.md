@@ -8,6 +8,16 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Sentry Symfony SDK 6 (Dec 2026)
+
+- Delete the local `cache/prod` & `cache/staging` dirs (the cache dir is `cache/`, not `var/cache`): a container
+  compiled with 5.x won't boot (`Class "Sentry\Monolog\Handler" not found` / `HubAdapter`), even for `lint:container`
+- `Sentry\Monolog\Handler` is gone: take both `sentry` & `sentry_exception` handlers. With only
+  `LogToSentryIssueHandler`, logged exceptions (most errors) silently stop reaching Sentry
+- Search the project's own code for `HubInterface`, `SentrySdk::getCurrentHub()`, `configureScope()`/`withScope()` &
+  `getClient()` null checks, & `enable_logs`/`send_default_pii`/`context_lines` in `sentry.yaml`. The config only fails
+  in `prod`/`staging`, so lint both containers
+
 ## Private site robots.txt (`4b09b15e2`, Dec 2026)
 
 - A private site that blocks every crawler (`Disallow: /`) also blocks the ones password managers (eg 1Password) use to

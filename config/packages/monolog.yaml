@@ -70,7 +70,7 @@ when@prod: &prod
             group:
                 type: group
                 # send to both handlers below
-                members: [ file, sentry ]
+                members: [ file, sentry, sentry_exception ]
             file:
                 type:      stream
                 path:      '%kernel.logs_dir%/%kernel.environment%.log'
@@ -78,13 +78,17 @@ when@prod: &prod
                 formatter: monolog.formatter.line
             sentry:
                 type: service
-                id:   Sentry\Monolog\Handler
+                id:   Sentry\Monolog\LogToSentryIssueHandler
+            sentry_exception:
+                type: service
+                id:   Sentry\Monolog\ExceptionToSentryIssueHandler
             # Ships info+ level logs to Sentry's Logs product (separate from error/issue tracking).
-            # Disabled by default (see `enable_logs` in sentry.yaml) since it adds continuous log
-            # volume beyond errors. Uncomment here and set `enable_logs: true` to turn it on.
+            # Off by default since it adds continuous log volume beyond errors: logs are sent whenever
+            # this handler is used. Uncomment here & its service in sentry.yaml to turn it on.
+            # It skips records with an exception (sentry_exception still sends those as issues).
             # sentry_logs:
             #     type:     service
-            #     id:       Sentry\SentryBundle\Monolog\LogsHandler
+            #     id:       Sentry\Monolog\LogsHandler
             #     channels: [ '!event', '!console' ]
             deprecation:
                 type: stream
