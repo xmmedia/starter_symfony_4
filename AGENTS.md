@@ -657,7 +657,8 @@ Symfony's `login_throttling` on the `main` firewall (`security.yaml`, needs `sym
 10 failed attempts per email + IP per 15 minutes, & 50 per IP across all emails. It applies to every
 authenticator on the firewall (password & login link). A successful login resets the email + IP limit only.
 
-- The limiter state is in `cache.rate_limiter` (on `cache.app`, the filesystem)
+- The limiter state is in `cache.rate_limiter` (on `cache.app`), which is in the share dir (`var/share`, from
+  `APP_SHARE_DIR`), so the counts are kept between releases
 - It's keyed on the client IP, so it depends on `framework.trusted_proxies` — without it every
   request behind the proxy shares one IP
 - The error ("Too many failed login attempts, please try again in X minutes.") reaches the login
