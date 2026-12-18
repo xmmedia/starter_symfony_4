@@ -13,8 +13,8 @@ use App\Util\Assert;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Xm\SymfonyBundle\Security\CurrentPasswordChecker;
 use Xm\SymfonyBundle\Util\PasswordStrengthInterface;
 use Xm\SymfonyBundle\Util\StringUtil;
 
@@ -22,7 +22,7 @@ final readonly class UserPasswordMutation implements MutationInterface
 {
     public function __construct(
         private MessageBusInterface $commandBus,
-        private UserPasswordHasherInterface $userPasswordHasher,
+        private CurrentPasswordChecker $currentPasswordChecker,
         private PasswordHasher $passwordHasher,
         private UserPasswordStore $passwordStore,
         private Security $security,
@@ -48,7 +48,7 @@ final readonly class UserPasswordMutation implements MutationInterface
             'Current password cannot be empty.',
         );
         Assert::true(
-            $this->userPasswordHasher->isPasswordValid($user, $currentPassword),
+            $this->currentPasswordChecker->check($user, $currentPassword),
             'Current password does not match.',
         );
 

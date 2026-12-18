@@ -63,7 +63,7 @@
         "twig/extra-bundle": "^3.0",
         "twig/twig": "^3.5",
         "webmozart/assert": "^2.4",
-        "xm/symfony-bundle": "^2.2.4"
+        "xm/symfony-bundle": "^2.2.9"
     },
     "require-dev": {
         "ekino/phpstan-banned-code": "^3.0",

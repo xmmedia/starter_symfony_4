@@ -2,8 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { faker } from '@faker-js/faker';
 import { apolloClient } from '@/common/apollo';
 import { passwordMinLength } from '@/common/validation/user';
-import userValidation from '@/user/profile_edit/user.validation';
+import userValidation, { useCurrentPasswordCheck } from '@/user/profile_edit/user.validation';
 import { validate } from '@tests/helpers/validation';
+import { graphQlError } from '@tests/helpers/wrapper';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },
@@ -16,16 +17,46 @@ describe('profile edit validation', () => {
     ])('the current password is valid when the server says %s', async (valid, expected) => {
         const password = faker.internet.password();
         apolloClient.query.mockResolvedValue({ data: { UserPasswordValid: { valid } } });
+        const currentPasswordCheck = useCurrentPasswordCheck();
 
-        await expect(validate(userValidation().currentPassword.valid, password)).resolves.toBe(expected);
+        await expect(currentPasswordCheck.check(password)).resolves.toBe(expected);
         expect(apolloClient.query).toHaveBeenCalledWith(expect.objectContaining({
             variables: { password },
+            fetchPolicy: 'no-cache',
         }));
+        expect(currentPasswordCheck.valid(password)).toBe(expected);
     });
 
-    it('doesn\'t check an empty current password', async () => {
-        await expect(validate(userValidation().currentPassword.valid, '')).resolves.toBe(true);
-        expect(apolloClient.query).not.toHaveBeenCalled();
+    it('only marks the password the server just said is wrong, until it\'s reset', async () => {
+        apolloClient.query.mockResolvedValue({ data: { UserPasswordValid: { valid: false } } });
+        const currentPasswordCheck = useCurrentPasswordCheck();
+        const password = faker.internet.password();
+
+        await currentPasswordCheck.check(password);
+
+        expect(currentPasswordCheck.valid(password)).toBe(false);
+        expect(currentPasswordCheck.valid(`${password}a`)).toBe(true);
+
+        currentPasswordCheck.reset();
+
+        expect(currentPasswordCheck.valid(password)).toBe(true);
+    });
+
+    it('leaves too many wrong passwords to the form\'s submit, which says when to try again', async () => {
+        apolloClient.query.mockRejectedValue(graphQlError('Too many incorrect passwords', 'TOO_MANY_REQUESTS'));
+
+        await expect(useCurrentPasswordCheck().check(faker.internet.password())).resolves.toBe(true);
+    });
+
+    it('passes on any other error', async () => {
+        const error = new Error('Network down');
+        apolloClient.query.mockRejectedValue(error);
+
+        await expect(useCurrentPasswordCheck().check(faker.internet.password())).rejects.toBe(error);
+    });
+
+    it('doesn\'t check the current password as it\'s typed', () => {
+        expect(Object.keys(userValidation().currentPassword)).toEqual([ 'required' ]);
     });
 
     it('requires the current & repeated passwords', () => {
@@ -33,7 +64,6 @@ describe('profile edit validation', () => {
 
         expect(validate(rules.currentPassword.required, '')).toBe(false);
         expect(validate(rules.repeatPassword.required, '')).toBe(false);
-        expect(rules.currentPassword.$lazy).toBe(true);
     });
 
     it('uses the common password rules for the new password', () => {

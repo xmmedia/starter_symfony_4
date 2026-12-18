@@ -8,84 +8,97 @@ use App\Entity\User;
 use App\GraphQl\Query\User\UserPasswordValidQuery;
 use App\Security\Security;
 use App\Tests\BaseTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\TooManyRequestsError;
+use Xm\SymfonyBundle\Security\CurrentPasswordChecker;
 
 class UserPasswordValidQueryTest extends BaseTestCase
 {
-    public function testPasswordMatches(): void
+    #[DataProvider('validProvider')]
+    public function testThePasswordsChecked(bool $valid): void
     {
-        $faker = $this->faker();
-        $password = $faker->password();
-
-        $currentUser = \Mockery::mock(User::class);
+        $password = $this->faker()->password();
+        $currentUser = $this->user();
 
         $userPasswordHasher = \Mockery::mock(UserPasswordHasherInterface::class);
         $userPasswordHasher->shouldReceive('isPasswordValid')
             ->once()
             ->with($currentUser, $password)
-            ->andReturnTrue();
-
-        $security = \Mockery::mock(Security::class);
-        $security->shouldReceive('getUser')
-            ->once()
-            ->andReturn($currentUser);
+            ->andReturn($valid);
 
         $result = new UserPasswordValidQuery(
-            $userPasswordHasher,
-            $security,
-        )(
-            $password
-        );
+            $this->checker($userPasswordHasher),
+            $this->security($currentUser),
+        )($password);
 
-        $this->assertEquals(['valid' => true], $result);
+        $this->assertEquals(['valid' => $valid], $result);
     }
 
-    public function testPasswordDifferent(): void
+    /**
+     * @return iterable<array{bool}>
+     */
+    public static function validProvider(): iterable
     {
-        $faker = $this->faker();
-        $password = $faker->password();
+        yield [true];
+        yield [false];
+    }
 
-        $currentUser = \Mockery::mock(User::class);
+    public function testTooManyWrongPasswords(): void
+    {
+        $currentUser = $this->user();
 
         $userPasswordHasher = \Mockery::mock(UserPasswordHasherInterface::class);
         $userPasswordHasher->shouldReceive('isPasswordValid')
-            ->once()
-            ->with($currentUser, $password)
+            ->times(5)
             ->andReturnFalse();
 
-        $security = \Mockery::mock(Security::class);
-        $security->shouldReceive('getUser')
-            ->once()
-            ->andReturn($currentUser);
+        $query = new UserPasswordValidQuery($this->checker($userPasswordHasher), $this->security($currentUser));
+        for ($i = 0; $i < 5; ++$i) {
+            $this->assertEquals(['valid' => false], $query($this->faker()->password()));
+        }
 
-        $result = new UserPasswordValidQuery(
-            $userPasswordHasher,
-            $security,
-        )(
-            $password
-        );
+        $this->expectException(TooManyRequestsError::class);
 
-        $this->assertEquals(['valid' => false], $result);
+        $query($this->faker()->password());
     }
 
     public function testNotLoggedIn(): void
     {
-        $faker = $this->faker();
-
-        $userPasswordHasher = \Mockery::mock(UserPasswordHasherInterface::class);
-
-        $security = \Mockery::mock(Security::class);
-        $security->shouldReceive('getUser')
-            ->once()
-            ->andReturnNull();
-
         $this->expectException(\RuntimeException::class);
 
         new UserPasswordValidQuery(
+            $this->checker(\Mockery::mock(UserPasswordHasherInterface::class)),
+            $this->security(null),
+        )($this->faker()->password());
+    }
+
+    private function user(): User
+    {
+        $user = \Mockery::mock(User::class);
+        $user->allows('userId')->andReturn($this->faker()->userId());
+
+        return $user;
+    }
+
+    private function security(?User $user): Security
+    {
+        $security = \Mockery::mock(Security::class);
+        $security->shouldReceive('getUser')->andReturn($user);
+
+        return $security;
+    }
+
+    private function checker(UserPasswordHasherInterface $userPasswordHasher): CurrentPasswordChecker
+    {
+        return new CurrentPasswordChecker(
             $userPasswordHasher,
-            $security,
-        )(
-            $faker->password()
+            new RateLimiterFactory(
+                ['id' => 'password_check', 'policy' => 'sliding_window', 'limit' => 5, 'interval' => '15 minutes'],
+                new InMemoryStorage(),
+            ),
         );
     }
 }

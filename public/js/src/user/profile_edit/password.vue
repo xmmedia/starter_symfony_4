@@ -70,11 +70,11 @@ import { createMachine } from 'xstate';
 import { useVuelidate } from '@vuelidate/core';
 import { useMutation } from '@vue/apollo-composable';
 import { sameAs } from '@vuelidate/validators';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logError, tryAgainMessage } from '@/common/lib';
 import ProfileTabs from './component/tabs.vue';
 import FieldPassword from '@/common/field_password_with_errors.vue';
 import { ChangePassword } from '@/user/queries/user.mutation.graphql';
-import userValidation from './user.validation';
+import userValidation, { useCurrentPasswordCheck } from './user.validation';
 import { useRejectedPasswords } from '@/common/validation/user';
 
 const rootStore = useRootStore();
@@ -109,8 +109,16 @@ const repeatPassword = ref(null);
 
 const userValidations = userValidation();
 const { allowed, reject: rejectPassword } = useRejectedPasswords();
+const {
+    valid: currentPasswordValid,
+    reset: resetCurrentPasswordCheck,
+    check: checkCurrentPassword,
+} = useCurrentPasswordCheck();
 const v$ = useVuelidate({
-    currentPassword: userValidations.currentPassword,
+    currentPassword: {
+        ...userValidations.currentPassword,
+        valid: currentPasswordValid,
+    },
     newPassword: {
         ...userValidations.newPassword,
         sameAs: sameAs(repeatPassword),
@@ -132,6 +140,7 @@ const submit = async () => {
     }
 
     sendEvent({ type: 'SAVE' });
+    resetCurrentPasswordCheck();
 
     if (!await v$.value.$validate()) {
         sendEvent({ type: 'ERROR' });
@@ -141,6 +150,13 @@ const submit = async () => {
     }
 
     try {
+        if (!await checkCurrentPassword(currentPassword.value)) {
+            sendEvent({ type: 'ERROR' });
+            window.scrollTo(0, 0);
+
+            return;
+        }
+
         const { mutate: sendChangePassword } = useMutation(ChangePassword);
         await sendChangePassword({
             user: {
@@ -161,8 +177,11 @@ const submit = async () => {
         }, 30000);
 
     } catch (e) {
-        if (GraphQlErrorCodes.PASSWORD_NOT_ALLOWED === getGraphQlErrorCode(e)) {
+        const code = getGraphQlErrorCode(e);
+        if (GraphQlErrorCodes.PASSWORD_NOT_ALLOWED === code) {
             rejectPassword(newPassword.value);
+        } else if (GraphQlErrorCodes.TOO_MANY_REQUESTS === code) {
+            alert(`Too many incorrect passwords. ${tryAgainMessage(e)}`);
         } else {
             logError(e);
             alert('There was a problem saving your password. Please try again later.');

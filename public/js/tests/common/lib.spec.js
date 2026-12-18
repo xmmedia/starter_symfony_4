@@ -11,6 +11,7 @@ import {
     hasVuelidateProp,
     money,
     pluralize,
+    tryAgainMessage,
     upperFirstFilter,
     vuelidateValue,
 } from '@/common/lib';
@@ -39,6 +40,29 @@ describe('getGraphQlErrorCode', () => {
         [ 'a plain error', new Error('Network error') ],
     ])('returns null for %s', (label, e) => {
         expect(getGraphQlErrorCode(e)).toBeNull();
+    });
+});
+
+describe('tryAgainMessage', () => {
+    const tooManyRequests = (retryAfter) => ({
+        graphQLErrors: [ { extensions: { code: GraphQlErrorCodes.TOO_MANY_REQUESTS, retryAfter } } ],
+    });
+
+    it.each([
+        [ 1, 'Please try again in 1 minute.' ],
+        [ 60, 'Please try again in 1 minute.' ],
+        [ 61, 'Please try again in 2 minutes.' ],
+        [ 720, 'Please try again in 12 minutes.' ],
+    ])('says how many minutes for %s seconds', (retryAfter, expected) => {
+        expect(tryAgainMessage(tooManyRequests(retryAfter))).toBe(expected);
+    });
+
+    it.each([
+        [ 'undefined', undefined ],
+        [ 'a network error', new Error('Failed to fetch') ],
+        [ 'no retryAfter', tooManyRequests(undefined) ],
+    ])('says to try again later for %s', (label, e) => {
+        expect(tryAgainMessage(e)).toBe('Please try again later.');
     });
 });
 

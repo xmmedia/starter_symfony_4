@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Model\User;
 
-use Xm\SymfonyBundle\Model\ValueObject;
+use Xm\SymfonyBundle\Model\UserIdInterface as BundleUserIdInterface;
 
-interface UserIdInterface extends ValueObject, \Stringable
+interface UserIdInterface extends BundleUserIdInterface
 {
 }

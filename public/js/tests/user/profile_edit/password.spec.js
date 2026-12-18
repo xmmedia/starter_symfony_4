@@ -114,6 +114,54 @@ describe('Change password', () => {
         expect(normalizedText(wrapper)).toContain('This password does not match your current password.');
     });
 
+    it('checks the current password when it\'s submitted, not as it\'s typed', async () => {
+        apolloClient.query.mockResolvedValue({ data: { UserPasswordValid: { valid: false } } });
+        const wrapper = mountPassword();
+        const current = faker.internet.password();
+
+        await fillPasswords(wrapper, { current });
+        await submitForm(wrapper);
+        await fieldByLabel(wrapper, 'Current password').setValue(`${current}a`);
+        await fieldByLabel(wrapper, 'Current password').setValue(`${current}ab`);
+        await flushPromises();
+
+        expect(apolloClient.query).toHaveBeenCalledOnce();
+        expect(normalizedText(wrapper)).not.toContain('This password does not match your current password.');
+
+        apolloClient.query.mockResolvedValue({ data: { UserPasswordValid: { valid: true } } });
+        await submitForm(wrapper);
+
+        expect(apolloClient.query).toHaveBeenCalledTimes(2);
+        expect(changePassword()).toHaveBeenCalledOnce();
+    });
+
+    it('asks the server again when the same password\'s submitted again', async () => {
+        // eg it was changed to this one in another tab
+        apolloClient.query.mockResolvedValueOnce({ data: { UserPasswordValid: { valid: false } } });
+        const wrapper = mountPassword();
+        const current = faker.internet.password();
+
+        await fillPasswords(wrapper, { current });
+        await submitForm(wrapper);
+        apolloClient.query.mockResolvedValueOnce({ data: { UserPasswordValid: { valid: true } } });
+        await submitForm(wrapper);
+
+        expect(apolloClient.query).toHaveBeenCalledTimes(2);
+        expect(changePassword()).toHaveBeenCalledWith(expect.objectContaining({
+            user: expect.objectContaining({ currentPassword: current }),
+        }));
+    });
+
+    it('submits after too many incorrect passwords, so the server says when to try again', async () => {
+        apolloClient.query.mockRejectedValue(graphQlError('Too many incorrect passwords', 'TOO_MANY_REQUESTS'));
+        const wrapper = mountPassword();
+
+        await fillPasswords(wrapper);
+        await submitForm(wrapper);
+
+        expect(changePassword()).toHaveBeenCalledOnce();
+    });
+
     it('doesn\'t change the password without the current one', async () => {
         const wrapper = mountPassword();
 
@@ -157,6 +205,18 @@ describe('Change password', () => {
         await submitForm(wrapper);
 
         expect(normalizedText(wrapper)).toContain('This password is not complex enough or was part of a data breach.');
+    });
+
+    it('says when there have been too many incorrect current passwords', async () => {
+        changePassword().mockRejectedValue({
+            graphQLErrors: [ { message: 'Too many', extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 720 } } ],
+        });
+        const wrapper = mountPassword();
+
+        await fillPasswords(wrapper);
+        await submitForm(wrapper);
+
+        expect(alert).toHaveBeenCalledWith('Too many incorrect passwords. Please try again in 12 minutes.');
     });
 
     it('logs any other failure & says so', async () => {

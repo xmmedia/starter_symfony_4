@@ -22,6 +22,10 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\TooManyRequestsError;
+use Xm\SymfonyBundle\Security\CurrentPasswordChecker;
 use Xm\SymfonyBundle\Test\PasswordStrengthFake;
 
 class UserPasswordMutationTest extends BaseTestCase
@@ -59,7 +63,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         $user = \Mockery::mock(User::class);
         $user->shouldReceive('userId')
-            ->twice()
+            ->times(3)
             ->andReturn($userId);
         $user->shouldReceive('email')
             ->once()
@@ -83,7 +87,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         $result = new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -111,6 +115,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = \Mockery::mock(User::class);
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -123,7 +128,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -150,6 +155,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = \Mockery::mock(User::class);
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -162,7 +168,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -190,6 +196,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = $this->getUserMock();
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -202,7 +209,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -229,6 +236,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = $this->getUserMock();
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -241,7 +249,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -266,6 +274,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = $this->getUserMock();
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -278,7 +287,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -305,6 +314,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = $this->getUserMock();
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -317,7 +327,7 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
@@ -345,6 +355,7 @@ class UserPasswordMutationTest extends BaseTestCase
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
 
         $user = $this->getUserMock();
+        $user->allows('userId')->andReturn($faker->userId());
         $security = \Mockery::mock(Security::class);
         $security->shouldReceive('getUser')
             ->andReturn($user);
@@ -361,12 +372,68 @@ class UserPasswordMutationTest extends BaseTestCase
 
         new UserPasswordMutation(
             $commandBus,
-            $userPasswordHasher,
+            $this->currentPasswordChecker($userPasswordHasher),
             $passwordHasher,
             $passwordStore,
             $security,
             new PasswordStrengthFake(),
             $pwnedHttpClient,
         )($args);
+    }
+
+    public function testTooManyIncorrectCurrentPasswords(): void
+    {
+        $faker = $this->faker();
+        $userId = $faker->userId();
+        $data = [
+            'currentPassword' => $faker->password(),
+            'newPassword'     => $faker->password(),
+        ];
+
+        $userPasswordHasher = \Mockery::mock(UserPasswordHasherInterface::class);
+        $userPasswordHasher->shouldReceive('isPasswordValid')
+            ->times(5)
+            ->andReturnFalse();
+
+        $user = \Mockery::mock(User::class);
+        $user->allows('userId')->andReturn($userId);
+        $security = \Mockery::mock(Security::class);
+        $security->shouldReceive('getUser')
+            ->andReturn($user);
+
+        $mutation = new UserPasswordMutation(
+            \Mockery::mock(MessageBusInterface::class),
+            $this->currentPasswordChecker($userPasswordHasher),
+            \Mockery::mock(PasswordHasher::class),
+            \Mockery::mock(UserPasswordStore::class),
+            $security,
+            new PasswordStrengthFake(),
+            $this->getPwnedHttpClient(),
+        );
+
+        for ($i = 0; $i < 5; ++$i) {
+            try {
+                $mutation(new Argument(['user' => $data]));
+                $this->fail('An incorrect current password was accepted.');
+            } catch (\InvalidArgumentException) {
+            }
+        }
+
+        // the 6th isn't checked
+        $this->expectException(TooManyRequestsError::class);
+
+        $mutation(new Argument(['user' => $data]));
+    }
+
+    private function currentPasswordChecker(
+        UserPasswordHasherInterface $userPasswordHasher,
+    ): CurrentPasswordChecker {
+        return new CurrentPasswordChecker(
+            $userPasswordHasher,
+            new RateLimiterFactory(
+                ['id' => 'password_check', 'policy' => 'sliding_window', 'limit' => 5, 'interval' => '15 minutes'],
+                new InMemoryStorage(),
+            ),
+        );
     }
 }

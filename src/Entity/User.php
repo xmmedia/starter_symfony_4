@@ -16,10 +16,11 @@ use Symfony\Component\Security\Core\User\EquatableInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Xm\SymfonyBundle\Model\Email;
+use Xm\SymfonyBundle\Model\HasUserIdInterface;
 use Xm\SymfonyBundle\Util\StringUtil;
 
 #[ORM\Entity(repositoryClass: \App\Projection\User\UserFinder::class, readOnly: true)]
-class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUserInterface
+class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUserInterface, HasUserIdInterface
 {
     #[ORM\Id]
     #[ORM\Column(type: 'uuid')]
@@ -87,6 +88,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
         $this->authLogs = new ArrayCollection();
     }
 
+    #[\Override]
     public function userId(): UserId
     {
         return UserId::fromUuid($this->userId);

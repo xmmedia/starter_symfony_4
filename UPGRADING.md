@@ -8,6 +8,17 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Current password limit (Dec 2026)
+
+- `xm/symfony-bundle` 2.2.9's `CurrentPasswordChecker` takes a user that implements its `HasUserIdInterface`: add it
+  (& `#[\Override]` on `userId()`) to the project's own `User`, & make `App\Model\User\UserIdInterface` extend the
+  bundle's `UserIdInterface`, or the checker won't accept the user
+- Switch every other check of a signed in user's current password (the project's own mutations, eg deleting an
+  account) from the hasher to the checker, so they share the limit
+- A form that still checks the current password as it's typed (an async Vuelidate rule on `UserPasswordValid`) uses up
+  the limit in a few keystrokes: check it on submit instead, like `useCurrentPasswordCheck()` in
+  `user/profile_edit/user.validation.js`
+
 ## mbstring & intl polyfills (Dec 2026)
 
 - `symfony/polyfill-mbstring` & the `symfony/polyfill-intl-*` polyfills (grapheme, icu, idn, normalizer) are now in

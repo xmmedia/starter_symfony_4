@@ -41,6 +41,23 @@ export const getGraphQlErrorCode = function (e) {
     return e?.graphQLErrors?.[0]?.extensions?.code ?? null;
 };
 
+/**
+ * When a TOO_MANY_REQUESTS error can be tried again, from its retryAfter (seconds), eg "Please try again in 4
+ * minutes.", or "Please try again later." when it doesn't say.
+ *
+ * @returns {string}
+ */
+export const tryAgainMessage = function (e) {
+    const retryAfter = e?.graphQLErrors?.[0]?.extensions?.retryAfter;
+    if (!(retryAfter > 0)) {
+        return 'Please try again later.';
+    }
+
+    const minutes = Math.ceil(retryAfter / 60);
+
+    return `Please try again in ${minutes} ${pluralize('minute', minutes)}.`;
+};
+
 export const formatPhone = function (phone, format = 'NATIONAL') {
     // empty phone number or not an object with the required key
     if (!phone || !phone.phoneNumber) {

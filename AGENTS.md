@@ -663,6 +663,8 @@ authenticator on the firewall (password & login link). A successful login resets
   request behind the proxy shares one IP
 - The error ("Too many failed login attempts, please try again in X minutes.") reaches the login
   page through `AuthLast`, like any other auth error
+- A signed in user's current password isn't a login: check it with `xm/symfony-bundle`'s `CurrentPasswordChecker`
+  (limited per user, see the bundle's AGENTS.md), never the hasher
 
 ### CORS
 
