@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Deploy runs the auto-scripts with the console (Dec 2026)
+
+- The deploy runs `cache:clear` & `assets:install public` with `bin/console` instead of
+  `composer run-script post-update-cmd`. If the project's `auto-scripts` in `composer.json` have more than those two,
+  add them to that step in `.gitlab-ci.yml`, or they stop running on deploy
+
 ## Sentry Symfony SDK 6 (Dec 2026)
 
 - Delete the local `cache/prod` & `cache/staging` dirs (the cache dir is `cache/`, not `var/cache`): a container

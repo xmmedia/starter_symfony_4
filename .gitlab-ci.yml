@@ -93,7 +93,7 @@ before_script:
   - remote "mkdir -p $RELEASES $SHARED $SHARED/var $SHARED/var/log/archive $SHARED/public/uploads"
   # sync files to release directory. var/ isn't sent: it's replaced by a link to the shared one below.
   # cache/ isn't either: it's per release (Kernel::getCacheDir) & built on the server by cache:clear
-  # (post-update-cmd), so the job's copy is never used. The JS tests aren't sent: they're under public/ (the web root)
+  # (below), so the job's copy is never used. The JS tests aren't sent: they're under public/ (the web root)
   - rsync --archive --stats --human-readable --no-perms --exclude ".git/" --exclude ".idea/" --exclude "node_modules/" --exclude ".yarn/cache/" --exclude "/var/" --exclude "/cache/" --exclude "/public/js/tests/" -e "ssh -p $REMOTE_PORT" . $REMOTE_USER@$REMOTE_SERVER:$RELEASE
   # make console file executable
   - remote "chmod u+x $RELEASE/bin/console"
@@ -103,8 +103,10 @@ before_script:
   - remote "cd $RELEASE && rm -rf var public/uploads config/jwt && ln -s $SHARED/var var && ln -s $SHARED/public/uploads public/uploads && ln -s $SHARED/config/jwt config/jwt"
   # copy env file into place, adding the Sentry release; dump env
   - remote "cp -a $SHARED/.env.local $RELEASE/.env.local && printf '\nSENTRY_RELEASE=$SENTRY_RELEASE\n' >> $RELEASE/.env.local && cd $RELEASE && $SERVER_PHP_PATH composer.phar dump-env"
-  # run composer post update cmds on server
-  - remote "cd $RELEASE && $SERVER_PHP_PATH composer.phar run-script post-update-cmd"
+  # composer.json's auto-scripts, run with the console: `composer run-script` loads Flex, which fetches the recipe
+  # index & queries every repository (eg a private one the server can't reach) to check for packs to unpack, none of
+  # which a deploy needs. Keep in step with auto-scripts
+  - remote "cd $RELEASE && $SERVER_PHP_PATH bin/console cache:clear && $SERVER_PHP_PATH bin/console assets:install public"
   # turn on maintenance mode until the migrations have run, when the job is run with MAINTENANCE=1.
   # Uses the new release, which shares var/. If the deploy fails part way, it's left on
   - |
