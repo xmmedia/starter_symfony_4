@@ -38,6 +38,10 @@ export default defineConfig({
         clearMocks: true,
         restoreMocks: true,
         unstubGlobals: true,
+        // a vmThreads worker keeps every file's world until it reaches this, then it's replaced. The default's
+        // 1/workers of the memory, so together they can fill the Docker VM, which the other containers share, & the
+        // kernel kills the run (exit 137, or 129 through yarn). Only read here, not in a project
+        vmMemoryLimit: '512MB',
         projects: [
             {
                 extends: true,
