@@ -1,7 +1,10 @@
 # https://www.robotstxt.org/
 User-agent: *
 # @todo-symfony if private site
+# (the favicons stay allowed so password managers, eg 1Password, can show the site's icon)
 #User-agent: *
+#Allow: /apple-touch-icon.png
+#Allow: /favicon
 #Disallow: /
 
 # @todo-symfony
