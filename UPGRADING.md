@@ -8,6 +8,11 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Private site robots.txt (`4b09b15e2`, Dec 2026)
+
+- A private site that blocks every crawler (`Disallow: /`) also blocks the ones password managers (eg 1Password) use to
+  fetch its icon. Add `Allow: /apple-touch-icon.png` & `Allow: /favicon` above the `Disallow: /`
+
 ## Current password limit (Dec 2026)
 
 - `xm/symfony-bundle` 2.2.9's `CurrentPasswordChecker` takes a user that implements its `HasUserIdInterface`: add it
