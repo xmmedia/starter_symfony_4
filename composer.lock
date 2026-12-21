@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "02fca32a2bfbe2b213c970ddc84ad23c",
+    "content-hash": "7fb8664ff3f5c59a6cbbb8e5f6d3308a",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -11683,16 +11683,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.2.9",
+            "version": "v2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "c40099a006b77d1b463c478843b2968e63fe7636"
+                "reference": "fcc15bbad2de07dd62151d2a2797d9b48018f428"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/c40099a006b77d1b463c478843b2968e63fe7636",
-                "reference": "c40099a006b77d1b463c478843b2968e63fe7636",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/fcc15bbad2de07dd62151d2a2797d9b48018f428",
+                "reference": "fcc15bbad2de07dd62151d2a2797d9b48018f428",
                 "shasum": ""
             },
             "require": {
@@ -11751,7 +11751,7 @@
                 "phpstan/phpstan-webmozart-assert": "^2.0",
                 "phpunit/phpunit": "^13.3",
                 "rector/rector": "^2.0",
-                "sentry/sentry": "^4.37",
+                "sentry/sentry": "^5.0",
                 "symfony/debug-pack": "^1.0.0",
                 "symfony/maker-bundle": "^1.0",
                 "symfony/phpunit-bridge": "^7.3 || ^8.0",
@@ -11787,10 +11787,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.2.9"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.3.0"
             },
-            "time": "2026-12-18T04:27:25+00:00",
-            "published-time": "2026-12-18T04:30:15+00:00"
+            "time": "2026-12-21T19:06:51+00:00",
+            "published-time": "2026-12-21T19:11:53+00:00"
         }
     ],
     "packages-dev": [
