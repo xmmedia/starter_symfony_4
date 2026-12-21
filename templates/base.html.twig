@@ -9,6 +9,20 @@
 
         {% block head %}{% endblock %}
 
+        {# set canonical to true (in the render context, the route's context or the template) on public pages #}
+        {% block canonical %}
+            {% if canonical|default(false) %}
+                <link rel="canonical" href="{{ url(app.current_route, app.current_route_parameters) }}">
+            {% endif %}
+        {% endblock %}
+
+        {# set noindex to true on pages that are only reached from an emailed link (eg with a token) #}
+        {% block noindex %}
+            {% if noindex|default(false) %}
+                <meta name="robots" content="noindex">
+            {% endif %}
+        {% endblock %}
+
         {% block stylesheets %}{% endblock %}
         {% block favicons %}
             {% include 'favicons.html.twig' %}

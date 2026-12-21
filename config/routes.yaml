@@ -42,6 +42,8 @@ user_activate:
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: user.html.twig
+        context:
+            noindex: true
     methods: [ GET ]
 
 # verifying a user's email address when they register themselves
@@ -51,6 +53,8 @@ user_verify:
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: user.html.twig
+        context:
+            noindex: true
     methods: [ GET ]
 
 # the token is already stored in the session
@@ -59,16 +63,26 @@ user_reset:
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: user.html.twig
+        context:
+            noindex: true
     methods: [ GET ]
 
-user_recover:
-    path:       /recover{path}
+user_recover_initiate:
+    path:       /recover/initiate
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
         template: user.html.twig
+        context:
+            canonical: true
     methods: [ GET ]
-    requirements:
-        path: '.*'
+
+user_recover:
+    path:       /recover
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        route:     user_recover_initiate
+        permanent: true
+    methods: [ GET ]
 
 user_default:
     path:       /{path}

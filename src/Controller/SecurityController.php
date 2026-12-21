@@ -26,7 +26,7 @@ final class SecurityController extends AbstractController
             return $this->redirectToRoute(...$defaultRoute());
         }
 
-        return $this->render('user.html.twig');
+        return $this->render('user.html.twig', ['canonical' => true]);
     }
 
     #[Route(path: '/login-link', name: 'app_login_link')]
