@@ -12,9 +12,9 @@ use Symfony\Component\Messenger\Transport\Serialization\SerializerInterface;
  *     id: int,
  *     queueName: string,
  *     messageClass: class-string|null,
- *     createdAt: string,
- *     availableAt: string,
- *     deliveredAt: string|null,
+ *     createdAt: \DateTimeImmutable,
+ *     availableAt: \DateTimeImmutable,
+ *     deliveredAt: \DateTimeImmutable|null,
  * }
  */
 class MessengerQueueMessageFinder
@@ -107,9 +107,18 @@ Query;
             'id'           => (int) $row['id'],
             'queueName'    => $row['queue_name'],
             'messageClass' => $messageClass,
-            'createdAt'    => $row['created_at'],
-            'availableAt'  => $row['available_at'],
-            'deliveredAt'  => $row['delivered_at'],
+            'createdAt'    => $this->utc($row['created_at']),
+            'availableAt'  => $this->utc($row['available_at']),
+            'deliveredAt'  => null === $row['delivered_at'] ? null : $this->utc($row['delivered_at']),
         ];
+    }
+
+    /**
+     * The transport stores its times in UTC, without the zone: read as UTC, they're sent with it (RFC 3339), so the
+     * browser doesn't take them as its own local time.
+     */
+    private function utc(string $datetime): \DateTimeImmutable
+    {
+        return new \DateTimeImmutable($datetime, new \DateTimeZone('UTC'));
     }
 }

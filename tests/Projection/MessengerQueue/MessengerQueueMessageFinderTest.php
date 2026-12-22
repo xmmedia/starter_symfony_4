@@ -146,7 +146,8 @@ class MessengerQueueMessageFinderTest extends BaseTestCase
         $this->assertSame(7, $row['id']);
         $this->assertSame('failed', $row['queueName']);
         $this->assertSame($messageClass, $row['messageClass']);
-        $this->assertSame('2024-03-15 10:01:00', $row['deliveredAt']);
+        $this->assertEquals(new \DateTimeImmutable('2024-03-15 10:00:00', new \DateTimeZone('UTC')), $row['createdAt']);
+        $this->assertSame('2024-03-15T10:01:00+00:00', $row['deliveredAt']?->format(\DateTimeInterface::RFC3339));
     }
 
     public function testFindNotFound(): void
