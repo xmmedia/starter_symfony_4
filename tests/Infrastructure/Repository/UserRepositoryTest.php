@@ -9,7 +9,7 @@ use App\Model\User\Name;
 use App\Model\User\Service\ChecksUniqueUsersEmail;
 use App\Model\User\User;
 use App\Tests\BaseTestCase;
-use Xm\SymfonyBundle\Util\Tests\AggregateRepositoryFactory;
+use Xm\SymfonyBundle\Test\AggregateRepositoryFactory;
 
 class UserRepositoryTest extends BaseTestCase
 {

@@ -7,7 +7,7 @@ namespace App\Tests\Infrastructure\Repository;
 use App\Infrastructure\Repository\AuthRepository;
 use App\Model\Auth\Auth;
 use App\Tests\BaseTestCase;
-use Xm\SymfonyBundle\Util\Tests\AggregateRepositoryFactory;
+use Xm\SymfonyBundle\Test\AggregateRepositoryFactory;
 
 class AuthRepositoryTest extends BaseTestCase
 {

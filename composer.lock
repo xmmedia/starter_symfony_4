@@ -11683,16 +11683,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.3.0",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "fcc15bbad2de07dd62151d2a2797d9b48018f428"
+                "reference": "d37113b8c395e0ec3cc462920558ea023010ab2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/fcc15bbad2de07dd62151d2a2797d9b48018f428",
-                "reference": "fcc15bbad2de07dd62151d2a2797d9b48018f428",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/d37113b8c395e0ec3cc462920558ea023010ab2c",
+                "reference": "d37113b8c395e0ec3cc462920558ea023010ab2c",
                 "shasum": ""
             },
             "require": {
@@ -11708,7 +11708,7 @@
                 "nesbot/carbon": "^2.24 || ^3.0",
                 "odolbeau/phone-number-bundle": "^3.0 || ^4.0",
                 "overblog/graphql-bundle": "^0.15.0 || ^1.0",
-                "php": "^8.3 || ^8.4 || ^8.5",
+                "php": "^8.4",
                 "prooph/event-store-symfony-bundle": "^0.10.0 || ^0.11.0 || ^0.12.0",
                 "prooph/pdo-event-store": "^1.15",
                 "ramsey/collection": "^2.0",
@@ -11787,10 +11787,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.3.0"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.3.2"
             },
-            "time": "2026-12-21T19:06:51+00:00",
-            "published-time": "2026-12-21T19:11:53+00:00"
+            "time": "2026-12-23T18:52:06+00:00",
+            "published-time": "2026-12-23T18:54:11+00:00"
         }
     ],
     "packages-dev": [
