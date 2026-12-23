@@ -485,6 +485,13 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
 - A check that saves when it's clicked is `common/check_toggle.vue` (`v-model:checked`, a `save` function, optional
   `confirm` modal text, per direction). Wrap it once per use (eg a record's activate/deactivate, with its mutation &
   confirmation) so the list & view share it
+- A list's filters & page are `useListFilters()` (`common/list_filters.js`): give it the route's name, the filters'
+  defaults & a `clean()` that removes invalid values, for the ones from the URL & the ones going to it. It keeps them
+  in the URL (incl. for the back button) & remembers them for "Return to list" (a link without a query). The list
+  builds its GraphQL filters from `appliedFilters` (or `filters`) & `offset`, passes `appliedFilters` to `Pagination`
+  & calls `limitOffsetTo()` with each count result. Follow `admin/user/list.vue`
+- A list inside a record's page doesn't use `useListFilters()`: it keeps its offset (& any filters) in local refs &
+  uses `Pagination` without a `route-name` (`@update:offset`), like `admin/user/component/auth_log.vue`
 - A text field in a list's filters is `FieldFilter` (`common/field_filter.vue`): `FieldInput` with the modal's ×
   inside it to clear it (to `null`), shown once it has a value. Escape clears it too, & only does what
   it would otherwise (eg close a modal) once it's empty

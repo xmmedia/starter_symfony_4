@@ -7,9 +7,9 @@ const Page = { template: '<div></div>' };
  * A router for components that link to routes or use the navigation guards. Each route is a name, at /<name>, or a
  * { name, path } for a route that takes params (eg { name: 'admin-user-view', path: '/user/:userId/view' }), as
  * a link's params that aren't in the path are dropped (with a warning). It's on the first route, so that one can't
- * take params.
+ * take params. The options are added to the router's (eg the app's parseQuery & stringifyQuery, for nested queries).
  */
-export const createTestRouter = async (routes = [ 'home' ]) => {
+export const createTestRouter = async (routes = [ 'home' ], options = {}) => {
     const records = routes.map((route) => {
         if ('string' === typeof route) {
             return { name: route, path: '/' + route, component: Page };
@@ -17,7 +17,7 @@ export const createTestRouter = async (routes = [ 'home' ]) => {
 
         return { ...route, component: Page };
     });
-    const router = createRouter({ history: createMemoryHistory(), routes: records });
+    const router = createRouter({ history: createMemoryHistory(), routes: records, ...options });
 
     await router.push({ name: records[0].name });
 

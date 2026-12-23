@@ -1,4 +1,4 @@
-import { ref, toValue } from 'vue';
+import { ref, toValue, watch } from 'vue';
 import { vi } from 'vitest';
 
 // Fakes for @vue/apollo-composable's useQuery() & useMutation(), keyed by the GraphQL document. A spec mocks the
@@ -64,6 +64,8 @@ export const useQuery = vi.fn((document, variables, options) => {
         errorHandlers: [],
     };
     query.calls.push(state);
+    // Apollo watches the variables, which affects the order the component's own watchers run in
+    watch(() => toValue(variables), () => {}, { deep: true });
 
     if (query.sent) {
         state.result.value = query.sent.data ?? null;

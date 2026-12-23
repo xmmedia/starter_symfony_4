@@ -23,8 +23,8 @@
             <template v-else>
                 <Pagination route-name="admin-messenger-queue"
                             :count="messageCount"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             class="my-2" />
 
                 <RecordCount :count="messages.length" :total="messageCount" noun="message" />
@@ -62,8 +62,8 @@
 
                 <Pagination route-name="admin-messenger-queue"
                             :count="messageCount"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             :arrow-events="false"
                             class="my-4" />
             </template>
@@ -72,83 +72,40 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useQuery } from '@vue/apollo-composable';
-import { useRoute, useRouter } from 'vue-router';
 import {
     GetMessengerQueueMessagesQuery,
     GetMessengerQueueMessageCountQuery,
 } from '@/admin/queries/messenger_queue_message.query.graphql';
 import { logError } from '@/common/lib';
-import { useFiltersStore } from '@/admin/stores/filters';
 import FilterForm from './component/filter_form.vue';
 import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
+import { useListFilters } from '@/common/list_filters';
+import { list as stateMachineConfig } from '@/common/state_machines';
 import Pagination from '@/common/pagination.vue';
 
-const router = useRouter();
-const route = useRoute();
-const filtersStore = useFiltersStore();
-
-const stateMachine = createMachine({
-    id: 'component',
-    initial: 'loading',
-    states: {
-        loading: {
-            on: {
-                LOADED: 'loaded',
-                ERROR:  'error',
-            },
-        },
-        loaded: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE:  'loading',
-            },
-        },
-        error: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE:  'loading',
-            },
-        },
-    },
-});
+const stateMachine = createMachine(stateMachineConfig);
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
-const defaultFilters = {
-    queueName: 'ALL',
-};
+const { filters, offset, appliedFilters, resetFilters, limitOffsetTo } = useListFilters({
+    routeName: 'admin-messenger-queue',
+    defaults:  {
+        queueName: 'ALL',
+    },
+    clean: (values) => {
+        if (![ 'default', 'failed' ].includes(values.queueName)) {
+            delete values.queueName;
+        }
 
-const filters = ref({
-    ...defaultFilters,
-    ...filtersStore.messengerQueue,
-    ...(route.query.filters || {}),
+        return values;
+    },
 });
-const offset = ref(+route.query.offset || 0);
 const messages = ref([]);
 const headings = [ 'ID', 'Queue', 'Message Class', 'Created At', 'Available At', 'Delivered At', '' ];
-
-const appliedFilters = computed(() => {
-    const setFilters = {
-        filters: { ...defaultFilters, ...filters.value },
-        offset: +offset.value,
-    };
-
-    for (const filter in setFilters.filters) {
-        if (null === setFilters.filters[filter] || defaultFilters[filter] === setFilters.filters[filter]) {
-            delete setFilters.filters[filter];
-        }
-    }
-
-    if (setFilters.offset < 1) {
-        delete setFilters.offset;
-    }
-
-    return setFilters;
-});
 
 const gqlFilters = computed(() => {
     const f = { offset: offset.value };
@@ -180,54 +137,26 @@ onError((error) => {
     sendEvent({ type: 'ERROR' });
 });
 
-const { result: messageCountResult, refetch: messageCountRefetch } = useQuery(
+const { result: messageCountResult, onResult: onCountResult, refetch: messageCountRefetch } = useQuery(
     GetMessengerQueueMessageCountQuery,
     { filters: gqlFilters },
     { debounce: 500 },
 );
 const messageCount = computed(() => messageCountResult.value?.MessengerQueueMessageCount ?? 0);
-
-onMounted(() => {
-    updateQuery();
-    filtersStore.setMessengerQueue(filters.value);
-});
+onCountResult(({ data }) => limitOffsetTo(data?.MessengerQueueMessageCount));
 
 watch(loading, (isLoading) => {
     if (isLoading) {
         sendEvent({ type: 'UPDATE' });
     }
 });
-watch(route, (newRoute) => {
-    if (undefined !== newRoute.query.offset) {
-        offset.value = +newRoute.query.offset;
-    }
-});
-watch(filters, () => {
-    offset.value = 0;
-    filtersStore.setMessengerQueue(filters.value);
-}, { deep: true });
-watch(appliedFilters, () => {
-    updateQuery();
-}, { deep: true });
 
 const shortClass = (name) => name.split('\\').at(-1);
 
-const updateQuery = () => {
-    router.push({
-        name:  'admin-messenger-queue',
-        query: appliedFilters.value,
-    });
-};
-
 const refresh = () => {
-    sendEvent({ type: 'REFRESH' });
+    sendEvent({ type: 'UPDATE' });
     messagesRefetch();
     messageCountRefetch();
-};
-
-const resetFilters = () => {
-    filters.value = { ...defaultFilters };
-    offset.value = 0;
 };
 
 const queueNameLabels = { default: 'Queued', failed: 'Failed' };

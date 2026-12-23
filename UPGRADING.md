@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## List filters & pagination (Dec 2026)
+
+- `useListFilters()` (`common/list_filters.js`) replaces `admin/stores/filters.js` & each list's own filter, offset &
+  URL code. Keep the store until the project's own lists have been moved to it too
+- A list's URL with any filter or an offset no longer has the remembered filters added to it, so a link to a list has
+  to include every filter it needs that isn't the default
+
 ## Deleted users in the auth log (Dec 2026)
 
 - One entry for a deleted user failed the whole auth log page (`EntityNotFoundException`). The project's own types

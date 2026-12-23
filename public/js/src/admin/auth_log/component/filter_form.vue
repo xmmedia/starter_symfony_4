@@ -129,4 +129,10 @@ watch(() => filters.value.dateRange, async (newValue) => {
         filters.value.customDateTo = null;
     }
 });
+// eg the back button returning to another range. While one's being picked, there's only its first date
+watch(() => [ filters.value.customDateFrom, filters.value.customDateTo ], (dates) => {
+    if (dates.every(Boolean)) {
+        flatpickrInstance?.setDate(dates);
+    }
+});
 </script>

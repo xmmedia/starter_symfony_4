@@ -26,8 +26,8 @@
             <template v-else>
                 <Pagination route-name="admin-user"
                             :count="userCount || 0"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             class="my-2" />
 
                 <RecordCount :count="users.length" :total="userCount" noun="user" />
@@ -62,8 +62,8 @@
 
                 <Pagination route-name="admin-user"
                             :count="userCount || 0"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             :arrow-events="false"
                             class="my-4" />
             </template>
@@ -72,124 +72,59 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useRootStore } from '@/admin/stores/root';
-import { useFiltersStore } from '@/admin/stores/filters';
 import { useQuery } from '@vue/apollo-composable';
 import { GetUsersQuery, GetUserCountQuery } from '../queries/user.query.graphql';
 import FilterForm from './component/filter_form.vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useListFilters } from '@/common/list_filters';
+import { list as stateMachineConfig } from '@/common/state_machines';
 import Pagination from '@/common/pagination.vue';
 import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import AccountStatus from './component/account_status.vue';
 import LastLogin from './component/last_login.vue';
 
-const router = useRouter();
-const route = useRoute();
 const rootStore = useRootStore();
-const filtersStore = useFiltersStore();
 
-const stateMachine = createMachine({
-    id: 'component',
-    initial: 'loading',
-    states: {
-        loading: {
-            on: {
-                LOADED: 'loaded',
-                ERROR: 'error',
-            },
-        },
-        loaded: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE: 'loading',
-            },
-        },
-        error: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE: 'loading',
-            },
-        },
-    },
-});
+const stateMachine = createMachine(stateMachineConfig);
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
 const users = ref();
-const defaultFilters = {
-    q: null,
-    role: 'ALL',
-    accountStatus: 'ALL',
-};
-// the values in the URL may not be valid, so they're left to the defaults
-const cleanQueryFilters = (queryFilters) => {
-    if (![ 'ACTIVE', 'INACTIVE' ].includes(queryFilters.accountStatus)) {
-        delete queryFilters.accountStatus;
-    }
-    if (![ 'ADMIN', 'USER' ].includes(queryFilters.role)) {
-        delete queryFilters.role;
-    }
-
-    return queryFilters;
-};
-const filters = ref({
-    ...defaultFilters,
-    ...filtersStore.user,
-    ...cleanQueryFilters({ ...(route.query.filters || {}) }),
-});
-const offset = ref(route.query.offset || 0);
-
-const appliedFilters = computed(() => {
-    const setFilters = {
-        filters: { ...defaultFilters, ...filters.value },
-        offset: +offset.value,
-    };
-
-    for (const filter in setFilters.filters) {
-        if (null === setFilters.filters[filter] || defaultFilters[filter] === setFilters.filters[filter]) {
-            delete setFilters.filters[filter];
-
-            continue;
+const { filters, offset, appliedFilters, resetFilters, limitOffsetTo } = useListFilters({
+    routeName: 'admin-user',
+    defaults: {
+        q: null,
+        role: 'ALL',
+        accountStatus: 'ALL',
+    },
+    clean: (values) => {
+        if (![ 'ACTIVE', 'INACTIVE' ].includes(values.accountStatus)) {
+            delete values.accountStatus;
+        }
+        if (![ 'ADMIN', 'USER' ].includes(values.role)) {
+            delete values.role;
         }
 
-        switch (filter) {
-            case 'q':
-                if ('' === setFilters.filters.q) {
-                    delete setFilters.filters.q;
-                }
-                break;
-        }
-    }
-
-    if (setFilters.offset < 1) {
-        delete setFilters.offset;
-    }
-
-    return setFilters;
+        return values;
+    },
 });
+
 const gqlFilters = computed(() => {
-    const filters = {
-        ...appliedFilters.value.filters,
-        offset: appliedFilters.value.offset,
-    };
+    const { role, ...gql } = appliedFilters.value;
 
-    switch (filters.role) {
-        case 'ALL':
-            filters.roles = null;
-            break;
+    switch (role) {
         case 'ADMIN':
-            filters.roles = [ 'ROLE_ADMIN', 'ROLE_SUPER_ADMIN' ];
+            gql.roles = [ 'ROLE_ADMIN', 'ROLE_SUPER_ADMIN' ];
             break;
         case 'USER':
-            filters.roles = [ 'ROLE_USER' ];
+            gql.roles = [ 'ROLE_USER' ];
             break;
     }
-    delete filters.role;
 
-    return filters;
+    return { ...gql, offset: offset.value };
 });
 
 const { loading, onResult, onError, refetch: usersRefetch } = useQuery(
@@ -211,51 +146,23 @@ onError(() => {
     sendEvent({ type: 'ERROR' });
 });
 
-const { result: userCountResult, refetch: userCountRefetch } = useQuery(
+const { result: userCountResult, onResult: onCountResult, refetch: userCountRefetch } = useQuery(
     GetUserCountQuery,
     { filters: gqlFilters },
     { debounce: 500 },
 );
 const userCount = computed(() => userCountResult.value?.UserCount);
-
-onMounted(() => {
-    updateQuery();
-    filtersStore.setUser(filters.value);
-});
+onCountResult(({ data }) => limitOffsetTo(data?.UserCount));
 
 watch(loading, (loading) => {
     if (loading) {
         sendEvent({ type: 'UPDATE' });
     }
 });
-watch(route, (route) => {
-    if (undefined !== route.query.offset) {
-        offset.value = +route.query.offset;
-    }
-});
-watch(filters, () => {
-    offset.value = 0;
-    filtersStore.setUser(filters.value);
-}, { deep: true });
-watch(appliedFilters, () => {
-    updateQuery();
-}, { deep: true });
-
-const updateQuery = () => {
-    router.push({
-        name: 'admin-user',
-        query: { ...appliedFilters.value },
-    });
-};
 
 const refresh = () => {
-    sendEvent({ type: 'REFRESH' });
+    sendEvent({ type: 'UPDATE' });
     usersRefetch();
     userCountRefetch();
-};
-
-const resetFilters = () => {
-    filters.value = { ...defaultFilters };
-    offset.value = 0;
 };
 </script>

@@ -24,8 +24,8 @@
                 <Pagination v-if="null !== authLogsCount"
                             route-name="admin-auth-log"
                             :count="authLogsCount"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             class="my-2" />
 
                 <RecordCount :count="authLogs.length" :total="authLogsCount" noun="entry" />
@@ -82,8 +82,8 @@
                 <Pagination v-if="null !== authLogsCount"
                             route-name="admin-auth-log"
                             :count="authLogsCount"
-                            :offset="+offset"
-                            :route-query-additions="{ filters }"
+                            :offset="offset"
+                            :route-query-additions="{ filters: appliedFilters }"
                             :arrow-events="false"
                             class="my-4" />
             </template>
@@ -92,14 +92,12 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useQuery } from '@vue/apollo-composable';
-import { useRoute, useRouter } from 'vue-router';
 import { GetAuthLogsQuery, GetAuthLogsCountQuery } from '@/admin/queries/auth_log.query.graphql';
 import { logError } from '@/common/lib';
-import { useFiltersStore } from '@/admin/stores/filters';
 import EventTypeLabel from './component/event_type_label.vue';
 import { latestAuthLogIdsPerIp } from './latest_per_ip';
 import FilterForm from './component/filter_form.vue';
@@ -107,97 +105,42 @@ import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Copy from '@/common/copy.vue';
 import { isImpersonation } from './impersonation';
+import { useListFilters } from '@/common/list_filters';
+import { list as stateMachineConfig } from '@/common/state_machines';
 import Pagination from '@/common/pagination.vue';
 
-const router = useRouter();
-const route = useRoute();
-const filtersStore = useFiltersStore();
-
-const stateMachine = createMachine({
-    id: 'component',
-    initial: 'loading',
-    states: {
-        loading: {
-            on: {
-                LOADED: 'loaded',
-                ERROR:  'error',
-            },
-        },
-        loaded: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE:  'loading',
-            },
-        },
-        error: {
-            on: {
-                REFRESH: 'loading',
-                UPDATE:  'loading',
-            },
-        },
-    },
-});
+const stateMachine = createMachine(stateMachineConfig);
 const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 
-const defaultFilters = {
-    eventType:      'ALL',
-    dateRange:      'LAST_24H',
-    customDateFrom: null,
-    customDateTo:   null,
-    q:              null,
-};
+const { filters, offset, appliedFilters, resetFilters, limitOffsetTo } = useListFilters({
+    routeName: 'admin-auth-log',
+    defaults:  {
+        eventType:      'ALL',
+        dateRange:      'LAST_24H',
+        customDateFrom: null,
+        customDateTo:   null,
+        q:              null,
+    },
+    clean: (values) => {
+        if (![ 'login', 'login_failed', 'impersonation' ].includes(values.eventType)) {
+            delete values.eventType;
+        }
+        if (![ 'ALL', 'LAST_HOUR', 'LAST_WEEK', 'LAST_MONTH', 'CUSTOM' ].includes(values.dateRange)) {
+            delete values.dateRange;
+        }
+        for (const name of [ 'customDateFrom', 'customDateTo' ]) {
+            if ('CUSTOM' !== values.dateRange || isNaN(new Date(values[name] + 'T00:00:00'))) {
+                delete values[name];
+            }
+        }
 
-const cleanQueryFilters = (queryFilters) => {
-    if (!queryFilters.eventType) {
-        delete queryFilters.eventType;
-    }
-
-    return queryFilters;
-};
-
-const filters = ref({
-    ...defaultFilters,
-    ...filtersStore.authLog,
-    ...cleanQueryFilters(route.query.filters || {}),
+        return values;
+    },
 });
-const offset = ref(+route.query.offset || 0);
 const authLogs = ref([]);
 const copyAuthLogIds = computed(() => latestAuthLogIdsPerIp(authLogs.value));
 const headings = [ 'Date/Time', 'Event', 'User', 'IP Address', 'User Agent', 'Error', '' ];
 
-const appliedFilters = computed(() => {
-    const setFilters = {
-        filters: { ...defaultFilters, ...filters.value },
-        offset: +offset.value,
-    };
-
-    for (const filter in setFilters.filters) {
-        if (null === setFilters.filters[filter] || defaultFilters[filter] === setFilters.filters[filter]) {
-            delete setFilters.filters[filter];
-
-            continue;
-        }
-
-        switch (filter) {
-            case 'q':
-                if ('' === setFilters.filters.q) {
-                    delete setFilters.filters.q;
-                }
-                break;
-        }
-    }
-
-    if ('CUSTOM' !== setFilters.filters.dateRange) {
-        delete setFilters.filters.customDateFrom;
-        delete setFilters.filters.customDateTo;
-    }
-
-    if (setFilters.offset < 1) {
-        delete setFilters.offset;
-    }
-
-    return setFilters;
-});
 const gqlFilters = computed(() => {
     let eventTypes = null;
 
@@ -265,51 +208,23 @@ onError((error) => {
     sendEvent({ type: 'ERROR' });
 });
 
-const { result: authLogsCountResult, refetch: authLogsCountRefetch } = useQuery(
+const { result: authLogsCountResult, onResult: onCountResult, refetch: authLogsCountRefetch } = useQuery(
     GetAuthLogsCountQuery,
     { filters: gqlFilters },
     { debounce: 500 },
 );
 const authLogsCount = computed(() => authLogsCountResult.value?.AuthLogsCount ?? null);
-
-onMounted(() => {
-    updateQuery();
-    filtersStore.setAuthLog(filters.value);
-});
+onCountResult(({ data }) => limitOffsetTo(data?.AuthLogsCount));
 
 watch(loading, (isLoading) => {
     if (isLoading) {
         sendEvent({ type: 'UPDATE' });
     }
 });
-watch(route, (newRoute) => {
-    if (undefined !== newRoute.query.offset) {
-        offset.value = +newRoute.query.offset;
-    }
-});
-watch(filters, () => {
-    offset.value = 0;
-    filtersStore.setAuthLog(filters.value);
-}, { deep: true });
-watch(appliedFilters, () => {
-    updateQuery();
-}, { deep: true });
-
-const updateQuery = () => {
-    router.push({
-        name:  'admin-auth-log',
-        query: appliedFilters.value,
-    });
-};
 
 const refresh = () => {
-    sendEvent({ type: 'REFRESH' });
+    sendEvent({ type: 'UPDATE' });
     authLogsRefetch();
     authLogsCountRefetch();
-};
-
-const resetFilters = () => {
-    filters.value = { ...defaultFilters };
-    offset.value = 0;
 };
 </script>

@@ -139,10 +139,10 @@ onError((error) => {
     sendEvent({ type: 'ERROR' });
 });
 
-// all time & every event type, so filters left from the last visit don't hide any
+// all time, as the list defaults to the last 24 hours
 const authLogRoute = computed(() => ({
     name:  'admin-auth-log',
-    query: { filters: { q: props.email, dateRange: 'ALL', eventType: 'ALL' } },
+    query: { filters: { q: props.email, dateRange: 'ALL' } },
 }));
 
 defineExpose({ refresh: () => refetch() });
