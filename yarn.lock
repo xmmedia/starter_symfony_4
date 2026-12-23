@@ -4830,13 +4830,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"slugify@npm:^1.4.0":
-  version: 1.6.9
-  resolution: "slugify@npm:1.6.9"
-  checksum: 10/101599a77585ac3b3fe49662db8666260c8ee1c5090d28a13c6ecabf16b42057e69ea209654797f46b13faee4c53224f48784044bd734a9443b7b88e0357110e
-  languageName: node
-  linkType: hard
-
 "source-map-js@npm:^1.2.1, source-map-js@npm:^1.3.0":
   version: 1.3.0
   resolution: "source-map-js@npm:1.3.0"
@@ -5688,7 +5681,6 @@ __metadata:
     pinia: "npm:^4.1.0"
     pluralize: "npm:^8.0.0"
     qs: "npm:^6.7.0"
-    slugify: "npm:^1.4.0"
     stylelint: "npm:^18.0.0"
     stylelint-config-standard: "npm:^41.0.0"
     tailwindcss: "npm:^4.1.10"
