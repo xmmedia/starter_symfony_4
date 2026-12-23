@@ -123,7 +123,8 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/xmmedia/event-store-symfony-bundle"
+            "url": "https://github.com/xmmedia/event-store-symfony-bundle",
+            "no-api": true
         }
     ],
     "autoload": {
