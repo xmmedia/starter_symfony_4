@@ -448,6 +448,20 @@ parsed on the server when it's read, by `App\Infrastructure\UserAgent\UserAgentP
 - Browsers freeze the OS version they send (macOS 10.15.7, Windows 10, Android 10, iOS 18.x), so no OS
   version is shown
 
+### Auth log limits
+
+The auth log projection is run on every sign-in, so an entry that can't be inserted stops everyone signing in, & anyone
+can add entries by failing to sign in:
+
+- A failed sign-in's email is whatever was entered, so it may not be an email. It's cut to 254 characters (the longest
+  the bundle's `Email` accepts, & the length of `user.email`) before it's recorded. The forms stop at 150
+- Get the user agent from the bundle's `RequestInfoProvider`, which cuts it to 500 characters, not from the request's
+  headers: it can be as long as the server allows for a header (8 KB by default in Apache)
+- `AuthLogReadModel` also cuts both to fit their columns, for the events already stored
+- All the failed sign-ins that get past login throttling are recorded, but only the first 5 per IP per 15 minutes of those
+  it blocks & those that fail before it's checked (eg a blank password), as nothing else limits them: the
+  `unthrottled_login_log` limiter (`rate_limiter.yaml`)
+
 ### Deleted users in read models
 
 A projection can keep the ID of a user that's since been deleted (eg `auth_log`). Doctrine creates a lazy object for
@@ -678,6 +692,7 @@ authenticator on the firewall (password & login link). A successful login resets
   `APP_SHARE_DIR`), so the counts are kept between releases
 - It's keyed on the client IP, so it depends on `framework.trusted_proxies` — without it every
   request behind the proxy shares one IP
+- Blocked attempts are failed sign-ins too, but only the first few are recorded (see Auth log limits)
 - The error ("Too many failed login attempts, please try again in X minutes.") reaches the login
   page through `AuthLast`, like any other auth error
 - A signed in user's current password isn't a login: check it with `xm/symfony-bundle`'s `CurrentPasswordChecker`

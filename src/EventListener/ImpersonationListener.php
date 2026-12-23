@@ -16,12 +16,14 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
 use Symfony\Component\Security\Http\Event\LogoutEvent;
 use Symfony\Component\Security\Http\Event\SwitchUserEvent;
+use Xm\SymfonyBundle\Infrastructure\Service\RequestInfoProvider;
 
 readonly class ImpersonationListener
 {
     public function __construct(
         private MessageBusInterface $commandBus,
         private TokenStorageInterface $tokenStorage,
+        private RequestInfoProvider $requestInfoProvider,
     ) {
     }
 
@@ -55,7 +57,7 @@ readonly class ImpersonationListener
                 $adminUser->userId(),
                 $impersonatedUser->userId(),
                 $impersonatedUser->email(),
-                $request->headers->get('User-Agent'),
+                $this->requestInfoProvider->userAgent(),
                 $request->getClientIp(),
                 $request->attributes->get('_route'),
             ),
@@ -101,7 +103,7 @@ readonly class ImpersonationListener
                 AuthId::fromUuid(Uuid::uuid4()),
                 $adminUser->userId(),
                 $impersonatedUser->userId(),
-                $request->headers->get('User-Agent'),
+                $this->requestInfoProvider->userAgent(),
                 $request->getClientIp(),
                 $request->attributes->get('_route'),
             ),

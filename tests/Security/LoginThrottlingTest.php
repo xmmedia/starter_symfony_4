@@ -27,7 +27,12 @@ class LoginThrottlingTest extends WebTestCase
 
     private const int MAX_ATTEMPTS = 10;
 
+    private const int MAX_UNTHROTTLED_LOGGED = 5;
+
     private KernelBrowser $client;
+
+    /** @var list<object> */
+    private array $commands = [];
 
     #[\Override]
     protected function setUp(): void
@@ -43,7 +48,11 @@ class LoginThrottlingTest extends WebTestCase
         // LoginLoggerListener logs each failure
         $commandBus = $this->createStub(MessageBusInterface::class);
         $commandBus->method('dispatch')->willReturnCallback(
-            static fn (object $message): Envelope => new Envelope($message),
+            function (object $message): Envelope {
+                $this->commands[] = $message;
+
+                return new Envelope($message);
+            },
         );
         self::getContainer()->set('messenger.bus.commands', $commandBus);
 
@@ -87,17 +96,37 @@ class LoginThrottlingTest extends WebTestCase
         );
     }
 
+    public function testOnlyTheFirstBlockedAttemptsAreLogged(): void
+    {
+        $email = $this->faker()->email();
+
+        for ($i = 0; $i < self::MAX_ATTEMPTS + self::MAX_UNTHROTTLED_LOGGED + 3; ++$i) {
+            $this->login($email);
+        }
+
+        $this->assertCount(self::MAX_ATTEMPTS + self::MAX_UNTHROTTLED_LOGGED, $this->commands);
+    }
+
+    public function testOnlyTheFirstBlankPasswordsAreLogged(): void
+    {
+        for ($i = 0; $i < self::MAX_UNTHROTTLED_LOGGED + 3; ++$i) {
+            $this->login($this->faker()->email(), '');
+        }
+
+        $this->assertCount(self::MAX_UNTHROTTLED_LOGGED, $this->commands);
+    }
+
     /**
      * @phpstan-impure
      */
-    private function login(string $email): ?AuthenticationException
+    private function login(string $email, ?string $password = null): ?AuthenticationException
     {
         $this->client->request(
             Request::METHOD_POST,
             '/login',
             [
                 '_username'   => $email,
-                '_password'   => $this->faker()->password(),
+                '_password'   => $password ?? $this->faker()->password(),
                 // stateless: validated on the origin, see framework.csrf_protection
                 '_csrf_token' => self::getContainer()->get(CsrfTokenManagerInterface::class)
                     ->getToken('authenticate')

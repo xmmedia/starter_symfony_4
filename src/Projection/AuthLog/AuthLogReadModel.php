@@ -11,6 +11,12 @@ use Xm\SymfonyBundle\EventStore\Projection\AbstractReadModel;
 final class AuthLogReadModel extends AbstractReadModel
 {
     protected const string TABLE = Table::AUTH_LOG;
+    public const int EMAIL_MAX_LENGTH = 254;
+    /** The columns with values sent by the browser, which can be any length. */
+    private const array MAX_LENGTHS = [
+        'email'      => self::EMAIL_MAX_LENGTH,
+        'user_agent' => 500,
+    ];
     private const array TYPES = ['occurred_at' => Types::DATETIME_IMMUTABLE];
 
     #[\Override]
@@ -24,7 +30,7 @@ CREATE TABLE `{$tableName}` (
   `event_type` varchar(50) COLLATE utf8mb4_0900_bin NOT NULL,
   `user_id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL,
   `impersonated_user_id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL,
-  `email` varchar(150) COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `email` varchar(254) COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `ip_address` varchar(45) COLLATE utf8mb4_0900_bin NOT NULL,
   `user_agent` varchar(500) COLLATE utf8mb4_0900_bin DEFAULT NULL,
   `route` varchar(255) COLLATE utf8mb4_0900_bin DEFAULT NULL,
@@ -47,10 +53,19 @@ EOT;
     }
 
     /**
+     * Cuts the values that are too long for their column: a failed insert would stop the projection at that event, &
+     * it's run on every sign-in, so no one could sign in.
+     *
      * @param array<string, mixed> $data
      */
     protected function insert(array $data): void
     {
+        foreach (self::MAX_LENGTHS as $column => $maxLength) {
+            if (isset($data[$column])) {
+                $data[$column] = mb_substr($data[$column], 0, $maxLength);
+            }
+        }
+
         $this->connection->insert(self::TABLE, $data, self::TYPES);
     }
 }

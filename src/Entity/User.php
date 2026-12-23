@@ -26,7 +26,7 @@ class User implements UserInterface, EquatableInterface, PasswordAuthenticatedUs
     #[ORM\Column(type: 'uuid')]
     private \Ramsey\Uuid\UuidInterface $userId;
 
-    #[ORM\Column(length: 150, unique: true)]
+    #[ORM\Column(length: 254, unique: true)]
     private string $email;
 
     #[ORM\OneToOne(targetEntity: UserCredential::class, mappedBy: 'user')]

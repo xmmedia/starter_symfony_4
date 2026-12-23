@@ -25,7 +25,7 @@ class AuthLog
     #[ORM\JoinColumn(referencedColumnName: 'user_id', nullable: true)]
     private ?User $impersonatedUser = null;
 
-    #[ORM\Column(length: 150, nullable: true)]
+    #[ORM\Column(length: 254, nullable: true)]
     private ?string $email = null;
 
     #[ORM\Column(length: 45)]

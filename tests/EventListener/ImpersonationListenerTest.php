@@ -11,6 +11,7 @@ use App\Model\Auth\Command\UserStartedImpersonating;
 use App\Tests\BaseTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -18,6 +19,7 @@ use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Http\Event\LogoutEvent;
 use Symfony\Component\Security\Http\Event\SwitchUserEvent;
+use Xm\SymfonyBundle\Infrastructure\Service\RequestInfoProvider;
 use Xm\SymfonyBundle\Model\Email;
 
 class ImpersonationListenerTest extends BaseTestCase
@@ -44,7 +46,9 @@ class ImpersonationListenerTest extends BaseTestCase
         $commandBus = \Mockery::mock(MessageBusInterface::class);
         $commandBus->shouldReceive('dispatch')
             ->once()
-            ->with(\Mockery::type(UserStartedImpersonating::class))
+            ->with(\Mockery::on(
+                static fn (UserStartedImpersonating $command): bool => str_repeat('a', 500) === $command->userAgent(),
+            ))
             ->andReturn(new Envelope(new \stdClass()));
 
         $adminUser = \Mockery::mock(User::class);
@@ -75,7 +79,7 @@ class ImpersonationListenerTest extends BaseTestCase
             ['_switch_user' => $email],
             [],
             [],
-            ['REMOTE_ADDR' => $faker->ipv4()],
+            ['REMOTE_ADDR' => $faker->ipv4(), 'HTTP_USER_AGENT' => str_repeat('a', 501)],
         );
         $request->attributes->set('_route', $faker->slug());
 
@@ -83,7 +87,7 @@ class ImpersonationListenerTest extends BaseTestCase
 
         $tokenStorage = \Mockery::mock(TokenStorageInterface::class);
 
-        new ImpersonationListener($commandBus, $tokenStorage)->onSwitchUser($event);
+        new ImpersonationListener($commandBus, $tokenStorage, $this->requestInfoProvider($request))->onSwitchUser($event);
     }
 
     #[DataProvider('exitProvider')]
@@ -94,7 +98,9 @@ class ImpersonationListenerTest extends BaseTestCase
         $commandBus = \Mockery::mock(MessageBusInterface::class);
         $commandBus->shouldReceive('dispatch')
             ->once()
-            ->with(\Mockery::type(UserEndedImpersonating::class))
+            ->with(\Mockery::on(
+                static fn (UserEndedImpersonating $command): bool => str_repeat('a', 500) === $command->userAgent(),
+            ))
             ->andReturn(new Envelope(new \stdClass()));
 
         $adminUser = \Mockery::mock(User::class);
@@ -125,13 +131,13 @@ class ImpersonationListenerTest extends BaseTestCase
             ['_switch_user' => $switchUser ?? $faker->email()],
             [],
             [],
-            ['REMOTE_ADDR' => $faker->ipv4()],
+            ['REMOTE_ADDR' => $faker->ipv4(), 'HTTP_USER_AGENT' => str_repeat('a', 501)],
         );
         $request->attributes->set('_route', $faker->slug());
 
         $event = new SwitchUserEvent($request, $adminUser, $originalToken);
 
-        new ImpersonationListener($commandBus, $tokenStorage)->onSwitchUser($event);
+        new ImpersonationListener($commandBus, $tokenStorage, $this->requestInfoProvider($request))->onSwitchUser($event);
     }
 
     public function testLogoutWhileImpersonating(): void
@@ -141,7 +147,9 @@ class ImpersonationListenerTest extends BaseTestCase
         $commandBus = \Mockery::mock(MessageBusInterface::class);
         $commandBus->shouldReceive('dispatch')
             ->once()
-            ->with(\Mockery::type(UserEndedImpersonating::class))
+            ->with(\Mockery::on(
+                static fn (UserEndedImpersonating $command): bool => str_repeat('a', 500) === $command->userAgent(),
+            ))
             ->andReturn(new Envelope(new \stdClass()));
 
         $adminUser = \Mockery::mock(User::class);
@@ -167,10 +175,14 @@ class ImpersonationListenerTest extends BaseTestCase
             ->once()
             ->andReturn($impersonatedUser);
 
-        $request = Request::create('', Request::METHOD_GET, [], [], [], ['REMOTE_ADDR' => $faker->ipv4()]);
+        $request = Request::create('', Request::METHOD_GET, [], [], [], ['REMOTE_ADDR' => $faker->ipv4(), 'HTTP_USER_AGENT' => str_repeat('a', 501)]);
         $request->attributes->set('_route', $faker->slug());
 
-        new ImpersonationListener($commandBus, \Mockery::mock(TokenStorageInterface::class))
+        new ImpersonationListener(
+            $commandBus,
+            \Mockery::mock(TokenStorageInterface::class),
+            $this->requestInfoProvider($request),
+        )
             ->onLogout(new LogoutEvent($request, $token));
     }
 
@@ -179,8 +191,14 @@ class ImpersonationListenerTest extends BaseTestCase
         $commandBus = \Mockery::mock(MessageBusInterface::class);
         $commandBus->shouldNotReceive('dispatch');
 
-        new ImpersonationListener($commandBus, \Mockery::mock(TokenStorageInterface::class))
-            ->onLogout(new LogoutEvent(Request::create(''), \Mockery::mock(TokenInterface::class)));
+        $request = Request::create('');
+
+        new ImpersonationListener(
+            $commandBus,
+            \Mockery::mock(TokenStorageInterface::class),
+            $this->requestInfoProvider($request),
+        )
+            ->onLogout(new LogoutEvent($request, \Mockery::mock(TokenInterface::class)));
     }
 
     /**
@@ -190,5 +208,10 @@ class ImpersonationListenerTest extends BaseTestCase
     {
         yield 'exit' => ['_exit'];
         yield 'switching to another user' => [null];
+    }
+
+    private function requestInfoProvider(Request $request): RequestInfoProvider
+    {
+        return new RequestInfoProvider(new RequestStack([$request]));
     }
 }

@@ -8,6 +8,20 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Auth log limits & longer emails (Dec 2026)
+
+- Without this, one failed sign-in with an email over 150 characters or a user agent over 500 stops the auth log projection
+  at that event, & every sign-in after it fails. If that's already happened, it carries on once this is deployed
+- Needs `xm/symfony-bundle` 2.3.2, whose `RequestInfoProvider` cuts the user agent. Search the project's own code for
+  `headers->get('User-Agent')` & its own `RequestInfoProvider`, & use the bundle's: a public mutation that records the
+  user agent has the same problem
+- `user.email` & `auth_log.email` are now `varchar(254)`, the longest the bundle's `Email` accepts. Add a non-transactional
+  migration to widen them, instead of rebuilding the projections (slow for a big auth log):
+  ``ALTER TABLE `user` MODIFY `email` varchar(254) COLLATE utf8mb4_0900_ai_ci NOT NULL`` &
+  ``ALTER TABLE `auth_log` MODIFY `email` varchar(254) COLLATE utf8mb4_0900_ai_ci DEFAULT NULL``
+- The project's own tables that store an `Email` in a shorter column have the same problem: a longer one is accepted &
+  its event saved, then the projection stops at it
+
 ## List filters & pagination (Dec 2026)
 
 - `useListFilters()` (`common/list_filters.js`) replaces `admin/stores/filters.js` & each list's own filter, offset &
