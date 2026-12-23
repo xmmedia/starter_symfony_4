@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import { fileURLToPath, URL } from 'node:url';
 import { configDefaults, defineConfig } from 'vitest/config';
 import vuePlugin from '@vitejs/plugin-vue';
@@ -42,6 +43,9 @@ export default defineConfig({
         // 1/workers of the memory, so together they can fill the Docker VM, which the other containers share, & the
         // kernel kills the run (exit 137, or 129 through yarn). Only read here, not in a project
         vmMemoryLimit: '512MB',
+        // the default's a worker per CPU (less one), which even with the limit above can need more than the Docker VM
+        // has free when other projects are running
+        maxWorkers: Math.min(4, Math.max(1, availableParallelism() - 1)),
         projects: [
             {
                 extends: true,
