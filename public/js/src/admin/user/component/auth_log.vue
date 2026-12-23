@@ -37,13 +37,19 @@
                         <EventTypeLabel v-else :event-type="item.eventType" />
                         <div v-if="item.impersonatedUser" class="text-sm text-gray-500">
                             <template v-if="item.impersonatedUser.userId === props.userId">
-                                by <RouterLink :to="userViewRoute(item.user)">{{ item.user.email }}</RouterLink>
+                                by <RouterLink v-if="item.user" :to="userViewRoute(item.user)">
+                                    {{ item.user.email }}
+                                </RouterLink>
+                                <template v-else>a deleted user</template>
                             </template>
                             <template v-else>→
                                 <RouterLink :to="userViewRoute(item.impersonatedUser)">
                                     {{ item.impersonatedUser.email }}
                                 </RouterLink>
                             </template>
+                        </div>
+                        <div v-else-if="isImpersonation(item)" class="text-sm text-gray-500">
+                            → {{ item.email ?? 'Deleted user' }}
                         </div>
                         <div v-else-if="'LOGIN' !== item.eventType && item.email" class="text-sm text-gray-500">
                             {{ item.email }}
@@ -91,6 +97,7 @@ import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Pagination from '@/common/pagination.vue';
 import Copy from '@/common/copy.vue';
+import { isImpersonation } from '@/admin/auth_log/impersonation';
 
 const props = defineProps({
     userId: {

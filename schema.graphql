@@ -93,8 +93,13 @@ scalar DateTime
 type AuthLog {
   authLogId: AuthLogId!
   eventType: AuthLogEventType!
+
+  "Null when the user has been deleted."
   user: User
+
+  "Null when the user has been deleted."
   impersonatedUser: User
+
   email: String
   ipAddress: String!
 

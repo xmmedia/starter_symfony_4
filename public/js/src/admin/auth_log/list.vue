@@ -46,14 +46,17 @@
                             </RouterLink>
                             <span v-else>{{ item.user.email }}</span>
                         </template>
+                        <span v-else-if="isImpersonation(item)">Deleted user</span>
                         <span v-else-if="item.email">{{ item.email }}</span>
-                        <template v-if="item.impersonatedUser">
+                        <template v-if="isImpersonation(item)">
                             <div class="text-sm text-gray-500">
                                 →
-                                <RouterLink :to="{
-                                    name: 'admin-user-view',
-                                    params: { userId: item.impersonatedUser.userId },
-                                }">{{ item.impersonatedUser.email }}</RouterLink>
+                                <RouterLink v-if="item.impersonatedUser"
+                                            :to="{
+                                                name: 'admin-user-view',
+                                                params: { userId: item.impersonatedUser.userId },
+                                            }">{{ item.impersonatedUser.email }}</RouterLink>
+                                <template v-else>{{ item.email ?? 'Deleted user' }}</template>
                             </div>
                         </template>
                     </template>
@@ -103,6 +106,7 @@ import FilterForm from './component/filter_form.vue';
 import RecordCount from '@/common/record_count.vue';
 import RecordList from '@/common/record_list.vue';
 import Copy from '@/common/copy.vue';
+import { isImpersonation } from './impersonation';
 import Pagination from '@/common/pagination.vue';
 
 const router = useRouter();

@@ -42,17 +42,20 @@
                                 :to="{ name: 'admin-user-view', params: { userId: authLog.user.userId } }">
                         {{ authLog.user.email }}
                     </RouterLink>
+                    <template v-else-if="isImpersonation(authLog)">Deleted user</template>
                     <template v-else-if="authLog.email">{{ authLog.email }}</template>
                     <template v-else>–</template>
                 </div>
             </div>
-            <div v-if="authLog.impersonatedUser" class="record_view-item">
+            <div v-if="isImpersonation(authLog)" class="record_view-item">
                 <div class="record_view-item_label">Impersonated User</div>
                 <div class="record_view-item_value">
-                    <RouterLink :to="{
-                        name: 'admin-user-view',
-                        params: { userId: authLog.impersonatedUser.userId },
-                    }">{{ authLog.impersonatedUser.email }}</RouterLink>
+                    <RouterLink v-if="authLog.impersonatedUser"
+                                :to="{
+                                    name: 'admin-user-view',
+                                    params: { userId: authLog.impersonatedUser.userId },
+                                }">{{ authLog.impersonatedUser.email }}</RouterLink>
+                    <template v-else>{{ authLog.email ?? 'Deleted user' }}</template>
                 </div>
             </div>
             <div class="record_view-item">
@@ -88,6 +91,7 @@
 import { ref } from 'vue';
 import EventTypeLabel from './component/event_type_label.vue';
 import Copy from '@/common/copy.vue';
+import { isImpersonation } from './impersonation';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useQuery } from '@vue/apollo-composable';

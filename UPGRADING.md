@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Deleted users in the auth log (Dec 2026)
+
+- One entry for a deleted user failed the whole auth log page (`EntityNotFoundException`). The project's own types
+  with a relation to something that can be deleted (without a foreign key) have the same problem: resolve them like
+  `AuthLogUserQuery`, & handle the `null` in the templates
+
 ## Deploy runs the auto-scripts with the console (Dec 2026)
 
 - The deploy runs `cache:clear` & `assets:install public` with `bin/console` instead of

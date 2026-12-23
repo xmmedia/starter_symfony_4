@@ -448,6 +448,13 @@ parsed on the server when it's read, by `App\Infrastructure\UserAgent\UserAgentP
 - Browsers freeze the OS version they send (macOS 10.15.7, Windows 10, Android 10, iOS 18.x), so no OS
   version is shown
 
+### Deleted users in read models
+
+A projection can keep the ID of a user that's since been deleted (eg `auth_log`). Doctrine creates a lazy object for
+it that throws `EntityNotFoundException` when it's read, which fails the whole GraphQL query, so resolve the field
+through a query like `AuthLogUserQuery`, which returns `null`. An impersonation entry's `email` is the impersonated
+user's, so don't show it for the user.
+
 ### Controllers (`src/Controller/`)
 
 - `DefaultController` - main entry point
