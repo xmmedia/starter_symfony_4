@@ -6,11 +6,11 @@ AuthLog:
             eventType:        AuthLogEventType!
             user:
                 type:        User
-                description: 'Null when the user has been deleted.'
+                description: 'Null when the user has been deleted, or for a failed login that didn''t match a user.'
                 resolve:     '@=query("App\\GraphQl\\Query\\AuthLog\\AuthLogUserQuery", value.user())'
             impersonatedUser:
                 type:        User
-                description: 'Null when the user has been deleted.'
+                description: 'Only for impersonation events. Null for them when the user has been deleted.'
                 resolve:     '@=query("App\\GraphQl\\Query\\AuthLog\\AuthLogUserQuery", value.impersonatedUser())'
             email:            String
             ipAddress:        String!

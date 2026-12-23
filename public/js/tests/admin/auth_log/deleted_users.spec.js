@@ -63,7 +63,7 @@ describe('the auth log list', () => {
         expect(wrapper.find('a[href^="/user/"]').exists()).toBe(false);
     });
 
-    it('doesn\'t show the impersonated user\'s email for a deleted admin', async () => {
+    it('shows a deleted admin as deleted, with the impersonated user\'s email only after the arrow', async () => {
         const impersonatedUser = user();
         const wrapper = await mountList({ impersonatedUser, email: impersonatedUser.email });
 

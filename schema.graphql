@@ -94,10 +94,10 @@ type AuthLog {
   authLogId: AuthLogId!
   eventType: AuthLogEventType!
 
-  "Null when the user has been deleted."
+  "Null when the user has been deleted, or for a failed login that didn't match a user."
   user: User
 
-  "Null when the user has been deleted."
+  "Only for impersonation events. Null for them when the user has been deleted."
   impersonatedUser: User
 
   email: String
