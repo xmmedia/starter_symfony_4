@@ -22,6 +22,7 @@ step "ESLint (JS)" ddev exec yarn lint:js
 step "Stylelint (CSS)" ddev exec yarn lint:css
 step "YAML lint" ddev exec php bin/console lint:yaml config
 step "Twig lint" ddev exec php bin/console lint:twig templates
+step "XLIFF lint" ddev exec php bin/console lint:xliff translations
 step "Container lint" ddev exec php bin/console lint:container
 # runs on the host, not in DDEV, with runtime indexing, so it boots the app
 step "Symfony Language Tools" symfony lsp:check

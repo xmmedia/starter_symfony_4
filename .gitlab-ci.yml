@@ -186,6 +186,7 @@ static:
     - php bin/phpstan analyse -c phpstan.ci.neon --no-progress --memory-limit 1G src
     - bin/console lint:yaml config
     - bin/console lint:twig templates
+    - bin/console lint:xliff translations
     - bin/console lint:container
     # Symfony Language Tools; source-only so CI never boots the app
     - symfony lsp:check --source-only
