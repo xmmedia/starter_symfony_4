@@ -9,6 +9,7 @@ use App\Model\User\Event\UserUpdatedProfile;
 use App\Model\User\UserList;
 use Carbon\CarbonImmutable;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\EventSourcing\AggregateChanged;
 
 final readonly class UserUpdatedProfileProcessManager
 {
@@ -20,19 +21,17 @@ final readonly class UserUpdatedProfileProcessManager
     {
         $events = $this->userRepo->getEvents($event->userId(), UserUpdatedProfile::class);
 
-        $previousUpdate = null;
-        foreach (array_reverse(iterator_to_array($events)) as $previousEvent) {
-            if ($previousEvent->uuid()->toString() === $event->uuid()->toString()) {
-                continue;
-            }
-
-            $previousUpdate = CarbonImmutable::instance($previousEvent->createdAt());
-            break;
-        }
+        $previousUpdate = array_find(
+            array_reverse(iterator_to_array($events)),
+            static fn (AggregateChanged $previousEvent): bool => $previousEvent->uuid()->toString()
+                !== $event->uuid()->toString(),
+        );
 
         // don't send the email if the previous update was less than an hour ago
-        if ($previousUpdate && $previousUpdate->diffInHours($event->createdAt()) < 1) {
-            return;
+        if ($previousUpdate) {
+            if (CarbonImmutable::instance($previousUpdate->createdAt())->diffInHours($event->createdAt()) < 1) {
+                return;
+            }
         }
 
         $this->commandBus->dispatch(

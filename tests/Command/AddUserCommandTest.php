@@ -240,7 +240,7 @@ class AddUserCommandTest extends BaseTestCase
 
         // Extract the JSON from output (may have some extra output before/after)
         $lines = explode("\n", trim($output));
-        $jsonLine = end($lines);
+        $jsonLine = array_last($lines);
 
         $json = json_decode($jsonLine, true);
         $this->assertIsArray($json, 'Failed to decode JSON from: '.$jsonLine);
@@ -324,7 +324,7 @@ class AddUserCommandTest extends BaseTestCase
 
         // Extract the JSON from output (may have some extra output before/after)
         $lines = explode("\n", trim($output));
-        $jsonLine = end($lines);
+        $jsonLine = array_last($lines);
 
         $json = json_decode($jsonLine, true);
         $this->assertIsArray($json, 'Failed to decode JSON from: '.$jsonLine);

@@ -28,7 +28,7 @@ class UserFilterQueryBuilder extends FilterQueryBuilder
                     .$this->order;
                 $this->parameters['fullName'] = implode(' ', $words).'%';
                 $this->parameters['firstWord'] = $words[0].'%';
-                $this->parameters['lastWord'] = end($words).'%';
+                $this->parameters['lastWord'] = array_last($words).'%';
             }
         }
 

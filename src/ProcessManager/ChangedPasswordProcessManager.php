@@ -10,6 +10,7 @@ use App\Model\User\Event\UserActivated;
 use App\Model\User\UserList;
 use Carbon\CarbonImmutable;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\EventSourcing\AggregateChanged;
 
 final readonly class ChangedPasswordProcessManager
 {
@@ -33,19 +34,11 @@ final readonly class ChangedPasswordProcessManager
             $lastEvent = $previousEvent;
         }
 
-        $previousChange = null;
-        foreach (array_reverse(iterator_to_array($events)) as $previousEvent) {
-            if (!$previousEvent instanceof ChangedPassword) {
-                continue;
-            }
-
-            if ($previousEvent->uuid()->toString() === $event->uuid()->toString()) {
-                continue;
-            }
-
-            $previousChange = $previousEvent;
-            break;
-        }
+        $previousChange = array_find(
+            array_reverse(iterator_to_array($events)),
+            static fn (AggregateChanged $previousEvent): bool => $previousEvent instanceof ChangedPassword
+                && $previousEvent->uuid()->toString() !== $event->uuid()->toString(),
+        );
 
         // don't send the email if the previous change was less than 10 minutes ago
         if ($previousChange) {
