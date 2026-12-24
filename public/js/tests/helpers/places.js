@@ -8,10 +8,10 @@ export const fetchAutocompleteSuggestions = vi.fn();
 export class AutocompleteSessionToken {}
 
 export const setOptions = () => {};
-export const importLibrary = async () => ({
+export const importLibrary = vi.fn(async () => ({
     AutocompleteSessionToken,
     AutocompleteSuggestion: { fetchAutocompleteSuggestions: (...args) => fetchAutocompleteSuggestions(...args) },
-});
+}));
 
 /**
  * A suggestion as Google gives it, whose place has the address components: { type: shortText }.

@@ -6,7 +6,10 @@ import { placeSuggestion } from '@tests/helpers/places';
 
 describe('PlaceSuggestions', () => {
     const listId = faker.string.alpha(10);
-    const suggestions = [ placeSuggestion('123 Main St', {}, 'Edmonton'), placeSuggestion('124 Main St', {}, 'Calgary') ];
+    const suggestions = [
+        placeSuggestion('123 Main St', {}, 'Edmonton'),
+        placeSuggestion('124 Main St', {}, 'Calgary'),
+    ];
 
     const mountSuggestions = (props = {}) => mount(PlaceSuggestions, {
         props: { listId, suggestions, activeIndex: -1, ...props },

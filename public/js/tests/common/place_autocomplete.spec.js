@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { faker } from '@faker-js/faker';
 import { usePlaceAutocomplete } from '@/common/place_autocomplete';
-import { fetchAutocompleteSuggestions, placeSuggestion } from '@tests/helpers/places';
+import { fetchAutocompleteSuggestions, importLibrary, placeSuggestion } from '@tests/helpers/places';
 
 vi.mock('@googlemaps/js-api-loader', async () => await import('@tests/helpers/places'));
 
@@ -95,6 +95,54 @@ describe('usePlaceAutocomplete', () => {
             expect(autocomplete.suggestions.value).toEqual([]);
             expect(consoleError).toHaveBeenCalled();
         });
+    });
+
+    describe('a search that\'s still waiting', () => {
+        let answer;
+
+        beforeEach(async () => {
+            fetchAutocompleteSuggestions.mockReturnValueOnce(new Promise((resolve, reject) => {
+                answer = { resolve, reject };
+            }));
+            await search('123 Main');
+        });
+
+        it.each([
+            [ 'they leave the field', () => autocomplete.inputAttrs.value.onBlur() ],
+            [ 'they press Escape', () => press('Escape') ],
+            [ 'they clear the field', () => type('') ],
+        ])('doesn\'t show its suggestions once %s', async (label, leave) => {
+            leave();
+            answer.resolve({ suggestions: results() });
+            await vi.advanceTimersByTimeAsync(0);
+
+            expect(autocomplete.suggestions.value).toEqual([]);
+        });
+
+        it('keeps a newer search\'s suggestions when it fails', async () => {
+            const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const newer = results();
+            fetchAutocompleteSuggestions.mockResolvedValue({ suggestions: newer });
+            await search('123 Main St');
+
+            answer.reject(new Error('Timed out'));
+            await vi.advanceTimersByTimeAsync(0);
+
+            expect(autocomplete.suggestions.value).toBe(newer);
+            expect(consoleError).toHaveBeenCalled();
+        });
+    });
+
+    it('tries to load Google\'s library again after it failed', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        importLibrary.mockRejectedValueOnce(new Error('Could not load'));
+        fetchAutocompleteSuggestions.mockResolvedValue({ suggestions: results() });
+
+        await search('123 Main');
+        expect(autocomplete.suggestions.value).toEqual([]);
+
+        await search('123 Main St');
+        expect(autocomplete.suggestions.value).toHaveLength(3);
     });
 
     describe('selecting', () => {

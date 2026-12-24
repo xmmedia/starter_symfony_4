@@ -14,13 +14,6 @@ setOptions({
 const MIN_INPUT_LENGTH = 3;
 const DEBOUNCE_MS = 200;
 
-let placesLibrary = null;
-const loadPlaces = () => {
-    placesLibrary ??= importLibrary('places');
-
-    return placesLibrary;
-};
-
 /**
  * Address suggestions built on the Places Autocomplete Data API, the replacement
  * for the deprecated google.maps.places.Autocomplete widget.
@@ -39,7 +32,7 @@ export const usePlaceAutocomplete = ({ includedPrimaryTypes, onSelect }) => {
     let regionCode = null;
     // groups the searches & the selection into one billable session
     let sessionToken = null;
-    // so a slow response can't overwrite the suggestions for a newer search
+    // so a slow response can't overwrite the suggestions for a newer search, or reopen them once they're closed
     let latestSearch = 0;
     let debounceTimer = null;
 
@@ -49,6 +42,7 @@ export const usePlaceAutocomplete = ({ includedPrimaryTypes, onSelect }) => {
 
     const close = () => {
         clearTimeout(debounceTimer);
+        latestSearch++;
         suggestions.value = [];
         activeIndex.value = -1;
     };
@@ -57,7 +51,8 @@ export const usePlaceAutocomplete = ({ includedPrimaryTypes, onSelect }) => {
         const search = ++latestSearch;
 
         try {
-            const { AutocompleteSessionToken, AutocompleteSuggestion } = await loadPlaces();
+            // Google only loads it once, & tries again if it failed, so the promise isn't kept here
+            const { AutocompleteSessionToken, AutocompleteSuggestion } = await importLibrary('places');
 
             sessionToken ??= new AutocompleteSessionToken();
 
@@ -80,7 +75,9 @@ export const usePlaceAutocomplete = ({ includedPrimaryTypes, onSelect }) => {
             activeIndex.value = -1;
         } catch (e) {
             logError(e);
-            close();
+            if (search === latestSearch) {
+                close();
+            }
         }
     };
 
