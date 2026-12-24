@@ -35,9 +35,7 @@ services:
     App\:
         resource: '../src/'
         exclude:
-            - '../src/DependencyInjection/'
             - '../src/Entity/'
-            - '../src/EventSourcing/Aggregate/'
             - '../src/Infrastructure/Repository/'
             - '../src/Kernel.php'
 
