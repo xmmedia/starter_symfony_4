@@ -54,6 +54,9 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   is what its calls start with. `variablesOf()` & `optionsOf()` read the first (or nth) call's getters,
   `queryCallCount()` counts the calls, `refetchOf()` is the document's `refetch` spy & `mutationOf()` a mutation's
   `mutate`. Call `resetApollo()` in `beforeEach`
+- Google address suggestions: mock the loader with `helpers/places.js`
+  (`vi.mock('@googlemaps/js-api-loader', async () => await import('@tests/helpers/places'))`), answer a search through
+  its `fetchAutocompleteSuggestions` spy & make the suggestions with `placeSuggestion()`
 - Validation rules: run a rule with `validate()` from `helpers/validation.js` (mock `hibp` for
   the password rules). To test them through `useVuelidate()`, call it in a component's `setup`
   (`setUpForm()` from `helpers/form.js`, eg `admin/user/form.spec.js`). Lazy rules (`$lazy`) don't run until the
