@@ -52,9 +52,6 @@ services:
         tags:
             - { name: 'messenger.message_handler', bus: 'messenger.bus.commands' }
 
-    Xm\SymfonyBundle\EventStore\EventStoreMessengerPlugin:
-        tags: [ 'prooph_event_store.plugin' ]
-
     Xm\SymfonyBundle\Infrastructure\Email\EmailGateway:
         arguments:
             $postmarkApiKey: '%env(POSTMARK_API_KEY)%'
@@ -66,13 +63,6 @@ services:
             $whitelist:      '%email.whitelist%'
             $devEmail:       '%env(DEV_EMAIL)%'
     Xm\SymfonyBundle\Infrastructure\Email\EmailGatewayInterface: '@Xm\SymfonyBundle\Infrastructure\Email\EmailGateway'
-
-    Xm\SymfonyBundle\Infrastructure\Service\ProjectionRunner:
-        arguments:
-            $projectionsManager:                     '@prooph_event_store.projection_manager.app'
-            $projectionManagerForProjectionsLocator: '@prooph_event_store.projection_manager_for_projections_locator'
-            $projectionsLocator:                     '@prooph_event_store.projections_locator'
-            $projectionReadModelLocator:             '@prooph_event_store.projection_read_models_locator'
 
     Xm\SymfonyBundle\Infrastructure\Service\PostmarkSuppressionChecker:
         arguments:
