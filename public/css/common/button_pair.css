@@ -17,7 +17,8 @@
     @apply relative block px-5 py-2 hover:z-10 hover:bg-white border border-blue-600 hover:border-blue-500 rounded;
     @apply text-sm no-underline text-blue-500;
 }
-/* it has button_pair-button's look, but isn't a link: no hover */
+/* it has button_pair-button's look, but isn't a link: the hover styles are undone instead of turning
+   pointer events off, as that'd hide the cursor */
 .button_pair-inactive {
-    @apply pointer-events-none border-gray-200 text-gray-400;
+    @apply hover:z-auto hover:bg-transparent border-gray-200 hover:border-gray-200 text-gray-400 cursor-not-allowed;
 }
