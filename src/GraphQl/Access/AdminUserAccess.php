@@ -7,11 +7,14 @@ namespace App\GraphQl\Access;
 use App\Model\User\UserId;
 use App\Projection\User\UserFinder;
 use App\Security\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 
 /**
  * Admins can only change users whose roles they have themselves,
  * eg an admin can't change a super admin.
  */
+// public so access expressions can get it with service()
+#[Autoconfigure(public: true)]
 final readonly class AdminUserAccess
 {
     public function __construct(private Security $security, private UserFinder $userFinder)

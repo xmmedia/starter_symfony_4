@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## GraphQL access services (Dec 2026)
+
+- The `App\GraphQl\Access\` block in `services.yaml` is replaced by `#[Autoconfigure(public: true)]` on each class. Add
+  it to all the project's own classes in `src/GraphQl/Access/` (& any others used with `service()` in an `access`
+  expression) before removing the block: without it, the field fails when it's requested, & `lint:container` still passes
+
 ## Passwords when haveibeenpwned is down (Dec 2026)
 
 - Before `xm/symfony-bundle` 2.3.4, no password could be set or changed while haveibeenpwned.com couldn't be reached.
