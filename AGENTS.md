@@ -593,6 +593,8 @@ $member = Member::add($memberId, $membershipNumber, ...);
 
 **Other PHP Standards:**
 - `declare(strict_types=1);` at the top of every PHP file
+- `#[\NoDiscard]` on methods where ignoring the result is a bug that looks like working code (a `with*()` that returns a
+  copy, a check that returns its answer instead of throwing), on both the interface & the implementation. Not on getters
 - Constructor property promotion (PHP 8.0+), & `readonly` for VOs & DTOs
 - Short array syntax `[]` not `array()`
 - Trailing commas in multiline arrays, arguments, and parameters

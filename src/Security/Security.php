@@ -25,6 +25,7 @@ class Security
         return $user;
     }
 
+    #[\NoDiscard('it returns false when access is denied, instead of throwing')]
     public function isGranted(mixed $attributes, mixed $subject = null): bool
     {
         return $this->security->isGranted($attributes, $subject);

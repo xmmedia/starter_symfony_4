@@ -17,6 +17,7 @@ class RoleAssignment
     {
     }
 
+    #[\NoDiscard('it returns false when the role isn\'t allowed, instead of throwing')]
     public function allowed(Role $role): bool
     {
         if (Role::ROLE_ALLOWED_TO_SWITCH === $role) {
