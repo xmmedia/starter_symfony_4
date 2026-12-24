@@ -11682,16 +11682,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.3.2",
+            "version": "v2.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "d37113b8c395e0ec3cc462920558ea023010ab2c"
+                "reference": "ac9f1bc42c5210095a5062cd12b28c16e2b34556"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/d37113b8c395e0ec3cc462920558ea023010ab2c",
-                "reference": "d37113b8c395e0ec3cc462920558ea023010ab2c",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/ac9f1bc42c5210095a5062cd12b28c16e2b34556",
+                "reference": "ac9f1bc42c5210095a5062cd12b28c16e2b34556",
                 "shasum": ""
             },
             "require": {
@@ -11786,10 +11786,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.3.2"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.3.5"
             },
-            "time": "2026-12-23T18:52:06+00:00",
-            "published-time": "2026-12-23T18:54:11+00:00"
+            "time": "2026-12-24T15:39:37+00:00",
+            "published-time": "2026-12-24T15:40:59+00:00"
         }
     ],
     "packages-dev": [

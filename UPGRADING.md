@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Passwords when haveibeenpwned is down (Dec 2026)
+
+- Before `xm/symfony-bundle` 2.3.4, no password could be set or changed while haveibeenpwned.com couldn't be reached.
+  Update to 2.3.5, which also logs the skipped check as an error, so it reaches Sentry. No code changes are needed
+  (2.3.3 doesn't have the fix)
+
 ## Shared app startup (Dec 2026)
 
 - `admin.js` & `user.js` now only call `startApp()` (`common/start_app.js`). Don't just take the new files: move the
