@@ -148,6 +148,22 @@ describe('FieldAddress', () => {
             expect(address(wrapper).line1).toBe(expected);
         });
 
+        it.each([
+            [
+                'the street number has a dash',
+                '5-37-14 Main',
+                { street_number: '37-14', route: 'Main St' },
+                '5-37-14 Main St',
+            ],
+            [ 'the place has no street', '5-123 Main', { street_number: '123' }, '5-123' ],
+        ])('keeps a unit joined to the street number when %s', async (label, typed, components, expected) => {
+            const wrapper = mountAddress();
+
+            await pick(wrapper, 'Line 1', typed, placeSuggestion(expected, components));
+
+            expect(address(wrapper).line1).toBe(expected);
+        });
+
         it('clears what the place doesn\'t have', async () => {
             const wrapper = mountAddress({ postalCode: 'T5J 0N3' });
 

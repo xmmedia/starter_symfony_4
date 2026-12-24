@@ -275,9 +275,12 @@ const getAddressLine1 = (components) => {
             .map((component) => component.shortText)
             .join(' ');
 
-        const [ , unitPrefix, streetNumber ] = unitNumber?.match(/^(.+-)(.+)$/) ?? [];
-        if (unitPrefix && line1.startsWith(streetNumber + ' ')) {
-            return unitPrefix + line1;
+        // either can have a dash of its own, eg unit 5-10, or street number 37-14
+        const parts = unitNumber?.split('-') ?? [];
+        for (let i = 1; i < parts.length; i++) {
+            if ((line1 + ' ').startsWith(parts.slice(i).join('-') + ' ')) {
+                return parts.slice(0, i).join('-') + '-' + line1;
+            }
         }
 
         if (unitNumber && !line1.startsWith(unitNumber)) {
