@@ -15,7 +15,7 @@
                 <li v-for="(route, anchor) in items" :key="route" class="mb-1">
                     <RouterLink :to="{ name: route }"
                                 class="sidebar_nav-link block px-4 py-2 hover:bg-blue-800 ring-offset-gray-800"
-                                @click="subnavItemClicked">
+                                @click="menuStore.closeAllMenus()">
                         {{ anchor }}
                     </RouterLink>
                 </li>
@@ -25,7 +25,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, useTemplateRef, watch } from 'vue';
 import { useMenuStore } from '@/admin/stores/menu';
 import { createId } from '@paralleldrive/cuid2';
 import MenuLink from './link.vue';
@@ -47,43 +47,35 @@ defineProps({
     },
 });
 
-const open = ref(false);
-const submenu = ref(null);
+const id = createId();
+const submenu = useTemplateRef('submenu');
 
-watch(computed(() => menuStore.mobileMenuIsOpen), (mobileMenuIsOpen) => {
-    if (!mobileMenuIsOpen) {
-        close();
-    }
-});
-watch(computed(() => menuStore.subNavOpen), (subNavOpen) => {
-    if (!subNavOpen) {
-        close();
-    }
-});
+// only one can be open at a time
+const open = computed(() => id === menuStore.subNavOpen);
 
 const toggleMenu = () => {
-    open.value = !open.value;
-
     if (open.value) {
-        menuStore.subNavOpened(createId());
-        document.documentElement.addEventListener('click', (e) => {
-            if (!submenu.value.contains(e.target)) {
-                menuStore.subNavClosed();
-                close();
-            }
-        });
-    } else {
         menuStore.subNavClosed();
-        close();
+    } else {
+        menuStore.subNavOpened(id);
     }
 };
 
-const subnavItemClicked = () => {
-    toggleMenu();
-    menuStore.closeAllMenus();
+const htmlClick = (e) => {
+    if (!submenu.value.contains(e.target)) {
+        menuStore.subNavClosed();
+    }
+};
+const removeClickListener = () => {
+    document.documentElement.removeEventListener('click', htmlClick);
 };
 
-const close = () => {
-    open.value = false;
-};
+watch(open, (isOpen) => {
+    if (isOpen) {
+        document.documentElement.addEventListener('click', htmlClick);
+    } else {
+        removeClickListener();
+    }
+});
+onBeforeUnmount(removeClickListener);
 </script>
