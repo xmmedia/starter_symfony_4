@@ -6,7 +6,7 @@ import LocalTime from '@/common/local_time.vue';
 
 const mountLastLogin = (user) => mount(LastLogin, {
     props: { user },
-    // registered globally in admin.js
+    // registered globally in common/start_app.js
     global: { components: { LocalTime } },
 });
 

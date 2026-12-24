@@ -20,7 +20,7 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   through the `@tests` alias (`@tests/helpers/wrapper`), like `@` for `public/js/src`
 - `public/js/tests/` is excluded from the deploy's rsync (`.gitlab-ci.yml`): it's under the
   web root, so it would otherwise be publicly accessible
-- `public/js/tests/setup.js` registers the globals `admin.js` & `user.js` register (`v-focus`,
+- `public/js/tests/setup.js` registers globals that `common/start_app.js` registers (`v-focus`,
   `FieldError`), stubs `IntersectionObserver` & unmounts components after each test
 - Import `describe`/`it`/`expect`/`vi` from `vitest` (no globals). Mocks & stubbed globals are
   reset after each test

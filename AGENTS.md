@@ -484,6 +484,8 @@ user's name in it, eg "Zoë" (see the bundle's AGENTS.md).
 **Entry Points:**
 - Admin app: `public/js/src/admin.js`
 - User app: `public/js/src/user.js`
+- Both call `startApp()` (`common/start_app.js`), which loads the user, registers the global components both apps use
+  & mounts the app. An app's own global components are passed to it
 
 **Structure:**
 - Components: `public/js/src/admin/`, `public/js/src/user/`, `public/js/src/common/`

@@ -8,6 +8,19 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Shared app startup (Dec 2026)
+
+- `admin.js` & `user.js` now only call `startApp()` (`common/start_app.js`). Don't just take the new files: move the
+  project's own global components to the entry point's `components`. A component that isn't registered only warns in the
+  console & shows nothing, & lint & the build still pass
+- `startApp()` has no option for the project's other startup code, so add it to the function itself: plugins &
+  directives beside `app.use(router)` & `app.directive('focus', …)`, & anything loaded before mounting before
+  `rootStore.ready()`
+- A project with another entry point (its own copy of `admin.js`) can call `startApp()` too, with its name in
+  `vite.config.mjs` as the `entrypoint`. Its template's `vite_entry_script_tags()` needs the same name in `data-entry`
+  (see `templates/admin.html.twig`), & so does its router's `beforeEach()`, or the app never reloads after a deploy &
+  nothing says why
+
 ## Auth log limits & longer emails (Dec 2026)
 
 - Without this, one failed sign-in with an email over 150 characters or a user agent over 500 stops the auth log projection

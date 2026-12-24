@@ -5,7 +5,7 @@ import FieldError from '@/common/field_error.vue';
 
 enableAutoUnmount(afterEach);
 
-// registered globally in admin.js & user.js
+// registered globally in common/start_app.js
 config.global.directives = { focus: vFocus };
 config.global.components = { FieldError };
 

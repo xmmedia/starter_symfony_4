@@ -3,7 +3,7 @@ import AdminIconCheck from '@/common/admin_icon_check.vue';
 import AdminModal from '@/common/modal.vue';
 import LoadingSpinner from '@/common/loading_spinner.vue';
 
-// registered globally in admin.js
+// registered globally in admin.js & common/start_app.js
 export const adminGlobals = {
     components: { AdminIcon, AdminIconCheck, AdminModal, LoadingSpinner },
 };

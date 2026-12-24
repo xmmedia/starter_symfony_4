@@ -30,7 +30,7 @@ export const initSentry = function (app, pinia, useRootStore) {
 
     // runs before the app's error handling is set up, so Sentry failing mustn't stop the app loading
     try {
-        // for performance tracing, pass the router in from admin.js/user.js, then add
+        // for performance tracing, pass the router in from start_app.js, then add
         // Sentry.browserTracingIntegration({ router }) & a tracesSampleRate
         Sentry.init({
             app,
