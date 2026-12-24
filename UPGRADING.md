@@ -23,6 +23,12 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   & `step`. `decimal` accepts any number of decimals & `numeric` accepts 2.5, so an amount or a limit may need a rule
   added (eg `integer`), or the form starts sending values it used to refuse
 
+## `#[\NoDiscard]` (`397451d05`, Dec 2026)
+
+- A test that ignores the result on purpose (eg it expects an exception) fails PHPStan (`callable.resultDiscarded`). Cast
+  the call to `(void)`, & skip `Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector` for that file in `rector.php`:
+  Rector removes the cast
+
 ## Event bus bind (Dec 2026)
 
 - `xm/symfony-bundle` 2.4 registers `EventStoreMessengerPlugin` with the event bus, so the `$eventBus` bind in
