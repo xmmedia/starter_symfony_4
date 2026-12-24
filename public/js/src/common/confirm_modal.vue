@@ -13,6 +13,7 @@
                 <div class="mt-8">
                     <button :class="confirmButtonClasses"
                             :autofocus="!critical"
+                            :disabled="confirmDisabled"
                             type="button"
                             @click="emit('confirm', close)"><slot name="confirm-text">{{ confirmText }}</slot></button>
                     <button class="form-action button-link"
@@ -48,6 +49,11 @@ const props = defineProps({
      * confirm button is focused.
      */
     critical: {
+        type: Boolean,
+        default: false,
+    },
+    /** Disables the confirm button, eg when the message says why it can't be done. */
+    confirmDisabled: {
         type: Boolean,
         default: false,
     },

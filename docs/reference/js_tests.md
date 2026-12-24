@@ -54,6 +54,8 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   is what its calls start with. `variablesOf()` & `optionsOf()` read the first (or nth) call's getters,
   `queryCallCount()` counts the calls, `refetchOf()` is the document's `refetch` spy & `mutationOf()` a mutation's
   `mutate`. Call `resetApollo()` in `beforeEach`
+- Modals: `mountModal()` from `helpers/modal.js` mounts one attached to the document, with the global components &
+  the active Pinia store, & waits for it to open
 - Google address suggestions: mock the loader with `helpers/places.js`
   (`vi.mock('@googlemaps/js-api-loader', async () => await import('@tests/helpers/places'))`), answer a search through
   its `fetchAutocompleteSuggestions` spy & make the suggestions with `placeSuggestion()`

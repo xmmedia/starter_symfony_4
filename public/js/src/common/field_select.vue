@@ -55,6 +55,7 @@ defineProps({
     /**
      * Either:
      * [{ value: '', label: '' }, ...]
+     * (an item can be a group instead: { label: '', options: [{ value: '', label: '' }, ...] })
      * or
      * { value: name, ... }
      * or

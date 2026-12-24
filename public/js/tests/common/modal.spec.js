@@ -1,18 +1,11 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flushPromises, mount } from '@vue/test-utils';
 import Modal from '@/common/modal.vue';
 import { restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
+import { mountModal } from '@tests/helpers/modal';
 
-const mountModal = async () => {
-    const wrapper = mount(Modal, {
-        attachTo: document.body,
-        slots: { default: '<button type="button" class="button">Save</button>' },
-    });
-    // it opens on the tick after it's mounted
-    await flushPromises();
-
-    return wrapper;
-};
+const openModal = () => mountModal(Modal, {
+    slots: { default: '<button type="button" class="button">Save</button>' },
+});
 
 describe('Modal', () => {
     beforeAll(stubDom);
@@ -27,7 +20,7 @@ describe('Modal', () => {
     });
 
     it('sends closed once when closed with the ×', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await openModal();
 
         await wrapper.get('.modal-close-button').trigger('click');
 
@@ -41,7 +34,7 @@ describe('Modal', () => {
     });
 
     it('sends closed once when the dialog closes itself (eg Escape)', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await openModal();
 
         wrapper.get('dialog').element.close();
         vi.advanceTimersByTime(1000);
@@ -50,7 +43,7 @@ describe('Modal', () => {
     });
 
     it('sends closed again when it\'s opened & closed again', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await openModal();
 
         await wrapper.get('.modal-close-button').trigger('click');
         vi.advanceTimersByTime(1000);

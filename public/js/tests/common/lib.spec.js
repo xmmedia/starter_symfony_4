@@ -7,6 +7,7 @@ import {
     fileSize,
     formatPhone,
     getGraphQlErrorCode,
+    getGraphQlErrorMessage,
     GraphQlErrorCodes,
     hasVuelidateProp,
     money,
@@ -40,6 +41,40 @@ describe('getGraphQlErrorCode', () => {
         [ 'a plain error', new Error('Network error') ],
     ])('returns null for %s', (label, e) => {
         expect(getGraphQlErrorCode(e)).toBeNull();
+    });
+});
+
+describe('getGraphQlErrorMessage', () => {
+    const fallback = faker.lorem.words(3);
+
+    it('returns the first error\'s message', () => {
+        const message = faker.lorem.sentence();
+        const e = {
+            graphQLErrors: [
+                { message },
+                { message: faker.lorem.sentence() },
+            ],
+        };
+
+        expect(getGraphQlErrorMessage(e, fallback)).toBe(message);
+    });
+
+    it.each([
+        [ 'the generic server error', 'Internal server Error' ],
+        [ 'a server error in capitals', 'INTERNAL SERVER ERROR' ],
+    ])('returns the fallback for %s', (label, message) => {
+        const e = { graphQLErrors: [ { message } ] };
+
+        expect(getGraphQlErrorMessage(e, fallback)).toBe(fallback);
+    });
+
+    it.each([
+        [ 'undefined', undefined ],
+        [ 'a network error', new Error('Failed to fetch') ],
+        [ 'no GraphQL errors', { graphQLErrors: [] } ],
+        [ 'an error without a message', { graphQLErrors: [ { extensions: { code: 'FORBIDDEN' } } ] } ],
+    ])('returns the fallback for %s', (label, e) => {
+        expect(getGraphQlErrorMessage(e, fallback)).toBe(fallback);
     });
 });
 

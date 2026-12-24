@@ -10,25 +10,32 @@
         <option v-if="!hideDefaultOption" value="" :selected="null === value" :disabled="selectOneDisabled">
             <slot name="default-option">– Select one –</slot>
         </option>
-        <option v-for="_value in valuesCollection"
-                :key="_value.value"
-                :value="_value.value"
-                :selected="_value.value === value">{{ _value.label }}</option>
+        <template v-for="_value in valuesCollection" :key="_value.options ? `group-${_value.label}` : _value.value">
+            <optgroup v-if="_value.options" :label="_value.label">
+                <option v-for="_option in _value.options"
+                        :key="_option.value"
+                        :value="_option.value"
+                        :selected="_option.value === value">{{ _option.label }}</option>
+            </optgroup>
+            <option v-else :value="_value.value" :selected="_value.value === value">{{ _value.label }}</option>
+        </template>
     </select>
 </template>
 
 <script setup>
-import { computed, useTemplateRef } from 'vue';
+import { computed, useTemplateRef, watch } from 'vue';
 
 const value = defineModel({ type: [ String, Number ], default: null });
+const select = useTemplateRef('select');
 defineExpose({
-    field: useTemplateRef('select'),
+    field: select,
 });
 
 const props = defineProps({
     /**
      * Either:
      * [{ value: '', label: '' }, ...]
+     * (an item can be a group instead: { label: '', options: [{ value: '', label: '' }, ...] })
      * or
      * { value: name, ... }
      * or
@@ -94,4 +101,16 @@ const valuesCollection = computed(() => {
         };
     });
 });
+
+// an option added once the select's there (eg once its values load) doesn't become the shown one, even when it's the
+// value: the browser keeps showing the one it picked. So show the value again whenever the options change
+watch(valuesCollection, () => {
+    if (null === value.value || !select.value) {
+        return;
+    }
+    const option = [ ...select.value.options ].find((_option) => _option.value === String(value.value));
+    if (option) {
+        option.selected = true;
+    }
+}, { flush: 'post' });
 </script>

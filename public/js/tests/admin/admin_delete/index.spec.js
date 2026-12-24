@@ -84,6 +84,15 @@ describe('AdminDelete', () => {
         expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
     });
 
+    it('can disable the confirm button, saying why', async () => {
+        const wrapper = mountDelete({ props: { confirmDisabled: true }, slots: { additional: 'They have orders.' } });
+        await open(wrapper);
+
+        expect(wrapper.get('dialog').text()).toContain('They have orders.');
+        expect(confirmButtons(wrapper).confirm.attributes()).toHaveProperty('disabled');
+        expect(confirmButtons(wrapper).cancel.attributes()).not.toHaveProperty('disabled');
+    });
+
     it('uses the slots given', async () => {
         const wrapper = mountDelete({
             slots: {

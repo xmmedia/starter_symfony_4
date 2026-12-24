@@ -58,6 +58,21 @@ export const tryAgainMessage = function (e) {
     return `Please try again in ${minutes} ${pluralize('minute', minutes)}.`;
 };
 
+/**
+ * The message of an error thrown as a UserError (eg an invalid email), or the fallback for any other error,
+ * which is "Internal server Error".
+ *
+ * @returns {string}
+ */
+export const getGraphQlErrorMessage = function (e, fallback) {
+    const message = e?.graphQLErrors?.[0]?.message;
+    if (message && !/internal server error/i.test(message)) {
+        return message;
+    }
+
+    return fallback;
+};
+
 export const formatPhone = function (phone, format = 'NATIONAL') {
     // empty phone number or not an object with the required key
     if (!phone || !phone.phoneNumber) {

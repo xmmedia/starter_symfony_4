@@ -1,20 +1,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flushPromises, mount } from '@vue/test-utils';
 import { faker } from '@faker-js/faker';
 import ConfirmModal from '@/common/confirm_modal.vue';
-import { adminGlobals, restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
-
-const mountModal = async (options = {}) => {
-    const wrapper = mount(ConfirmModal, {
-        ...options,
-        attachTo: document.body,
-        global: adminGlobals,
-    });
-    // the modal opens & focuses on the tick after it's mounted
-    await flushPromises();
-
-    return wrapper;
-};
+import { restoreDomStubs, stubDom } from '@tests/helpers/components_dom';
+import { mountModal } from '@tests/helpers/modal';
 
 const buttons = (wrapper) => {
     const [ , confirm, cancel ] = wrapper.findAll('button');
@@ -36,7 +24,7 @@ describe('ConfirmModal', () => {
 
     it('shows the message & buttons', async () => {
         const message = faker.lorem.sentence();
-        const wrapper = await mountModal({ slots: { default: message } });
+        const wrapper = await mountModal(ConfirmModal, { slots: { default: message } });
 
         expect(wrapper.get('dialog').attributes()).toHaveProperty('open');
         expect(wrapper.text()).toContain(message);
@@ -45,28 +33,35 @@ describe('ConfirmModal', () => {
     });
 
     it('uses the button text given', async () => {
-        const wrapper = await mountModal({ props: { confirmText: 'Delete', cancelText: 'Keep' } });
+        const wrapper = await mountModal(ConfirmModal, { props: { confirmText: 'Delete', cancelText: 'Keep' } });
 
         expect(buttons(wrapper).confirm.text()).toBe('Delete');
         expect(buttons(wrapper).cancel.text()).toBe('Keep');
     });
 
     it('focuses the confirm button', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await mountModal(ConfirmModal);
 
         expect(document.activeElement).toBe(buttons(wrapper).confirm.element);
         expect(buttons(wrapper).confirm.classes()).toEqual([ 'button' ]);
     });
 
     it('focuses Cancel & makes the confirm button red when critical', async () => {
-        const wrapper = await mountModal({ props: { critical: true } });
+        const wrapper = await mountModal(ConfirmModal, { props: { critical: true } });
 
         expect(document.activeElement).toBe(buttons(wrapper).cancel.element);
         expect(buttons(wrapper).confirm.classes()).toContain('button-critical');
     });
 
+    it('can disable the confirm button, but not Cancel', async () => {
+        const wrapper = await mountModal(ConfirmModal, { props: { confirmDisabled: true } });
+
+        expect(buttons(wrapper).confirm.attributes()).toHaveProperty('disabled');
+        expect(buttons(wrapper).cancel.attributes()).not.toHaveProperty('disabled');
+    });
+
     it('stays open when confirmed until close() is called', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await mountModal(ConfirmModal);
 
         await buttons(wrapper).confirm.trigger('click');
 
@@ -82,7 +77,7 @@ describe('ConfirmModal', () => {
     });
 
     it('closes without confirming on Cancel', async () => {
-        const wrapper = await mountModal();
+        const wrapper = await mountModal(ConfirmModal);
 
         await buttons(wrapper).cancel.trigger('click');
         await vi.advanceTimersByTimeAsync(1000);
@@ -92,7 +87,7 @@ describe('ConfirmModal', () => {
     });
 
     it('shows a spinner in place of the buttons while working', async () => {
-        const wrapper = await mountModal({
+        const wrapper = await mountModal(ConfirmModal, {
             props: { working: true },
             slots: { working: 'Deleting…' },
         });

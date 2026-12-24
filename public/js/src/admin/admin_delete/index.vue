@@ -12,6 +12,7 @@
 
     <ConfirmModal v-if="show"
                   critical
+                  :confirm-disabled="confirmDisabled"
                   :working="deleting"
                   @confirm="deleteRecord"
                   @closed="closed">
@@ -39,6 +40,11 @@ defineProps({
         required: true,
     },
     disabled: {
+        type: Boolean,
+        default: false,
+    },
+    /** Disables the confirmation's Delete, eg when its `additional` slot says why it can't be deleted. */
+    confirmDisabled: {
         type: Boolean,
         default: false,
     },
