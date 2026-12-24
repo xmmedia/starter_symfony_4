@@ -24,7 +24,6 @@ services:
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
         bind:
-            $commandBus:          '@messenger.bus.commands'
             string $emailFrom:    '%env(FROM_EMAIL)%'
             string $adminEmail:   '%env(ADMIN_EMAIL)%'
             string $userTimeZone: '%user_time_zone%'
