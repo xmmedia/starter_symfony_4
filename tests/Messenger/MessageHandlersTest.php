@@ -37,11 +37,12 @@ class MessageHandlersTest extends KernelTestCase
     {
         $classes = [];
         foreach ($files as $file) {
-            $classes[] = 'App'.str_replace(
-                [self::srcDir(), '/', '.php'],
-                ['', '\\', ''],
-                $file->getPathname(),
-            );
+            $class = 'App'.str_replace([self::srcDir(), '/', '.php'], ['', '\\', ''], $file->getPathname());
+
+            // eg a trait the handlers share
+            if (new \ReflectionClass($class)->isInstantiable()) {
+                $classes[] = $class;
+            }
         }
 
         $this->assertNotEmpty($classes);
