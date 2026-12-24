@@ -67,6 +67,16 @@ describe('Activate account', () => {
         expect(wrapper.find('form').exists()).toBe(false);
     });
 
+    it('activates once, even when submitted again while sending', async () => {
+        const wrapper = mountActivate();
+        await fillPasswords(wrapper, faker.internet.password({ length: 20 }));
+
+        wrapper.get('form').trigger('submit');
+        await submitForm(wrapper);
+
+        expect(activate()).toHaveBeenCalledOnce();
+    });
+
     it('takes the user to sign in 5 seconds after activating', async () => {
         vi.useFakeTimers();
         const wrapper = mountActivate();

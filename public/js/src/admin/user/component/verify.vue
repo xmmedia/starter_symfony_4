@@ -13,7 +13,7 @@ import { AdminUserVerifyMutation } from '@/admin/queries/user.mutation.graphql';
 import { logError } from '@/common/lib';
 import { useMutation } from '@vue/apollo-composable';
 
-const emit = defineEmits([ 'activated', 'verified' ]);
+const emit = defineEmits([ 'verified' ]);
 
 const props = defineProps({
     userId: {

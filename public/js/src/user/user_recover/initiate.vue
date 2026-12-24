@@ -10,7 +10,7 @@
             </template>
         </Alert>
 
-        <form v-if="showForm" method="post" @submit.prevent="submit">
+        <form v-if="showForm" method="post" novalidate @submit.prevent="submit">
             <FormError :v="v$" />
             <FieldError v-if="notFound" class="mb-8">
                 An account with that email cannot be found.

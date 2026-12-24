@@ -169,5 +169,7 @@ describe('Login', () => {
 
         expect(alert).toHaveBeenCalledWith(expect.stringContaining('There was a problem sending the magic link.'));
         expect(consoleError).toHaveBeenCalled();
+        // so they can sign in with their password instead, as the alert says
+        expect(wrapper.find('#inputPassword').exists()).toBe(true);
     });
 });

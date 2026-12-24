@@ -42,7 +42,7 @@ describe('Verify', () => {
         expect(wrapper.find('button').exists()).toBe(false);
     });
 
-    it('verifies the user, says so & emits verified (not activated)', async () => {
+    it('verifies the user, says so & emits verified', async () => {
         const wrapper = mountVerify();
 
         await wrapper.get('button').trigger('click');
@@ -50,7 +50,6 @@ describe('Verify', () => {
 
         expect(verifyUser()).toHaveBeenCalledWith({ userId });
         expect(wrapper.emitted('verified')).toHaveLength(1);
-        expect(wrapper.emitted('activated')).toBeUndefined();
         expect(wrapper.text()).toBe('Verified');
     });
 

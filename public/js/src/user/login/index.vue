@@ -132,7 +132,7 @@ const stateMachine = createMachine({
         sending: {
             on: {
                 SENT: 'sent',
-                ERROR: 'ready',
+                ERROR: 'step2',
             },
         },
         sent: {

@@ -9,7 +9,7 @@
             </template>
         </Alert>
 
-        <form v-if="showForm" method="post" @submit.prevent="submit">
+        <form v-if="showForm" method="post" novalidate @submit.prevent="submit">
             <FormError :v="v$" />
 
             <FieldError v-if="invalidToken" class="mb-8">
