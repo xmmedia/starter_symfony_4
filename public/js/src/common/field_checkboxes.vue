@@ -13,8 +13,7 @@
                    v-model="checked"
                    type="checkbox"
                    :name="'checkboxes-' + id"
-                   :value="value.value"
-                   @input="inputChecked">
+                   :value="value.value">
             <label :for="id + '-' + value.value">{{ value.label }}</label>
         </div>
 
@@ -26,7 +25,7 @@
 import { createId } from '@paralleldrive/cuid2';
 import { computed } from 'vue';
 
-const checked = defineModel({ type: Array, default: null });
+const model = defineModel({ type: Array, default: null });
 
 const props = defineProps({
     /**
@@ -63,11 +62,11 @@ const valuesCollection = computed(() => {
     });
 });
 
-const inputChecked = (e) => {
-    if (e.target.checked) {
-        checked.value.push(e.target.value);
-    } else {
-        checked.value = checked.value.filter((v) => v !== e.target.value);
-    }
-};
+// v-model only adds & removes values when it has an array
+const checked = computed({
+    get: () => model.value ?? [],
+    set: (values) => {
+        model.value = values;
+    },
+});
 </script>
