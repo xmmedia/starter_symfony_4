@@ -18,6 +18,7 @@ use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
 use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\String\ByteString;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Xm\SymfonyBundle\EventSubscriber\GraphQlErrorSubscriber;
 use Xm\SymfonyBundle\Model\Email;
@@ -53,8 +54,7 @@ final readonly class AdminUserAddMutation implements MutationInterface
         $lastName = Name::fromString($args['user']['lastName']);
 
         if (!$args['user']['setPassword']) {
-            // a random password with some of the extras removed/trimmed off
-            $password = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+            $password = ByteString::fromRandom(32)->toString();
         } else {
             $password = $args['user']['password'];
         }

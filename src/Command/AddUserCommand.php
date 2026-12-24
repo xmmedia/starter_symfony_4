@@ -26,6 +26,7 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\String\ByteString;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Xm\SymfonyBundle\Model\Email;
 use Xm\SymfonyBundle\Util\Json;
@@ -76,8 +77,7 @@ final readonly class AddUserCommand
         if (!$sendInvite) {
             $password = $this->askForPassword($io);
         } else {
-            // a random password with some of the extras removed/trimmed off
-            $password = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+            $password = ByteString::fromRandom(32)->toString();
         }
         $role = Role::from($this->askForRole($io));
         $firstName = Name::fromString($this->askForName('First name', $io));
