@@ -36,7 +36,8 @@ describe('ViewAddress', () => {
 
     it('copies the address, with the country', () => {
         expect(mountAddress().getComponent(Copy).props('text')).toBe('123 Main St\nEdmonton, AB  T5J 0N3\nCanada');
-        expect(mountAddress({ line2: 'Suite 5' }).getComponent(Copy).props('text')).toContain('Suite 5\n');
+        expect(mountAddress({ line2: 'Suite 5' }).getComponent(Copy).props('text'))
+            .toBe('123 Main St\nSuite 5\nEdmonton, AB  T5J 0N3\nCanada');
     });
 });
 
