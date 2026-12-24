@@ -41,7 +41,8 @@ variables:
     value: "0"
     description: >-
       1 to skip running the migrations, so a long one doesn't run on CI time: run them on the server
-      after. With MAINTENANCE=1, maintenance mode is left on until you turn it off
+      after. Set MAINTENANCE=1 too, unless the new code works without them: maintenance mode is then
+      left on until you turn it off. Without it, the site is open on the new code before they've run
 
 before_script:
   # install composer
