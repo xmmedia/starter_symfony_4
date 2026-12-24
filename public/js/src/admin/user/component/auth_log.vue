@@ -20,6 +20,7 @@
                 <Pagination class="my-2"
                             :count="authLogsCount"
                             :offset="offset"
+                            :items-per-page="itemsPerPage"
                             @update:offset="offset = $event" />
                 <RecordCount :count="authLogs.length" :total="authLogsCount" noun="entry" />
                 <RecordList :headings="headings"
@@ -76,6 +77,7 @@
                 <Pagination class="my-4"
                             :count="authLogsCount"
                             :offset="offset"
+                            :items-per-page="itemsPerPage"
                             :arrow-events="false"
                             @update:offset="offset = $event" />
             </template>
@@ -116,12 +118,13 @@ const { snapshot: state, send: sendEvent } = useMachine(stateMachine);
 const authLogs = ref([]);
 const authLogsCount = ref(0);
 const offset = ref(0);
+const itemsPerPage = 10;
 const copyAuthLogIds = computed(() => latestAuthLogIdsPerIp(authLogs.value));
 const headings = [ 'Date/Time', 'Event', 'IP Address', 'User Agent', 'Error', '' ];
 
 const { onResult, onError, refetch } = useQuery(
     GetUserAuthLogsQuery,
-    () => ({ userId: props.userId, offset: offset.value, limit: 30 }),
+    () => ({ userId: props.userId, offset: offset.value, limit: itemsPerPage }),
 );
 
 onResult(({ data }) => {
