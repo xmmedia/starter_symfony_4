@@ -8,6 +8,12 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Event bus bind (Dec 2026)
+
+- `xm/symfony-bundle` 2.4 registers `EventStoreMessengerPlugin` with the event bus, so the `$eventBus` bind in
+  `services.yaml` is removed. Keep it if anything in the project's `src/` has an `$eventBus` argument: without the bind
+  the container still compiles, but the argument is given the default bus (commands), so its events go to the wrong one
+
 ## GraphQL access services (Dec 2026)
 
 - The `App\GraphQl\Access\` block in `services.yaml` is replaced by `#[Autoconfigure(public: true)]` on each class. Add
