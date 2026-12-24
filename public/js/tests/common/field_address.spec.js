@@ -134,12 +134,18 @@ describe('FieldAddress', () => {
             });
         });
 
-        it('keeps the unit number they entered', async () => {
+        it.each([
+            [ '5 123 Main', '5 123 Main St' ],
+            [ '5-123 Main', '5-123 Main St' ],
+            [ 'A-5-123 Main', 'A-5-123 Main St' ],
+            // the unit has a dash, but isn't joined to the street number
+            [ '5-10 123 Main', '5-10 123 Main St' ],
+        ])('keeps the unit number they entered in "%s"', async (typed, expected) => {
             const wrapper = mountAddress();
 
-            await pick(wrapper, 'Line 1', '5 123 Main', placeSuggestion('123 Main St', place));
+            await pick(wrapper, 'Line 1', typed, placeSuggestion('123 Main St', place));
 
-            expect(address(wrapper).line1).toBe('5 123 Main St');
+            expect(address(wrapper).line1).toBe(expected);
         });
 
         it('clears what the place doesn\'t have', async () => {

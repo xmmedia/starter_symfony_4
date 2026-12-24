@@ -260,7 +260,8 @@ const getAddressComponent = (components, types, addressField) => {
  * It also checks if the first part (up to first space) entered in the
  * line 1 field is part of the suggested address. If not, it will be
  * added as a prefix to the suggested address as it's assumed it's
- * a unit number.
+ * a unit number. A unit joined to the street number with a dash
+ * (eg 5-123 Main St) stays joined.
  */
 const getAddressLine1 = (components) => {
     try {
@@ -273,6 +274,11 @@ const getAddressLine1 = (components) => {
             .filter((component) => [ 'street_number', 'route' ].includes(component.types[0]))
             .map((component) => component.shortText)
             .join(' ');
+
+        const [ , unitPrefix, streetNumber ] = unitNumber?.match(/^(.+-)(.+)$/) ?? [];
+        if (unitPrefix && line1.startsWith(streetNumber + ' ')) {
+            return unitPrefix + line1;
+        }
 
         if (unitNumber && !line1.startsWith(unitNumber)) {
             return unitNumber + ' ' + line1;
