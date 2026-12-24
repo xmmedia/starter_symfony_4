@@ -32,7 +32,9 @@ describe('PasswordScore', () => {
     });
 
     it('is low for a password that\'s the user\'s own data', () => {
-        const password = strongPassword();
+        // lowercase, as capitals raise the score even when it's the user's data
+        const password = faker.string.alpha({ length: 24, casing: 'lower' });
+        expect(bar(mountScore(password))).toContain('w-full');
 
         expect(bar(mountScore(password, [ password, null ]))).toContain('w-1/4');
     });
