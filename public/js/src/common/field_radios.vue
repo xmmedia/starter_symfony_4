@@ -87,20 +87,15 @@ const props = defineProps({
 });
 
 const inputWrapperClasses = computed(() => {
-    let classes = props.inputWrapperClasses;
-    if (props.inputWrapperClasses instanceof Array) {
-        classes = props.inputWrapperClasses.join(' ');
-    }
-
     if (props.pills) {
-        return 'flex gap-2 flex-wrap ' + classes;
+        return [ 'flex gap-2 flex-wrap', props.inputWrapperClasses ];
     }
 
     if (props.row) {
-        return 'flex flex-col xs:flex-row xs:flex-wrap ' + classes;
+        return [ 'flex flex-col xs:flex-row xs:flex-wrap', props.inputWrapperClasses ];
     }
 
-    return classes;
+    return props.inputWrapperClasses;
 });
 
 const valuesCollection = computed(() => {
