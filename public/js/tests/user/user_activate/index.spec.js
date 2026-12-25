@@ -55,6 +55,10 @@ describe('Activate account', () => {
         await router.push({ name: 'user-activate' });
     });
 
+    it('shows its own errors, not the browser\'s', () => {
+        expect(mountActivate().get('form').attributes()).toHaveProperty('novalidate');
+    });
+
     it('sets the password the account is activated with & says so', async () => {
         const wrapper = mountActivate();
         const password = faker.internet.password({ length: 20 });

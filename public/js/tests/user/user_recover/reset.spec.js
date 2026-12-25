@@ -55,6 +55,10 @@ describe('Reset password', () => {
         await router.push({ name: 'user-recover-reset' });
     });
 
+    it('shows its own errors, not the browser\'s', () => {
+        expect(mountReset().get('form').attributes()).toHaveProperty('novalidate');
+    });
+
     it('sets the new password & says so', async () => {
         const wrapper = mountReset();
         const password = faker.internet.password({ length: 20 });

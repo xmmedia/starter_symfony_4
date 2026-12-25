@@ -28,9 +28,10 @@ describe('FieldSelectElement', () => {
 
     it('shows a number value once its option is added', async () => {
         const id = faker.number.int({ min: 1, max: 1000 });
-        const wrapper = mountSelect({ modelValue: id, values: [], hideDefaultOption: true });
+        const other = { value: id + 1, label: 'Other' };
+        const wrapper = mountSelect({ modelValue: id, values: [ other ], hideDefaultOption: true });
 
-        await wrapper.setProps({ values: [ { value: id + 1, label: 'Other' }, { value: id, label: 'This one' } ] });
+        await wrapper.setProps({ values: [ { value: id, label: 'This one' }, other ] });
 
         expect(wrapper.get('select').element.value).toBe(String(id));
     });

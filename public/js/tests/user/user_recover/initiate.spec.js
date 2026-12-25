@@ -34,6 +34,10 @@ describe('Initiate password reset', () => {
         router = await createTestRouter([ 'login', { name: 'user-recover-initiate', path: '/recover/initiate' } ]);
     });
 
+    it('shows its own errors, not the browser\'s', () => {
+        expect(mountInitiate().get('form').attributes()).toHaveProperty('novalidate');
+    });
+
     it('sends the email & says the reset link has been emailed', async () => {
         const wrapper = mountInitiate();
         const email = faker.internet.email();
