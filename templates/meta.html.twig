@@ -36,10 +36,11 @@ Usage:
     {% if image_alt %}
         <meta property="og:image:alt" content="{{ image_alt }}">
     {% endif %}
+{% else %}
+    {# should be 1200x630 #}
+    <meta property="og:image" content="{{ absolute_url('/images/logo-og.png') }}">
+    <meta property="og:image:alt" content="{{ 'app.parameter.name'|trans }} Logo">
 {% endif %}
-{# should be 1200x630 #}
-<meta property="og:image" content="{{ absolute_url('/images/logo-og.png') }}">
-<meta property="og:image:alt" content="{{ 'app.parameter.name'|trans }} Logo">
 {% if description %}
     <meta property="og:description" content="{{ description }}">
 {% endif %}
