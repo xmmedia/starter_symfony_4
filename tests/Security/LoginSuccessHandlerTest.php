@@ -57,6 +57,8 @@ class LoginSuccessHandlerTest extends BaseTestCase
         yield 'backslash protocol relative' => ['/\%s'];
         yield 'user info' => ['https://localhost@%s'];
         yield 'backslash user info' => ['https://%s\@localhost'];
+        // browsers drop the tab, making it protocol relative
+        yield 'tab before protocol relative' => ["/\t/%s"];
         // without a scheme & host, HttpUtils would treat it as a route name & throw
         yield 'http prefixed, not a URL' => ['http%s'];
         yield 'javascript' => ['javascript:alert("%s")'];
@@ -85,7 +87,10 @@ class LoginSuccessHandlerTest extends BaseTestCase
         $request = $this->createLoginRequest();
         $request->setSession($this->createSession($sessionTargetPath));
 
-        $this->assertRedirectsTo($sessionTargetPath, $request);
+        $logger = \Mockery::mock(LoggerInterface::class);
+        $logger->shouldNotReceive('debug');
+
+        $this->assertRedirectsTo($sessionTargetPath, $request, $logger);
     }
 
     public function testOtherSiteSessionTargetPathUsesDefaultRoute(): void
@@ -93,7 +98,11 @@ class LoginSuccessHandlerTest extends BaseTestCase
         $request = $this->createLoginRequest();
         $request->setSession($this->createSession($this->faker()->url()));
 
-        $this->assertRedirectsTo(self::DEFAULT_URL, $request);
+        $logger = \Mockery::mock(LoggerInterface::class);
+        $logger->shouldReceive('debug')
+            ->once();
+
+        $this->assertRedirectsTo(self::DEFAULT_URL, $request, $logger);
     }
 
     public function testDefaultRoute(): void

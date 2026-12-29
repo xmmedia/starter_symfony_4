@@ -10,9 +10,17 @@ use App\Model\User\Command\UpgradePassword;
 use App\Security\UserProvider;
 use App\Tests\BaseTestCase;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectRepository;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
+use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 class UserProviderTest extends BaseTestCase
 {
@@ -33,20 +41,28 @@ class UserProviderTest extends BaseTestCase
     {
         $faker = $this->faker();
 
+        $userId = $faker->userId();
+        $hashedPassword = $faker->password();
+
         $user = \Mockery::mock(User::class);
         $user->shouldReceive('userId')
-            ->andReturn($faker->userId());
-        $user->shouldReceive('upgradePassword')->once();
+            ->andReturn($userId);
+        $user->shouldReceive('upgradePassword')
+            ->once()
+            ->with($hashedPassword);
 
         $this->passwordStore->shouldReceive('store')
-            ->once();
+            ->once()
+            ->with($userId, $hashedPassword);
 
         $this->commandBus->shouldReceive('dispatch')
             ->once()
-            ->with(\Mockery::type(UpgradePassword::class))
+            ->with(\Mockery::on(
+                static fn (UpgradePassword $command): bool => $command->userId()->sameValueAs($userId),
+            ))
             ->andReturn(new Envelope(new \stdClass()));
 
-        $this->getUserProvider()->upgradePassword($user, $faker->password());
+        $this->getUserProvider()->upgradePassword($user, $hashedPassword);
     }
 
     public function testUpgradePasswordWrongUserType(): void
@@ -61,12 +77,113 @@ class UserProviderTest extends BaseTestCase
         $this->getUserProvider()->upgradePassword($user, $faker->password());
     }
 
-    private function getUserProvider(): UserProvider
+    public function testLoadUserByIdentifier(): void
+    {
+        $email = $this->faker()->email();
+        $user = \Mockery::mock(User::class);
+
+        $repository = \Mockery::mock(ObjectRepository::class);
+        $repository->shouldReceive('findOneBy')
+            ->once()
+            ->with(['email' => $email])
+            ->andReturn($user);
+
+        $result = $this->getUserProvider($this->createRegistry($repository))
+            ->loadUserByIdentifier($email);
+
+        $this->assertSame($user, $result);
+    }
+
+    public function testLoadUserByIdentifierNotFound(): void
+    {
+        $email = $this->faker()->email();
+
+        $repository = \Mockery::mock(ObjectRepository::class);
+        $repository->shouldReceive('findOneBy')
+            ->once()
+            ->with(['email' => $email])
+            ->andReturnNull();
+
+        $this->expectException(UserNotFoundException::class);
+
+        $this->getUserProvider($this->createRegistry($repository))
+            ->loadUserByIdentifier($email);
+    }
+
+    #[Group('legacy')]
+    public function testRefreshUser(): void
+    {
+        $id = ['userId' => $this->faker()->uuid()];
+        $user = \Mockery::mock(User::class);
+        $refreshedUser = \Mockery::mock(User::class);
+
+        $repository = \Mockery::mock(ObjectRepository::class);
+        $repository->shouldReceive('find')
+            ->once()
+            ->with($id)
+            ->andReturn($refreshedUser);
+
+        $classMetadata = \Mockery::mock(ClassMetadata::class);
+        $classMetadata->shouldReceive('getIdentifierValues')
+            ->once()
+            ->with($user)
+            ->andReturn($id);
+
+        $result = $this->getUserProvider($this->createRegistry($repository, $classMetadata))
+            ->refreshUser($user);
+
+        $this->assertSame($refreshedUser, $result);
+    }
+
+    public function testRefreshUserWrongUserType(): void
+    {
+        $this->expectException(UnsupportedUserException::class);
+
+        $this->getUserProvider()->refreshUser(\Mockery::mock(UserInterface::class));
+    }
+
+    #[DataProvider('supportsClassProvider')]
+    public function testSupportsClass(string $class, bool $expected): void
+    {
+        $this->assertSame($expected, $this->getUserProvider()->supportsClass($class));
+    }
+
+    public static function supportsClassProvider(): \Generator
+    {
+        yield 'user' => [User::class, true];
+        yield 'user subclass' => [\Mockery::mock(User::class)::class, true];
+        yield 'other user' => [\Mockery::mock(UserInterface::class)::class, false];
+    }
+
+    private function getUserProvider(?ManagerRegistry $registry = null): UserProvider
     {
         return new UserProvider(
-            \Mockery::mock(ManagerRegistry::class),
+            $registry ?? \Mockery::mock(ManagerRegistry::class),
             $this->commandBus,
             $this->passwordStore,
         );
+    }
+
+    /**
+     * @param ObjectRepository<User>   $repository
+     * @param ClassMetadata<User>|null $classMetadata
+     */
+    private function createRegistry(ObjectRepository $repository, ?ClassMetadata $classMetadata = null): ManagerRegistry
+    {
+        $objectManager = \Mockery::mock(ObjectManager::class);
+        $objectManager->shouldReceive('getRepository')
+            ->with(User::class)
+            ->andReturn($repository);
+        if (null !== $classMetadata) {
+            $objectManager->shouldReceive('getClassMetadata')
+                ->with(User::class)
+                ->andReturn($classMetadata);
+        }
+
+        $registry = \Mockery::mock(ManagerRegistry::class);
+        $registry->shouldReceive('getManager')
+            ->andReturn($objectManager);
+
+        return $registry;
     }
 }
