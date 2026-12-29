@@ -35,8 +35,11 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
      * @param User|PasswordAuthenticatedUserInterface $user
      */
     #[\Override]
-    public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
-    {
+    public function upgradePassword(
+        PasswordAuthenticatedUserInterface $user,
+        #[\SensitiveParameter]
+        string $newHashedPassword,
+    ): void {
         if (!$user instanceof User) {
             return;
         }
