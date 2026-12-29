@@ -50,7 +50,7 @@ import { createMachine } from 'xstate';
 import { useVuelidate } from '@vuelidate/core';
 import { useMutation } from '@vue/apollo-composable';
 import { email as emailValidator, required } from '@vuelidate/validators';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logUnexpectedError } from '@/common/lib';
 import FieldEmail from '@/common/field_email.vue';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
 import { UserRecoverInitiate } from '@/user/queries/user.mutation.graphql';
@@ -140,7 +140,7 @@ const submit = async () => {
         } else if (GraphQlErrorCodes.TOO_MANY_REQUESTS === code) {
             tooMany.value = true;
         } else {
-            logError(e);
+            logUnexpectedError(e);
             showError();
         }
 

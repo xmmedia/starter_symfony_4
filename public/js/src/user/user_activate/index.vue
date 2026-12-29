@@ -67,7 +67,7 @@ import { required, sameAs } from '@vuelidate/validators';
 import FieldPassword from '@/common/field_password_with_errors.vue';
 import { UserActivate } from '@/user/queries/user.mutation.graphql';
 import userValidation, { useRejectedPasswords } from '@/common/validation/user';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logUnexpectedError } from '@/common/lib';
 import { useMutation } from '@vue/apollo-composable';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
 
@@ -161,7 +161,7 @@ async function submit () {
         } else if (GraphQlErrorCodes.PASSWORD_NOT_ALLOWED === code) {
             rejectPassword(password.value);
         } else {
-            logError(e);
+            logUnexpectedError(e);
             showError();
         }
 

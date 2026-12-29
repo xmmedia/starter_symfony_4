@@ -29,8 +29,9 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   passes it params, or they're dropped with a warning. Route leave guards (`addLeaveConfirmation()`) only run for
   a component rendered by a route, through `RouterView`. A component that adds one but isn't what's being tested
   for it mounts with `global: routeGlobals(router)`, which gives it the current route as `RouterView` would
-- A test that makes the component call `logError()` spies on `console.error` (& checks it was called), so the run
-  stays free of console output. Keep it that way: a run with none makes a new warning stand out. Vitest hides
+- A test that makes the component log an error (`logError()` or `logUnexpectedError()`) spies on `console.error` (&
+  checks it was called), so the run stays free of console output. Keep it that way: a run with none makes a new warning
+  stand out. An error with a code isn't logged by `logUnexpectedError()`, so mock the failure without one. Vitest hides
   console output from passing tests when an agent runs it, so check with
   `ddev yarn vitest run --reporter=default --silent=false`
 - Stores: `createTestingPinia()` from `@pinia/testing`, with `createSpy: vi.fn`. Pass
@@ -65,6 +66,6 @@ Vitest, with `@vue/test-utils` & `@pinia/testing`.
   field's `$touch()`ed
 - Find things the way a user would, with `helpers/wrapper.js`, rather than writing the lookup out in a spec:
   `fieldByLabel()`, `hasLabel()`, `buttonByText()`, `normalizedText()`, `submitForm()`, `confirmDialog()` &
-  `confirmButtons()` (a `ConfirmModal`'s), & `graphQlError()` for a rejected mutation (but write the error out in a
-  spec of the code that reads it, so its shape's visible)
+  `confirmButtons()` (a `ConfirmModal`'s), & `graphQlError()` for a rejected mutation, or `userGraphQlError()` for one
+  with text for the user (but write the error out in a spec of the code that reads it, so its shape's visible)
 - Use `@faker-js/faker` for test data

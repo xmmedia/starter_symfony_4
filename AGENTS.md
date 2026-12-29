@@ -414,6 +414,10 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   & write the text there. When it only has to show why something was refused (eg a business rule), throw `UserInputError`
   (`BAD_USER_INPUT`) with a message written for the user: it's sent in `extensions.userPresentableMessage`, which
   `getGraphQlErrorMessage(e, fallback)` returns. Don't throw Overblog's `UserError`: it has no code
+- Logging in the frontend: a mutation's `catch` calls `logUnexpectedError(e)`, not `logError(e)`. It skips errors with a
+  code, as they're expected (eg a refusal), & logs the rest (network errors & faults). So don't give a code to
+  a real fault, or pass its exception as the error's previous one, so the backend logs it. See
+  `user/profile_edit/profile.vue` (shows why it was refused) & `user/user_activate/index.vue` (checks the code)
 - Passwords: mutations that set one throw `PasswordNotAllowedError` (`PASSWORD_NOT_ALLOWED`) when
   `Assert::passwordAllowed()` rejects it. The frontend runs the same checks, but its complexity score
   (zxcvbn-ts) can differ from the backend's (zxcvbn-php), so a password it accepts can still be rejected.

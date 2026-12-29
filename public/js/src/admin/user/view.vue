@@ -135,7 +135,7 @@ import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { useRootStore } from '@/admin/stores/root';
 import { viewWithDelete as stateMachineConfig } from '@/common/state_machines';
-import { formatPhone, logError } from '@/common/lib';
+import { formatPhone, logUnexpectedError } from '@/common/lib';
 import { useMutation, useQuery } from '@vue/apollo-composable';
 import { GetUserViewQuery } from '../queries/user.query.graphql';
 import { AdminUserDeleteMutation } from '../queries/user.mutation.graphql';
@@ -228,7 +228,7 @@ const deleteUser = async () => {
         }, 1500);
 
     } catch (e) {
-        logError(e);
+        logUnexpectedError(e);
         alert('There was a problem deleting the user. Please try again later.');
 
         sendEvent({ type: 'ERROR' });

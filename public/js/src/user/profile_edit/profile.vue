@@ -53,7 +53,7 @@ import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useVuelidate } from '@vuelidate/core';
 import { useMutation } from '@vue/apollo-composable';
-import { formatPhone, logError } from '@/common/lib';
+import { formatPhone, getGraphQlErrorMessage, logUnexpectedError } from '@/common/lib';
 import ProfileTabs from './component/tabs.vue';
 import FieldEmail from '@/common/field_email.vue';
 import FieldInput from '@/common/field_input.vue';
@@ -157,8 +157,8 @@ const submit = async () => {
         }, 5000);
 
     } catch (e) {
-        logError(e);
-        alert('There was a problem saving your profile. Please try again later.');
+        logUnexpectedError(e);
+        alert(getGraphQlErrorMessage(e, 'There was a problem saving your profile. Please try again later.'));
 
         sendEvent({ type: 'ERROR' });
         window.scrollTo(0, 0);

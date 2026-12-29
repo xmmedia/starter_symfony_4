@@ -44,3 +44,10 @@ export const confirmButtons = (wrapper) => {
 export const graphQlError = (message, code = undefined) => ({
     graphQLErrors: [ { message, ...(code ? { extensions: { code } } : {}) } ],
 });
+
+/**
+ * A GraphQL error with text for the user (extensions.userPresentableMessage), eg the bundle's UserInputError.
+ */
+export const userGraphQlError = (userPresentableMessage, code = 'BAD_USER_INPUT') => ({
+    graphQLErrors: [ { message: 'For developers', extensions: { code, userPresentableMessage } } ],
+});

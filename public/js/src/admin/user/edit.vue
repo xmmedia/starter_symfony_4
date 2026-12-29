@@ -48,7 +48,7 @@ import { createMachine } from 'xstate';
 import { edit as stateMachineConfig } from '@/common/state_machines';
 import { useRootStore } from '@/admin/stores/root';
 import { useMutation, useQuery } from '@vue/apollo-composable';
-import { GraphQlErrorCodes, formatPhone, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, formatPhone, getGraphQlErrorCode, logUnexpectedError } from '@/common/lib';
 import { GetUserQuery } from '../queries/user.query.graphql';
 import { AdminUserUpdateMutation } from '../queries/user.mutation.graphql';
 import { pick } from 'lodash';
@@ -141,7 +141,7 @@ const submit = async () => {
         if (GraphQlErrorCodes.PASSWORD_NOT_ALLOWED === getGraphQlErrorCode(e)) {
             rejectPassword(user.value.password);
         } else {
-            logError(e);
+            logUnexpectedError(e);
             alert('There was a problem saving. Please try again later.');
         }
 

@@ -261,7 +261,7 @@ describe('the user view', () => {
             vi.stubGlobal('alert', vi.fn());
             vi.stubGlobal('scrollTo', vi.fn());
             const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-            mutationOf(AdminUserDeleteMutation).mockRejectedValue(graphQlError('Forbidden', 'FORBIDDEN'));
+            mutationOf(AdminUserDeleteMutation).mockRejectedValue(graphQlError('Internal server Error'));
             const user = serverUser();
             const wrapper = await mountView(user);
 

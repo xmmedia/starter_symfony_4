@@ -69,6 +69,16 @@ export const getGraphQlErrorMessage = function (e, fallback) {
     return e?.graphQLErrors?.[0]?.extensions?.userPresentableMessage ?? fallback;
 };
 
+/**
+ * Logs the error unless it has a code, as those are thrown on purpose (eg a refusal), so they're expected. What's left
+ * is a network error or a fault, eg an exception on the server.
+ */
+export const logUnexpectedError = function (e) {
+    if (null === getGraphQlErrorCode(e)) {
+        logError(e);
+    }
+};
+
 export const formatPhone = function (phone, format = 'NATIONAL') {
     // empty phone number or not an object with the required key
     if (!phone || !phone.phoneNumber) {

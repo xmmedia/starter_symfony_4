@@ -7,7 +7,7 @@ import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useMutation } from '@vue/apollo-composable';
-import { logError } from '@/common/lib';
+import { logUnexpectedError } from '@/common/lib';
 import { AdminUserSendLoginLinkMutation } from '@/admin/queries/user.mutation.graphql';
 
 const props = defineProps({
@@ -76,7 +76,7 @@ const sendReset = async () => {
         }, 3000);
 
     } catch (e) {
-        logError(e);
+        logUnexpectedError(e);
         alert('There was a problem sending the link. Please try again later.');
 
         sendEvent({ type: 'ERROR' });

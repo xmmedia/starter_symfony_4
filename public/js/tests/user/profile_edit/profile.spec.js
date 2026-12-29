@@ -13,7 +13,14 @@ import { apolloClient } from '@/common/apollo';
 import { UserUpdateProfile } from '@/user/queries/user.mutation.graphql';
 import { useRootStore } from '@/user/stores/root';
 import { createTestRouter, routeGlobals } from '@tests/helpers/router';
-import { buttonByText, fieldByLabel, graphQlError, normalizedText, submitForm } from '@tests/helpers/wrapper';
+import {
+    buttonByText,
+    fieldByLabel,
+    graphQlError,
+    normalizedText,
+    submitForm,
+    userGraphQlError,
+} from '@tests/helpers/wrapper';
 import { mutationOf, resetApollo } from '@tests/helpers/apollo_composable';
 
 vi.mock('@vue/apollo-composable', async () => await import('@tests/helpers/apollo_composable'));
@@ -126,6 +133,18 @@ describe('Edit profile', () => {
 
         expect(updateProfile()).not.toHaveBeenCalled();
         expect(normalizedText(wrapper)).toContain('This email has already been used.');
+    });
+
+    it('shows why a save was refused, without logging it', async () => {
+        const consoleError = vi.spyOn(console, 'error');
+        const reason = faker.lorem.sentence();
+        updateProfile().mockRejectedValue(userGraphQlError(reason));
+        const wrapper = await mountProfile();
+
+        await submitForm(wrapper);
+
+        expect(alert).toHaveBeenCalledWith(reason);
+        expect(consoleError).not.toHaveBeenCalled();
     });
 
     it('logs a failed save & says so, keeping the changes', async () => {

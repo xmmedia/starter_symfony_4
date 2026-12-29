@@ -24,7 +24,7 @@
 
 <script setup>
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
-import { logError } from '@/common/lib';
+import { logUnexpectedError } from '@/common/lib';
 import ConfirmModal from '@/common/confirm_modal.vue';
 
 // the modal's a second root, so attributes (eg a list's class) go on the button
@@ -141,7 +141,7 @@ const toggle = async () => {
 
         checked.value = newChecked;
     } catch (e) {
-        logError(e);
+        logUnexpectedError(e);
         alert('function' === typeof props.errorMessage ? props.errorMessage(e) : props.errorMessage);
     } finally {
         saving.value = false;

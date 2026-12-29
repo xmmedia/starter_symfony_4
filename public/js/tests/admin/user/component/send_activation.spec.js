@@ -73,7 +73,7 @@ describe('SendActivation', () => {
 
     it('logs any other failure & says so, without the too many message', async () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-        sendActivation().mockRejectedValueOnce(graphQlError('Forbidden', 'FORBIDDEN'));
+        sendActivation().mockRejectedValueOnce(graphQlError('Internal server Error'));
         const wrapper = mountSendActivation();
 
         await wrapper.get('button').trigger('click');

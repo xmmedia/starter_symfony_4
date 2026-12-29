@@ -83,7 +83,7 @@ describe('Activate', () => {
 
     it('alerts & logs when the change fails, emits nothing & keeps the user\'s state, so it can be tried again', async () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-        activateUser().mockRejectedValueOnce(graphQlError('Forbidden', 'FORBIDDEN'));
+        activateUser().mockRejectedValueOnce(graphQlError('Internal server Error'));
         const wrapper = mountActivate(false);
 
         await wrapper.get('button').trigger('click');

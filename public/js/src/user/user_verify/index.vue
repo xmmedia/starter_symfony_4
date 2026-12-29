@@ -41,7 +41,7 @@ import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useRouter } from 'vue-router';
 import { UserVerify } from '@/user/queries/user.mutation.graphql';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logUnexpectedError } from '@/common/lib';
 import { useMutation } from '@vue/apollo-composable';
 import PublicFormWrap from '@/common/public_form_wrap.vue';
 
@@ -98,7 +98,7 @@ onMounted(async () => {
         } else if (GraphQlErrorCodes.LINK_EXPIRED === code) {
             tokenExpired.value = true;
         } else {
-            logError(e);
+            logUnexpectedError(e);
         }
 
         sendEvent({ type: 'ERROR' });

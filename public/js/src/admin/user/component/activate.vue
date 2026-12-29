@@ -7,7 +7,7 @@ import { computed } from 'vue';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
 import { AdminUserActivateMutation } from '@/admin/queries/user.mutation.graphql';
-import { logError } from '@/common/lib';
+import { logUnexpectedError } from '@/common/lib';
 import { useMutation } from '@vue/apollo-composable';
 
 const emit = defineEmits([ 'activated', 'deactivated' ]);
@@ -97,7 +97,7 @@ const toggleActive = async () => {
         }, 3000);
 
     } catch (e) {
-        logError(e);
+        logUnexpectedError(e);
         alert('There was a problem toggling the active state. Please try again later.');
 
         sendEvent({ type: 'ERROR' });

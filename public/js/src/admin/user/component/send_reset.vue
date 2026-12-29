@@ -7,7 +7,7 @@ import { computed } from 'vue';
 import { useMachine } from '@xstate/vue';
 import { createMachine } from 'xstate';
 import { useMutation } from '@vue/apollo-composable';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logUnexpectedError } from '@/common/lib';
 import { AdminUserSendResetMutation } from '@/admin/queries/user.mutation.graphql';
 
 const props = defineProps({
@@ -76,7 +76,7 @@ const sendReset = async () => {
             return;
         }
 
-        logError(e);
+        logUnexpectedError(e);
         alert('There was a problem sending the reset. Please try again later.');
 
         sendEvent({ type: 'ERROR' });

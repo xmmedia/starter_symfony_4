@@ -100,7 +100,7 @@ import { useHead } from '@unhead/vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useMutation, useQuery } from '@vue/apollo-composable';
 import { useRootStore } from '@/user/stores/root';
-import { logError } from '@/common/lib';
+import { logUnexpectedError } from '@/common/lib';
 import { csrfToken } from '@/common/csrf';
 import { createMachine } from 'xstate';
 import { useMachine } from '@xstate/vue';
@@ -211,7 +211,7 @@ const sendLoginLink = async () => {
         sendEvent({ type: 'SENT' });
 
     } catch (e) {
-        logError(e);
+        logUnexpectedError(e);
         alert('There was a problem sending the magic link. Please try again later or login with your password.');
         sendEvent({ type: 'ERROR' });
     }

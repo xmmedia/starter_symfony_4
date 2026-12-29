@@ -16,6 +16,7 @@ import {
     upperFirstFilter,
     vuelidateValue,
 } from '@/common/lib';
+import { graphQlError, userGraphQlError } from '@tests/helpers/wrapper';
 
 vi.mock('@sentry/vue', () => ({
     captureException: vi.fn(),
@@ -128,6 +129,40 @@ describe('logError', () => {
         const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         logError(e);
+
+        expect(spy).not.toHaveBeenCalled();
+        expect(Sentry.captureException).not.toHaveBeenCalled();
+    });
+});
+
+describe('logUnexpectedError', () => {
+    let logUnexpectedError;
+
+    beforeAll(async () => {
+        // as for logError()
+        vi.resetModules();
+        ({ logUnexpectedError } = await import('@/common/lib'));
+    });
+
+    it.each([
+        [ 'a network error', new Error('Failed to fetch') ],
+        [ 'a GraphQL error without a code', graphQlError(faker.lorem.sentence()) ],
+    ])('logs %s', (label, e) => {
+        const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        logUnexpectedError(e);
+
+        expect(spy).toHaveBeenCalledWith(e);
+        expect(Sentry.captureException).toHaveBeenCalledWith(e);
+    });
+
+    it.each([
+        [ 'a code', graphQlError(faker.lorem.sentence(), GraphQlErrorCodes.NOT_FOUND) ],
+        [ 'a code & text for the user', userGraphQlError(faker.lorem.sentence()) ],
+    ])('doesn\'t log an error with %s', (label, e) => {
+        const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        logUnexpectedError(e);
 
         expect(spy).not.toHaveBeenCalled();
         expect(Sentry.captureException).not.toHaveBeenCalled();

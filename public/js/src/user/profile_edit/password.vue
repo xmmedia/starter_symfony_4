@@ -70,7 +70,7 @@ import { createMachine } from 'xstate';
 import { useVuelidate } from '@vuelidate/core';
 import { useMutation } from '@vue/apollo-composable';
 import { sameAs } from '@vuelidate/validators';
-import { GraphQlErrorCodes, getGraphQlErrorCode, logError, tryAgainMessage } from '@/common/lib';
+import { GraphQlErrorCodes, getGraphQlErrorCode, logUnexpectedError, tryAgainMessage } from '@/common/lib';
 import ProfileTabs from './component/tabs.vue';
 import FieldPassword from '@/common/field_password_with_errors.vue';
 import { ChangePassword } from '@/user/queries/user.mutation.graphql';
@@ -183,7 +183,7 @@ const submit = async () => {
         } else if (GraphQlErrorCodes.TOO_MANY_REQUESTS === code) {
             alert(`Too many incorrect passwords. ${tryAgainMessage(e)}`);
         } else {
-            logError(e);
+            logUnexpectedError(e);
             alert('There was a problem saving your password. Please try again later.');
         }
 
