@@ -23,7 +23,7 @@ class AdminUserAddMutationTest extends BaseTestCase
 {
     use PwnedHttpClientMockTrait;
 
-    public function testGeneratePassword(): void
+    public function testNoPassword(): void
     {
         $faker = $this->faker();
         $data = [
@@ -45,13 +45,10 @@ class AdminUserAddMutationTest extends BaseTestCase
             ->andReturn(new Envelope(new \stdClass()));
 
         $passwordHasher = \Mockery::mock(PasswordHasher::class);
-        $passwordHasher->shouldReceive('__invoke')
-            ->once()
-            ->andReturn('string');
+        $passwordHasher->shouldNotReceive('__invoke');
 
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
-        $passwordStore->shouldReceive('store')
-            ->once();
+        $passwordStore->shouldNotReceive('store');
 
         $args = new Argument([
             'user' => $data,
@@ -83,6 +80,38 @@ class AdminUserAddMutationTest extends BaseTestCase
             'email'       => $faker->email(),
             'setPassword' => true,
             'password'    => $faker->string(4097),
+            'firstName'   => $faker->name(),
+            'lastName'    => $faker->name(),
+            'role'        => $faker->userRole(),
+            'active'      => true,
+            'sendInvite'  => true,
+            'userData'    => $faker->userData()->toArray(),
+        ];
+
+        $args = new Argument([
+            'user' => $data,
+        ]);
+
+        $this->expectException(PasswordNotAllowedError::class);
+
+        new AdminUserAddMutation(
+            \Mockery::mock(MessageBusInterface::class),
+            \Mockery::mock(PasswordHasher::class),
+            \Mockery::mock(UserPasswordStore::class),
+            $this->roleAssignment(),
+            new PasswordStrengthFake(),
+            $this->getPwnedHttpClient(),
+        )($args);
+    }
+
+    public function testSetPasswordWithoutPassword(): void
+    {
+        $faker = $this->faker();
+        $data = [
+            'userId'      => $faker->userId(),
+            'email'       => $faker->email(),
+            'setPassword' => true,
+            'password'    => null,
             'firstName'   => $faker->name(),
             'lastName'    => $faker->name(),
             'role'        => $faker->userRole(),
@@ -183,13 +212,10 @@ class AdminUserAddMutationTest extends BaseTestCase
             ->andReturn(new Envelope(new \stdClass()));
 
         $passwordHasher = \Mockery::mock(PasswordHasher::class);
-        $passwordHasher->shouldReceive('__invoke')
-            ->once()
-            ->andReturn('string');
+        $passwordHasher->shouldNotReceive('__invoke');
 
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
-        $passwordStore->shouldReceive('store')
-            ->once();
+        $passwordStore->shouldNotReceive('store');
 
         $args = new Argument([
             'user' => $data,

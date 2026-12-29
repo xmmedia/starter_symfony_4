@@ -17,7 +17,6 @@ use App\Util\Assert;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Component\String\ByteString;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\ForbiddenError;
 use Xm\SymfonyBundle\Model\Email;
@@ -52,26 +51,24 @@ final readonly class AdminUserAddMutation implements MutationInterface
         $firstName = Name::fromString($args['user']['firstName']);
         $lastName = Name::fromString($args['user']['lastName']);
 
-        if (!$args['user']['setPassword']) {
-            $password = ByteString::fromRandom(32)->toString();
-        } else {
+        // without a password, there's no credential, so they can't sign in with one until they activate or reset it
+        $password = null;
+        if ($args['user']['setPassword']) {
             $password = $args['user']['password'];
-        }
-        // password checked here because it's encoded prior to the command
-        // check both generated & user entered,
-        // though unlikely generated will be compromised
-        try {
-            Assert::passwordAllowed(
-                $password,
-                $email,
-                $firstName,
-                $lastName,
-                null,
-                $this->passwordStrength,
-                $this->pwnedHttpClient,
-            );
-        } catch (\InvalidArgumentException $e) {
-            throw new PasswordNotAllowedError($e->getMessage(), $e);
+            // checked here because it's hashed separately from the command
+            try {
+                Assert::passwordAllowed(
+                    $password,
+                    $email,
+                    $firstName,
+                    $lastName,
+                    null,
+                    $this->passwordStrength,
+                    $this->pwnedHttpClient,
+                );
+            } catch (\InvalidArgumentException $e) {
+                throw new PasswordNotAllowedError($e->getMessage(), $e);
+            }
         }
 
         $this->commandBus->dispatch(
@@ -89,7 +86,9 @@ final readonly class AdminUserAddMutation implements MutationInterface
 
         // the hash is deliberately not part of the command: stored after the
         // user exists so a rejected command doesn't leave a stray credential
-        $this->passwordStore->store($userId, ($this->passwordHasher)($role, $password));
+        if (null !== $password) {
+            $this->passwordStore->store($userId, ($this->passwordHasher)($role, $password));
+        }
 
         return [
             'userId' => $userId,

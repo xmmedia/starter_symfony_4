@@ -94,13 +94,10 @@ class AddUserCommandTest extends BaseTestCase
             ->andReturn(new Envelope(new \stdClass()));
 
         $passwordHasher = \Mockery::mock(PasswordHasher::class);
-        $passwordHasher->shouldReceive('__invoke')
-            ->once()
-            ->andReturn($faker->string(15));
+        $passwordHasher->shouldNotReceive('__invoke');
 
         $passwordStore = \Mockery::mock(UserPasswordStore::class);
-        $passwordStore->shouldReceive('store')
-            ->once();
+        $passwordStore->shouldNotReceive('store');
 
         $command = new AddUserCommand(
             $commandBus,

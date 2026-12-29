@@ -673,7 +673,8 @@ command payload).
 - `UserDeletedProcessManager` removes the row on `UserWasDeletedByAdmin`, since the user
   projection can't
 - `User::password()`/`getPassword()` return `null` when there's no credential row, which
-  means the user can't log in
+  means the user can't log in with a password. A user added without one (eg invited) has no
+  row until they activate their account or reset it (`LoginWithoutPasswordFunctionalTest`)
 
 ### Session expiry
 

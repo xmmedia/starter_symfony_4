@@ -26,7 +26,6 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
-use Symfony\Component\String\ByteString;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Xm\SymfonyBundle\Model\Email;
 use Xm\SymfonyBundle\Util\Json;
@@ -74,11 +73,8 @@ final readonly class AddUserCommand
         }
 
         $email = Email::fromString($this->askForEmail($io));
-        if (!$sendInvite) {
-            $password = $this->askForPassword($io);
-        } else {
-            $password = ByteString::fromRandom(32)->toString();
-        }
+        // an invited user sets their password when they activate their account, so has no credential until then
+        $password = $sendInvite ? null : $this->askForPassword($io);
         $role = Role::from($this->askForRole($io));
         $firstName = Name::fromString($this->askForName('First name', $io));
         $lastName = Name::fromString($this->askForName('Last name', $io));
@@ -98,7 +94,9 @@ final readonly class AddUserCommand
 
         // the hash is deliberately not part of the command: stored after the
         // user exists so a rejected command doesn't leave a stray credential
-        $this->passwordStore->store($userId, ($this->passwordHasher)($role, $password));
+        if (null !== $password) {
+            $this->passwordStore->store($userId, ($this->passwordHasher)($role, $password));
+        }
 
         if ($generateActivationToken) {
             $activationToken = $this->resetPasswordHelper->generateResetToken($this->userFinder->find($userId));
