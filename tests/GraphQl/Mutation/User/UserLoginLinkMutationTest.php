@@ -11,9 +11,9 @@ use App\Projection\User\UserFinder;
 use App\Tests\BaseTestCase;
 use App\Tests\PwnedHttpClientMockTrait;
 use Overblog\GraphQLBundle\Definition\Argument;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\NotFoundError;
 use Xm\SymfonyBundle\Model\Email;
 
 class UserLoginLinkMutationTest extends BaseTestCase
@@ -79,7 +79,7 @@ class UserLoginLinkMutationTest extends BaseTestCase
 
         $args = new Argument($data);
 
-        $this->expectException(UserError::class);
+        $this->expectException(NotFoundError::class);
 
         $result = new UserLoginLinkMutation(
             $commandBus,

@@ -14,7 +14,6 @@ use App\Security\PasswordHasher;
 use App\Tests\BaseTestCase;
 use App\Tests\PwnedHttpClientMockTrait;
 use Overblog\GraphQLBundle\Definition\Argument;
-use Overblog\GraphQLBundle\Error\UserError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -160,7 +159,7 @@ class UserActivateMutationTest extends BaseTestCase
 
         $args = new Argument($data);
 
-        $this->expectException(UserError::class);
+        $this->expectException(NotFoundError::class);
 
         $result = new UserActivateMutation(
             $commandBus,
@@ -201,7 +200,7 @@ class UserActivateMutationTest extends BaseTestCase
 
         $args = new Argument($data);
 
-        $this->expectException(UserError::class);
+        $this->expectException(NotFoundError::class);
 
         $result = new UserActivateMutation(
             $commandBus,

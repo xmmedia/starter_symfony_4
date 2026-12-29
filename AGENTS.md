@@ -414,8 +414,9 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   & write the text there. When it only has to show why something was refused (eg a business rule), throw `UserInputError`
   (`BAD_USER_INPUT`) with a message written for the user: it's sent in `extensions.userPresentableMessage`, which
   `getGraphQlErrorMessage(e, fallback)` returns. A project's own error whose message is shown overrides
-  `userPresentableMessage()`. Don't throw Overblog's `UserError`: it has no code. When another service fails, never put
-  its error's text in the message: pass its exception as the previous one, which is logged
+  `userPresentableMessage()`. Don't throw Overblog's `UserError`: it has no code (PHPStan reports it). When
+  another service fails, never put its error's text in the message: pass its exception as the previous one, which is
+  logged
 - Logging in the frontend: a mutation's `catch` calls `logUnexpectedError(e)`, not `logError(e)`. It skips errors with a
   code, as they're expected (eg a refusal), & logs the rest (network errors & faults). So don't give a code to
   a real fault, or pass its exception as the error's previous one, so the backend logs it. See

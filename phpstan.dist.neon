@@ -9,6 +9,7 @@ includes:
     - vendor/phpstan/phpstan-mockery/extension.neon
     - vendor/phpstan/phpstan-deprecation-rules/rules.neon
     - vendor/ekino/phpstan-banned-code/extension.neon
+    - vendor/spaze/phpstan-disallowed-calls/extension.neon
 
 parameters:
     level: 6
@@ -49,3 +50,18 @@ parameters:
     banned_code:
         # errors emitted by the extension are non-ignorable by default, so they cannot accidentally be put into the baseline.
         non_ignorable: false
+    disallowedClasses:
+        -
+            class:
+                - 'Overblog\GraphQLBundle\Error\UserError'
+                - 'GraphQL\Error\UserError'
+            message: 'it has no error code for the frontend to check.'
+            errorTip: 'Use a CodedUserError, eg UserInputError or NotFoundError'
+            errorIdentifier: graphQl.userErrorWithoutCode
+            # the import would be reported for the classes allowed below too
+            allowInUse: true
+            allowInInstanceOf:
+                # a custom type's error is about a value that can't be parsed, not a refusal
+                - 'GraphQL\Type\Definition\Type'
+                # a project's own error that sends a code itself
+                - 'GraphQL\Error\ProvidesExtensions'

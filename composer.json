@@ -82,6 +82,7 @@
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^13.2",
         "rector/rector": "^2.0",
+        "spaze/phpstan-disallowed-calls": "^4.15",
         "symfony/ai-mate": "^1.0@beta",
         "symfony/ai-mate-composer-plugin": "^1.0@beta",
         "symfony/ai-monolog-mate-extension": "^1.0@beta",

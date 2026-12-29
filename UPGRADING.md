@@ -21,6 +21,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   this field." gets one: throw `ForbiddenError` instead. Its message isn't shown to the user
 - Check each `new UserInputError($e->getMessage())`: the message is now shown as is, so it can't have an ID, a class name
   or an assertion's default message (eg "Expected a value…") in it
+- PHPStan reports each use of `UserError` (`disallowedClasses` in `phpstan.dist.neon`, from
+  `spaze/phpstan-disallowed-calls`), incl. in tests, `catch`es & type hints. Add it first to find them all
 
 ## Forms without the browser's validation (`754c36560`, Dec 2026)
 
