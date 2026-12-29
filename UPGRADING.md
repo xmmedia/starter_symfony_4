@@ -15,6 +15,12 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   messages are all replaced by the fallbacks: with `xm/symfony-bundle` 2.5, throw `UserInputError` instead of
   Overblog's `UserError`, & override `userPresentableMessage()` in the project's own `CodedUserError`s whose messages
   are shown. Then take the helper & add `userPresentableMessage` to the errors mocked in the specs
+- The coded errors' constructor is `(message, previous)`, not `UserError`'s `(message, code, previous)`: remove the code
+  argument
+- An `AccessDeniedException` thrown with its own message is sent without a code, as only Overblog's "Access denied to
+  this field." gets one: throw `ForbiddenError` instead. Its message isn't shown to the user
+- Check each `new UserInputError($e->getMessage())`: the message is now shown as is, so it can't have an ID, a class name
+  or an assertion's default message (eg "Expected a value…") in it
 
 ## Forms without the browser's validation (`754c36560`, Dec 2026)
 
