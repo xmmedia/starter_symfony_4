@@ -78,7 +78,8 @@ const loadPage = function (to) {
     const url = window.location.origin + to.fullPath;
     const withoutHash = (value) => value.split('#')[0];
 
-    // already at the URL (eg the first page or going back): setting it again with a hash wouldn't load the page
+    // on the first page or going back, the browser's already at the URL: if it has a hash, setting it again only
+    // scrolls, so reload instead
     if (withoutHash(url) === withoutHash(window.location.href)) {
         window.location.reload();
     } else {
