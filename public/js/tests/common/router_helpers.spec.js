@@ -26,10 +26,12 @@ const route = (name, matched = [], path = '/' + name) => ({
     matched: matched.map((meta) => ({ meta })),
 });
 
+const { origin, href } = window.location;
+
 // jsdom can't navigate or reload, & its location can't be spied on, so tests that do swap it for a plain object:
 // assigning window.location then replaces it, so the test can read where it went
 const stubLocation = () => {
-    const location = { origin: window.location.origin, reload: vi.fn() };
+    const location = { origin, href, reload: vi.fn() };
     vi.stubGlobal('location', location);
 
     return location;
@@ -143,6 +145,18 @@ describe('router helpers', () => {
 
                 await expect(guard(to, route('dashboard'))).resolves.toBe(false);
                 expect(window.location).toBe(origin + to.fullPath);
+            });
+
+            // setting the location to the URL it's at only scrolls when it has a hash
+            it('reloads when already at the URL', async () => {
+                changedBuild();
+                const location = stubLocation();
+                location.href = location.origin + to.fullPath + '#history';
+
+                await expect(guard({ ...to, fullPath: to.fullPath + '#history', hash: '#history' }, route('dashboard')))
+                    .resolves.toBe(false);
+                expect(location.reload).toHaveBeenCalledOnce();
+                expect(window.location).toBe(location);
             });
 
             it('only reloads once for a build', async () => {

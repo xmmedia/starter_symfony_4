@@ -72,6 +72,20 @@ const shouldReloadForBuild = function (useRootStore, integrityHashKey, currentHa
     return true;
 };
 
+// loads the page a navigation is going to from the server, for when the JS has changed
+const loadPage = function (to) {
+    // prefixed with the origin so a path starting with // can't go to another site
+    const url = window.location.origin + to.fullPath;
+    const withoutHash = (value) => value.split('#')[0];
+
+    // already at the URL (eg the first page or going back): setting it again with a hash wouldn't load the page
+    if (withoutHash(url) === withoutHash(window.location.href)) {
+        window.location.reload();
+    } else {
+        window.location = url;
+    }
+};
+
 export const navigating = ref(false);
 
 export const trackNavigation = function (router) {
@@ -119,9 +133,8 @@ export const beforeEach = function (loginUrl, useRootStore, integrityHashKey) {
             });
 
             // JS files have changed, so load the target page fresh
-            // (prefixed with the origin so a path starting with // can't go to another site)
             if (shouldReloadForBuild(useRootStore, integrityHashKey, result.data.EntrypointIntegrity)) {
-                window.location = window.location.origin + to.fullPath;
+                loadPage(to);
 
                 return false;
             }
