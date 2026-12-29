@@ -9,8 +9,8 @@ use App\Model\User\Command\DeactivateUserByAdmin;
 use App\Model\User\UserId;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\UserInputError;
 
 final readonly class AdminUserActivateMutation implements MutationInterface
 {
@@ -29,7 +29,7 @@ final readonly class AdminUserActivateMutation implements MutationInterface
         $command = match ($action) {
             'activate'   => ActivateUserByAdmin::class,
             'deactivate' => DeactivateUserByAdmin::class,
-            default      => throw new UserError(\sprintf('The "%s" action is invalid.', $action)),
+            default      => throw new UserInputError(\sprintf('The "%s" action is invalid.', $action)),
         };
 
         $this->commandBus->dispatch($command::now($userId));

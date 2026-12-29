@@ -9,9 +9,9 @@ use App\Model\User\Command\ActivateUserByAdmin;
 use App\Model\User\Command\DeactivateUserByAdmin;
 use App\Tests\BaseTestCase;
 use Overblog\GraphQLBundle\Definition\Argument;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\UserInputError;
 
 class AdminUserActivateMutationTest extends BaseTestCase
 {
@@ -90,7 +90,7 @@ class AdminUserActivateMutationTest extends BaseTestCase
             'user' => $data,
         ]);
 
-        $this->expectException(UserError::class);
+        $this->expectException(UserInputError::class);
 
         new AdminUserActivateMutation(
             $commandBus,

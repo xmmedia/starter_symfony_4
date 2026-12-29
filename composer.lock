@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a0b38c3991bf8645d20effec4596a73e",
+    "content-hash": "f957221d03cad41cfea31e65c007097f",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -11682,16 +11682,16 @@
         },
         {
             "name": "xm/symfony-bundle",
-            "version": "v2.4.0",
+            "version": "v2.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xmmedia/XMSymfonyBundle.git",
-                "reference": "0c21f3fc63e08c7ac2a3346da74e9da4fc8182c7"
+                "reference": "090d3fff2d7ee0780a69c1d7906b7b0cab2b2425"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/0c21f3fc63e08c7ac2a3346da74e9da4fc8182c7",
-                "reference": "0c21f3fc63e08c7ac2a3346da74e9da4fc8182c7",
+                "url": "https://api.github.com/repos/xmmedia/XMSymfonyBundle/zipball/090d3fff2d7ee0780a69c1d7906b7b0cab2b2425",
+                "reference": "090d3fff2d7ee0780a69c1d7906b7b0cab2b2425",
                 "shasum": ""
             },
             "require": {
@@ -11786,10 +11786,10 @@
             "homepage": "https://github.com/xmmedia/XMSymfonyBundle",
             "support": {
                 "issues": "https://github.com/xmmedia/XMSymfonyBundle/issues",
-                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.4.0"
+                "source": "https://github.com/xmmedia/XMSymfonyBundle/tree/v2.5.0"
             },
-            "time": "2026-12-24T17:39:13+00:00",
-            "published-time": "2026-12-24T17:41:04+00:00"
+            "time": "2026-12-29T21:39:59+00:00",
+            "published-time": "2026-12-29T21:43:22+00:00"
         }
     ],
     "packages-dev": [

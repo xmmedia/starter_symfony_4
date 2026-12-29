@@ -17,10 +17,9 @@ use App\Security\RoleAssignment;
 use App\Util\Assert;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Xm\SymfonyBundle\EventSubscriber\GraphQlErrorSubscriber;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\ForbiddenError;
 use Xm\SymfonyBundle\Model\Email;
 use Xm\SymfonyBundle\Util\PasswordStrengthInterface;
 
@@ -48,7 +47,7 @@ final readonly class AdminUserUpdateMutation implements MutationInterface
             $role = Role::from($role);
         }
         if (!$this->roleAssignment->allowed($role)) {
-            throw new UserError(GraphQlErrorSubscriber::ACCESS_DENIED_MESSAGE);
+            throw new ForbiddenError();
         }
         $firstName = Name::fromString($args['user']['firstName']);
         $lastName = Name::fromString($args['user']['lastName']);

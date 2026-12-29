@@ -47,32 +47,27 @@ describe('getGraphQlErrorCode', () => {
 describe('getGraphQlErrorMessage', () => {
     const fallback = faker.lorem.words(3);
 
-    it('returns the first error\'s message', () => {
-        const message = faker.lorem.sentence();
+    it('returns the first error\'s text for the user', () => {
+        const userPresentableMessage = faker.lorem.sentence();
         const e = {
             graphQLErrors: [
-                { message },
-                { message: faker.lorem.sentence() },
+                { message: faker.lorem.sentence(), extensions: { userPresentableMessage } },
+                { message: faker.lorem.sentence(), extensions: { userPresentableMessage: faker.lorem.sentence() } },
             ],
         };
 
-        expect(getGraphQlErrorMessage(e, fallback)).toBe(message);
-    });
-
-    it.each([
-        [ 'the generic server error', 'Internal server Error' ],
-        [ 'a server error in capitals', 'INTERNAL SERVER ERROR' ],
-    ])('returns the fallback for %s', (label, message) => {
-        const e = { graphQLErrors: [ { message } ] };
-
-        expect(getGraphQlErrorMessage(e, fallback)).toBe(fallback);
+        expect(getGraphQlErrorMessage(e, fallback)).toBe(userPresentableMessage);
     });
 
     it.each([
         [ 'undefined', undefined ],
         [ 'a network error', new Error('Failed to fetch') ],
         [ 'no GraphQL errors', { graphQLErrors: [] } ],
-        [ 'an error without a message', { graphQLErrors: [ { extensions: { code: 'FORBIDDEN' } } ] } ],
+        [ 'an error with only a message', { graphQLErrors: [ { message: faker.lorem.sentence() } ] } ],
+        [
+            'an error with a code & no text for the user',
+            { graphQLErrors: [ { message: faker.lorem.sentence(), extensions: { code: 'NOT_FOUND' } } ] },
+        ],
     ])('returns the fallback for %s', (label, e) => {
         expect(getGraphQlErrorMessage(e, fallback)).toBe(fallback);
     });

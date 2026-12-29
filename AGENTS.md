@@ -410,6 +410,10 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   matching `CodedUserError` from `Xm\SymfonyBundle\Infrastructure\GraphQl\Error`
   (`throw new NotFoundError($message)`), or a project one from `src/GraphQl/Error/`. The frontend checks them
   with `getGraphQlErrorCode(e)` & `GraphQlErrorCodes` in `common/lib.js`; add new codes there too
+- Error text: never show an error's `message`, it's for developers. When the page does something specific, check the code
+  & write the text there. When it only has to show why something was refused (eg a business rule), throw `UserInputError`
+  (`BAD_USER_INPUT`) with a message written for the user: it's sent in `extensions.userPresentableMessage`, which
+  `getGraphQlErrorMessage(e, fallback)` returns. Don't throw Overblog's `UserError`: it has no code
 - Passwords: mutations that set one throw `PasswordNotAllowedError` (`PASSWORD_NOT_ALLOWED`) when
   `Assert::passwordAllowed()` rejects it. The frontend runs the same checks, but its complexity score
   (zxcvbn-ts) can differ from the backend's (zxcvbn-php), so a password it accepts can still be rejected.

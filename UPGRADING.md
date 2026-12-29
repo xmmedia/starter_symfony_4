@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## GraphQL error text for users (Dec 2026)
+
+- `getGraphQlErrorMessage()` returns `extensions.userPresentableMessage` or the fallback, never the error's `message`.
+  In a project that already uses the helper, or shows `graphQLErrors[0].message` itself, change the PHP first, or its
+  messages are all replaced by the fallbacks: with `xm/symfony-bundle` 2.5, throw `UserInputError` instead of
+  Overblog's `UserError`, & override `userPresentableMessage()` in the project's own `CodedUserError`s whose messages
+  are shown. Then take the helper & add `userPresentableMessage` to the errors mocked in the specs
+
 ## Forms without the browser's validation (`754c36560`, Dec 2026)
 
 - The user forms have `novalidate`, so Vuelidate's errors are shown instead of the browser's. Before adding it to the

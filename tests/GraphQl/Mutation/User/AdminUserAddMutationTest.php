@@ -14,9 +14,9 @@ use App\Security\RoleAssignment;
 use App\Tests\BaseTestCase;
 use App\Tests\PwnedHttpClientMockTrait;
 use Overblog\GraphQLBundle\Definition\Argument;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\ForbiddenError;
 use Xm\SymfonyBundle\Test\PasswordStrengthFake;
 
 class AdminUserAddMutationTest extends BaseTestCase
@@ -233,7 +233,7 @@ class AdminUserAddMutationTest extends BaseTestCase
             ->once()
             ->andReturnFalse();
 
-        $this->expectException(UserError::class);
+        $this->expectException(ForbiddenError::class);
 
         new AdminUserAddMutation(
             \Mockery::mock(MessageBusInterface::class),

@@ -31,6 +31,7 @@ export const GraphQlErrorCodes = Object.freeze({
     LINK_EXPIRED: 'LINK_EXPIRED',
     TOO_MANY_REQUESTS: 'TOO_MANY_REQUESTS',
     PASSWORD_NOT_ALLOWED: 'PASSWORD_NOT_ALLOWED',
+    BAD_USER_INPUT: 'BAD_USER_INPUT',
     MAINTENANCE: 'MAINTENANCE',
 });
 
@@ -59,18 +60,13 @@ export const tryAgainMessage = function (e) {
 };
 
 /**
- * The message of an error thrown as a UserError (eg an invalid email), or the fallback for any other error,
- * which is "Internal server Error".
+ * The first GraphQL error's text for the user (extensions.userPresentableMessage), or the fallback when it doesn't have
+ * any. The error's own message is for developers, so don't show it.
  *
- * @returns {string}
+ * @returns {string|null} null only when it's the fallback
  */
 export const getGraphQlErrorMessage = function (e, fallback) {
-    const message = e?.graphQLErrors?.[0]?.message;
-    if (message && !/internal server error/i.test(message)) {
-        return message;
-    }
-
-    return fallback;
+    return e?.graphQLErrors?.[0]?.extensions?.userPresentableMessage ?? fallback;
 };
 
 export const formatPhone = function (phone, format = 'NATIONAL') {
