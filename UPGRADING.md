@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Forms without the browser's validation (`754c36560`, Dec 2026)
+
+- The user forms have `novalidate`, so Vuelidate's errors are shown instead of the browser's. Before adding it to the
+  project's own forms, check their validators cover what the browser was checking, mostly on number fields: `min`, `max`
+  & `step`. `decimal` accepts any number of decimals & `numeric` accepts 2.5, so an amount or a limit may need a rule
+  added (eg `integer`), or the form starts sending values it used to refuse
+
 ## Event bus bind (Dec 2026)
 
 - `xm/symfony-bundle` 2.4 registers `EventStoreMessengerPlugin` with the event bus, so the `$eventBus` bind in
@@ -348,6 +355,15 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - `npmMinimalAgeGate` (7 days) rejects lock entries newer than that (`YN0016 … quarantined`), one round at a time.
   Delete those entries from `yarn.lock` & let Yarn resolve the newest allowed version; don't turn the gate off
 - `yarn npm audit` replaces audit-ci: move the project's allowlist to `npmAuditIgnoreAdvisories` in `.yarnrc.yml`
+
+## Final & readonly classes (`acb892f12`, May 2023 & `6a98ed267`, Sep 2025)
+
+- A final class can't be mocked: have the project's tests mock its interface instead (eg `ChecksUniqueUsersEmail`, not
+  `ChecksUniqueUsersEmailFromReadModel`), or leave it non-final if it has none. Search for the class in types too
+  (`X&MockInterface`), not only in `mock()` & `spy()` calls. PHPStan reports the ones missed as an "unresolvable native
+  type"
+- Rector & PHPStan then have more to say about each class: typed constants, `static` to `self`, narrower return types, &
+  `static::class` checks in `sameValueAs()` that are always false. Use `self::class !== $other::class` for those
 
 ## Tailwind 4 (`2c9447559`, Jun 2025)
 
