@@ -54,7 +54,7 @@ final readonly class AdminUserAddMutation implements MutationInterface
         // without a password, there's no credential, so they can't sign in with one until they activate or reset it
         $password = null;
         if ($args['user']['setPassword']) {
-            $password = $args['user']['password'];
+            $password = $args['user']['password'] ?? null;
             // checked here because it's hashed separately from the command
             try {
                 Assert::passwordAllowed(

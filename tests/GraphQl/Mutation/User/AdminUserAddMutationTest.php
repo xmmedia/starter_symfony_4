@@ -14,6 +14,7 @@ use App\Security\RoleAssignment;
 use App\Tests\BaseTestCase;
 use App\Tests\PwnedHttpClientMockTrait;
 use Overblog\GraphQLBundle\Definition\Argument;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\ForbiddenError;
@@ -104,20 +105,24 @@ class AdminUserAddMutationTest extends BaseTestCase
         )($args);
     }
 
-    public function testSetPasswordWithoutPassword(): void
+    /**
+     * @param array{password?: null} $password
+     */
+    #[DataProvider('missingPasswordProvider')]
+    public function testSetPasswordWithoutPassword(array $password): void
     {
         $faker = $this->faker();
         $data = [
             'userId'      => $faker->userId(),
             'email'       => $faker->email(),
             'setPassword' => true,
-            'password'    => null,
             'firstName'   => $faker->name(),
             'lastName'    => $faker->name(),
             'role'        => $faker->userRole(),
             'active'      => true,
             'sendInvite'  => true,
             'userData'    => $faker->userData()->toArray(),
+            ...$password,
         ];
 
         $args = new Argument([
@@ -134,6 +139,12 @@ class AdminUserAddMutationTest extends BaseTestCase
             new PasswordStrengthFake(),
             $this->getPwnedHttpClient(),
         )($args);
+    }
+
+    public static function missingPasswordProvider(): \Generator
+    {
+        yield 'null' => [['password' => null]];
+        yield 'not sent' => [[]];
     }
 
     public function testSetPassword(): void
