@@ -6,11 +6,29 @@ namespace App\Tests\Infrastructure\UserAgent;
 
 use App\Infrastructure\UserAgent\UserAgentParser;
 use App\Tests\BaseTestCase;
-use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class UserAgentParserTest extends BaseTestCase
 {
+    /** @var array<string, mixed> */
+    private array $server;
+
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->server = $_SERVER;
+    }
+
+    #[\Override]
+    protected function tearDown(): void
+    {
+        $_SERVER = $this->server;
+
+        parent::tearDown();
+    }
+
     #[DataProvider('userAgentProvider')]
     public function testParse(
         string $userAgent,
@@ -69,7 +87,6 @@ class UserAgentParserTest extends BaseTestCase
     }
 
     #[DataProvider('noUserAgentProvider')]
-    #[BackupGlobals(true)]
     public function testNoUserAgent(?string $userAgent): void
     {
         // the library falls back to the current request's user agent
