@@ -9,8 +9,8 @@ use App\Model\User\Command\SendLoginLink;
 use App\Model\User\UserId;
 use App\Projection\User\UserFinder;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\NotFoundError;
 
 final readonly class AdminUserSendLoginLinkMutation implements MutationInterface
 {
@@ -25,7 +25,7 @@ final readonly class AdminUserSendLoginLinkMutation implements MutationInterface
     {
         $user = $this->userFinder->find($userId);
         if (!$user) {
-            throw new UserError('The user could not be found.');
+            throw new NotFoundError('The user could not be found.');
         }
 
         if (!$user->active() || !$user->verified()) {

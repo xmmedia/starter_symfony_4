@@ -10,9 +10,9 @@ use App\Model\User\Command\SendLoginLink;
 use App\Model\User\UserId;
 use App\Projection\User\UserFinder;
 use App\Tests\BaseTestCase;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\NotFoundError;
 use Xm\SymfonyBundle\Model\Email;
 
 class AdminUserSendLoginLinkMutationTest extends BaseTestCase
@@ -69,7 +69,7 @@ class AdminUserSendLoginLinkMutationTest extends BaseTestCase
             ->with(\Mockery::type(UserId::class))
             ->andReturnNull();
 
-        $this->expectException(UserError::class);
+        $this->expectException(NotFoundError::class);
 
         new AdminUserSendLoginLinkMutation(
             $commandBus,

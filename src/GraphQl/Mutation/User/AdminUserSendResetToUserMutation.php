@@ -8,9 +8,9 @@ use App\Model\User\Command\InitiatePasswordRecovery;
 use App\Model\User\UserId;
 use App\Projection\User\UserFinder;
 use Overblog\GraphQLBundle\Definition\Resolver\MutationInterface;
-use Overblog\GraphQLBundle\Error\UserError;
 use Symfony\Component\Messenger\MessageBusInterface;
 use SymfonyCasts\Bundle\ResetPassword\Exception\TooManyPasswordRequestsException;
+use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\NotFoundError;
 use Xm\SymfonyBundle\Infrastructure\GraphQl\Error\TooManyRequestsError;
 
 final readonly class AdminUserSendResetToUserMutation implements MutationInterface
@@ -28,7 +28,7 @@ final readonly class AdminUserSendResetToUserMutation implements MutationInterfa
     {
         $user = $this->userFinder->find($userId);
         if (!$user) {
-            throw new UserError('The user could not be found.');
+            throw new NotFoundError('The user could not be found.');
         }
 
         try {
