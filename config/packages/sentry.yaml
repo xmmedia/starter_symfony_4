@@ -61,6 +61,14 @@ when@prod: &prod
             arguments:
                 $level: !php/const Monolog\Logger::ERROR
 
+        # The `deduplicated` handler (monolog.yaml) holds the errors back, by default until PHP shuts down, when Sentry
+        # has already dropped the request, user & tags. This sends them before that, at the end of the request or command.
+        # The Sentry bundle only sets this up itself for a `buffer` handler directly around a Sentry handler
+        Sentry\SentryBundle\EventListener\BufferFlusher:
+            arguments:
+                - ['@monolog.handler.deduplicated']
+            tags: [kernel.event_subscriber]
+
         # Only needed if the `sentry_logs` handler in monolog.yaml is enabled.
         # Sentry\Monolog\LogsHandler:
         #     arguments:

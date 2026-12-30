@@ -315,6 +315,9 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   error handlers are off. `LogToSentryIssueHandler` skips records with an exception in their context, so it needs
   `ExceptionToSentryIssueHandler` beside it. Don't add `FatalError` to `ignore_exceptions`: Monolog is the only way
   fatal errors get there
+- The `deduplicated` handler holds errors back, so `BufferFlusher` (`sentry.yaml`) sends them at the end of the request or
+  command, while Sentry still has the request, user & tags. A handler that replaces it or also buffers must be in its
+  list (`SentryBufferFlusherConfigTest`)
 - There's no hub in the SDK (v5+): inject `Sentry\SentryBundle\Sentry` or use the `\Sentry\…()` functions. Each
   request, command & Messenger message gets its own scope, so data for all of them goes on `\Sentry\getGlobalScope()`
 - `data_collection` (not `send_default_pii`) decides what request data is sent: the defaults

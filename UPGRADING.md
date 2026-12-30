@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Sentry errors without the request or user (Dec 2026)
+
+- `BufferFlusher` in `sentry.yaml` has to list every `buffer` & `deduplication` handler in the project's `monolog.yaml`
+  that leads to Sentry. A wrong name only fails in `prod`/`staging`, so lint both containers
+- Errors now send the request body & user, which `data_collection` already allowed but never arrived. Only values with
+  sensitive looking names are filtered, so check the project is fine with the rest going to Sentry
+
 ## GraphQL error text for users (Dec 2026)
 
 - `getGraphQlErrorMessage()` returns `extensions.userPresentableMessage` or the fallback, never the error's `message`.
