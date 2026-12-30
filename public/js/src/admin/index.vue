@@ -99,6 +99,7 @@
 
     <!-- outside the ready check: maintenance can start before the app's loaded -->
     <Maintenance />
+    <FailedNavigation />
 </template>
 
 <script setup>
@@ -109,6 +110,7 @@ import MenuSubnav from './menu/subnav.vue';
 import MenuSmall from './menu/small.vue';
 /* eslint-disable no-unused-vars */
 import MenuLink from './menu/link.vue';
+import FailedNavigation from '@/common/failed_navigation.vue';
 import ImpersonationBar from '@/common/impersonation_bar.vue';
 import Maintenance from '@/common/maintenance.vue';
 import NavigationProgress from '@/common/navigation_progress.vue';

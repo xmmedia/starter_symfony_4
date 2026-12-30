@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## A message is shown when a page fails to load (Dec 2026)
+
+- A field that navigates when it's changed (eg a select that goes to the chosen record's page) keeps the new value when
+  the page fails to load, so it no longer matches the page. Search for `router.push(` in `watch()`es & change handlers:
+  `watch(failedNavigation)` & put the page's value back. Navigate from `@change`, not a `watch()` on the value, or
+  putting it back navigates too
+- `trackNavigation(router)` has to be called before the router's `beforeEach()` guards are added
+
 ## Queries that get no response are sent again (Dec 2026)
 
 - A project with its own `ApolloLink.from()` order needs `retryLink` before `csrfLink`, or a query that's sent again can

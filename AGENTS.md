@@ -435,6 +435,9 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   `user/profile_edit/profile.vue` (shows why it was refused) & `user/user_activate/index.vue` (checks the code)
 - Requests that get no response (offline, a stale connection): `retryLink` (`common/apollo.js`) sends a query again up to
   twice. A mutation is never sent again, as the server may have handled it, so keep queries free of side effects
+- A page that fails to load (the guard's query, or its JS): they stay on the page they were on & `trackNavigation()`
+  (`common/router_helpers.js`) sets `failedNavigation`, so `common/failed_navigation.vue` shows a message with "Try
+  again". A field that navigates when it's changed (eg a select) must watch it & go back to the page's value
 - Passwords: mutations that set one throw `PasswordNotAllowedError` (`PASSWORD_NOT_ALLOWED`) when
   `Assert::passwordAllowed()` rejects it. The frontend runs the same checks, but its complexity score
   (zxcvbn-ts) can differ from the backend's (zxcvbn-php), so a password it accepts can still be rejected.

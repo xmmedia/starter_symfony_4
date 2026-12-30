@@ -56,12 +56,14 @@
     <NavigationProgress />
     <SessionExpired />
     <Maintenance />
+    <FailedNavigation />
 </template>
 
 <script setup>
 import { useHead } from '@unhead/vue';
 import { computed } from 'vue';
 import { useRootStore } from './stores/root';
+import FailedNavigation from '@/common/failed_navigation.vue';
 import ImpersonationBar from '@/common/impersonation_bar.vue';
 import Maintenance from '@/common/maintenance.vue';
 import NavigationProgress from '@/common/navigation_progress.vue';

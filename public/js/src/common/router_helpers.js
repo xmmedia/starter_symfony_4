@@ -1,5 +1,5 @@
 import qs from 'qs';
-import { ref } from 'vue';
+import { ref, shallowRef } from 'vue';
 import { apolloClient } from '@/common/apollo';
 import { RouteQuery, EntrypointIntegrityQuery } from '@/common/queries/route.query.graphql';
 
@@ -88,15 +88,23 @@ const loadPage = function (to) {
 };
 
 export const navigating = ref(false);
+// the route they were going to when it failed to load, such as when the guard's query got no response. null once
+// another navigation starts. failed_navigation.vue shows a message while it's set
+export const failedNavigation = shallowRef(null);
 
+// call before adding the router's guards, so it knows about a navigation before they can fail
 export const trackNavigation = function (router) {
     let timer = null;
+    let latest = null;
     const done = () => {
         clearTimeout(timer);
         navigating.value = false;
     };
 
-    router.beforeEach(() => {
+    router.beforeEach((to) => {
+        latest = to;
+        failedNavigation.value = null;
+
         clearTimeout(timer);
         // delayed so quick navigations don't flicker
         timer = setTimeout(() => {
@@ -104,7 +112,14 @@ export const trackNavigation = function (router) {
         }, 500);
     });
     router.afterEach(done);
-    router.onError(done);
+    router.onError((error, to) => {
+        done();
+
+        // if they've since gone somewhere else, it doesn't matter that this one failed
+        if (to === latest) {
+            failedNavigation.value = to;
+        }
+    });
 };
 
 export const beforeEach = function (loginUrl, useRootStore, integrityHashKey) {
