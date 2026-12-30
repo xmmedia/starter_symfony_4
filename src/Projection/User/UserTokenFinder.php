@@ -29,6 +29,7 @@ class UserTokenFinder extends ServiceEntityRepository implements ResetPasswordRe
 
     /**
      * @param \App\Entity\User|object $user
+     * @param array<string, mixed>    $context required by the interface from 2.0
      */
     #[\Override]
     public function createResetPasswordRequest(
@@ -36,6 +37,7 @@ class UserTokenFinder extends ServiceEntityRepository implements ResetPasswordRe
         \DateTimeInterface $expiresAt,
         string $selector,
         string $hashedToken,
+        array $context = [],
     ): UserToken {
         return UserToken::create($user, $expiresAt, $selector, $hashedToken);
     }

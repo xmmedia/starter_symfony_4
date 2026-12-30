@@ -17,6 +17,9 @@
         <server name="SHELL_VERBOSITY" value="-1" />
         <!-- console output wraps to the terminal width, so fix it for consistent output -->
         <env name="COLUMNS" value="120" force="true" />
+        <!-- Doctrine's deprecations are off by default. It triggers some from inside its own code,
+             so they only show with ignoreIndirectDeprecations off (below) -->
+        <env name="DOCTRINE_DEPRECATIONS" value="trigger" force="true" />
     </php>
 
     <testsuites>
@@ -28,7 +31,7 @@
 
     <source ignoreSuppressionOfDeprecations="true"
             ignoreSelfDeprecations="true"
-            ignoreIndirectDeprecations="true"
+            ignoreIndirectDeprecations="false"
             restrictNotices="true"
             restrictWarnings="true"
     >

@@ -138,6 +138,7 @@ class AddUserCommandTest extends BaseTestCase
         $resetToken = new ResetPasswordToken(
             $tokenValue,
             CarbonImmutable::now()->addHour(),
+            CarbonImmutable::now()->getTimestamp(),
         );
 
         $commandBus = \Mockery::mock(MessageBusInterface::class);
@@ -265,6 +266,7 @@ class AddUserCommandTest extends BaseTestCase
         $resetToken = new ResetPasswordToken(
             $tokenValue,
             CarbonImmutable::now()->addHour(),
+            CarbonImmutable::now()->getTimestamp(),
         );
 
         $commandBus = \Mockery::mock(MessageBusInterface::class);
