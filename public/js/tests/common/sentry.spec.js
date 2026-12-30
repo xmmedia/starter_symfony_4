@@ -54,30 +54,6 @@ describe('initSentry', () => {
         expect(Sentry.createSentryPiniaPlugin).toHaveBeenCalled();
     });
 
-    describe('ignoreErrors', () => {
-        const ignored = (message) => options().ignoreErrors.some((pattern) => pattern.test(message));
-
-        beforeEach(() => {
-            initSentry(app, pinia, useRootStore);
-        });
-
-        it.each([
-            'Failed to fetch',
-            'NetworkError when attempting to fetch resource.',
-            'Load failed',
-        ])('ignores a failed fetch: %s', (message) => {
-            expect(ignored(message)).toBe(true);
-        });
-
-        it.each([
-            'Failed to fetch dynamically imported module: https://example.com/build/user.js',
-            'TypeError: Failed to fetch',
-            faker.lorem.sentence(),
-        ])('sends: %s', (message) => {
-            expect(ignored(message)).toBe(false);
-        });
-    });
-
     describe('beforeSend', () => {
         const event = (...messages) => ({
             level: 'error',

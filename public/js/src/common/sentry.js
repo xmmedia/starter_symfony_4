@@ -40,14 +40,6 @@ export const initSentry = function (app, pinia, useRootStore) {
             // the props of the component an error happened in aren't filtered, eg the password
             // in field_password & password_score
             attachProps: false,
-            // a fetch() couldn't reach the server (offline, waking from sleep, blocked): Chrome,
-            // Firefox & Safari's messages. Anchored, so failing to load a JS file (eg Chrome's "Failed
-            // to fetch dynamically imported module"), which can mean a broken deploy, is still sent
-            ignoreErrors: [
-                /^Failed to fetch$/,
-                /^NetworkError when attempting to fetch resource\.$/,
-                /^Load failed$/,
-            ],
             beforeSend: groupFileLoadFailures,
         });
 
