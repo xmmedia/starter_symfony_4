@@ -5,7 +5,7 @@ This file provides guidance to agents when working with code in this repository.
 ## Auto-generated Files — Do Not Edit
 
 - `schema.graphql` — auto-generated from YAML config in `config/graphql/types/`. Never edit this file directly.
-- `config/reference.php` — auto-generated. Never edit this file directly.
+- `config/reference.php` & `config/schema.json` — auto-generated. Never edit these files directly.
 
 ## Project Overview
 
@@ -487,7 +487,9 @@ user's, so don't show it for the user.
 
 - `DefaultController` - main entry point
 - `SecurityController` - authentication routes (login, logout)
-- `SwitchUserRedirectController` - redirect handling for user impersonation (switch user)
+- `SwitchUserRedirectController` - where to go after starting or exiting user impersonation (switch user). Switching
+  itself is a CSRF protected `POST` to `/switch-user`, handled by the firewall: use `switchUser()`
+  (`common/switch_user.js`), never a link
 
 Set a download's `Content-Disposition` with `ContentDisposition::make()` from `xm/symfony-bundle`
 (`Xm\SymfonyBundle\Util`), not `HeaderUtils::makeDisposition()` – that throws on a filename with a
@@ -751,7 +753,7 @@ If another site's browser JS has to call the app (not its backend — that needs
 ## Tech Stack
 
 **Backend:**
-- Symfony 8.1 on PHP 8.5
+- Symfony 8.2 on PHP 8.5
 - Prooph PDO Event Store for Event Sourcing
 - OverblogGraphQLBundle for GraphQL API
 - Doctrine ORM for read models only (not domain models)

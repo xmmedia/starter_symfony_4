@@ -1,13 +1,16 @@
 <template>
     <div class="flex items-center justify-between px-4 py-2 bg-gray-300 text-sm font-medium">
         <span>Impersonating {{ name }} ({{ email }})</span>
-        <a :href="'/switch-user/redirect?_switch_user=_exit&userId=' + userId"
-           class="font-semibold underline text-gray-600 hover:text-gray-800">Exit Impersonation</a>
+        <button type="button"
+                class="button-link font-semibold underline text-gray-600 hover:text-gray-800"
+                @click="exit">Exit Impersonation</button>
     </div>
 </template>
 
 <script setup>
-defineProps({
+import { switchUser } from '@/common/switch_user';
+
+const props = defineProps({
     name: {
         type: String,
         required: true,
@@ -21,4 +24,6 @@ defineProps({
         required: true,
     },
 });
+
+const exit = () => switchUser('_exit', `/switch-user/redirect?userId=${props.userId}`);
 </script>

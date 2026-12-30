@@ -71,9 +71,13 @@ security:
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
-            # @todo Symfony 8.2: CSRF protect it like logout (a POST-only path & enable_csrf),
-            # see SwitchUserCsrfFunctionalTest
-            switch_user: true
+            switch_user:
+                # the route, not its path: the path would match other methods too, & only the route is POST-only
+                path:         app_switch_user
+                # stateless: see framework.csrf_protection. Switch with switchUser() in switch_user.js
+                enable_csrf:  true
+                # after starting. Exiting goes to the posted _target_path
+                target_route: app_switch_user_redirect
 
     # Note: Only the *first* matching rule is applied
     access_control:

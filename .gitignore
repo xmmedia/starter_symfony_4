@@ -22,6 +22,7 @@ public/service-worker.js
 !/config/secrets/dev/dev.decrypt.private.php
 !/config/secrets/test/test.decrypt.private.php
 /config/reference.php
+/config/schema.json
 /public/bundles/
 /var/*
 !/var/log/

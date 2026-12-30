@@ -7,30 +7,31 @@ controllers:
     resource: routing.controllers
 
 #public_default:
-#    path:       /public{path}
-#    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-#    defaults:
-#        template: public.html.twig
+#    path:     /public{path}
+#    template: public.html.twig
 #    methods: [ GET ]
 #    requirements:
 #        path: '.*'
 
+# handled by the firewall (switch_user in security.yaml), so it has no controller
+app_switch_user:
+    path:    /switch-user
+    methods: [ POST ]
+
 admin_default:
-    path:       /admin{path}
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /admin{path}
+    template: admin.html.twig
     defaults:
         path:     ''
-        template: admin.html.twig
     methods: [ GET ]
     requirements:
         path: '.*'
 
 user_profile:
-    path:       /profile{path}
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /profile{path}
+    template: user.html.twig
     defaults:
         path:     ''
-        template: user.html.twig
     methods: [ GET ]
     requirements:
         path: '.*'
@@ -38,10 +39,9 @@ user_profile:
 # activating a user when they were added by the admin
 # the token is already stored in the session
 user_activate:
-    path:       /activate
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /activate
+    template: user.html.twig
     defaults:
-        template: user.html.twig
         context:
             noindex: true
     methods: [ GET ]
@@ -49,46 +49,40 @@ user_activate:
 # verifying a user's email address when they register themselves
 # the token is already stored in the session
 user_verify:
-    path:       /verify
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /verify
+    template: user.html.twig
     defaults:
-        template: user.html.twig
         context:
             noindex: true
     methods: [ GET ]
 
 # the token is already stored in the session
 user_reset:
-    path:       /recover/reset
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /recover/reset
+    template: user.html.twig
     defaults:
-        template: user.html.twig
         context:
             noindex: true
     methods: [ GET ]
 
 user_recover_initiate:
-    path:       /recover/initiate
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    path:     /recover/initiate
+    template: user.html.twig
     defaults:
-        template: user.html.twig
         context:
             canonical: true
     methods: [ GET ]
 
 user_recover:
-    path:       /recover
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    path:              /recover
+    redirect_to_route: user_recover_initiate
     defaults:
-        route:     user_recover_initiate
         permanent: true
     methods: [ GET ]
 
 user_default:
-    path:       /{path}
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-    defaults:
-        template: user.html.twig
+    path:     /{path}
+    template: user.html.twig
     methods: [ GET ]
     requirements:
         path: '.*'

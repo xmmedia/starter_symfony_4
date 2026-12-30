@@ -1,14 +1,14 @@
 <template>
-    <a :href="href">Impersonate User</a>
+    <button type="button" @click="switchUser(userEmail)">Impersonate User</button>
 </template>
 
 <script setup>
-const props = defineProps({
+import { switchUser } from '@/common/switch_user';
+
+defineProps({
     userEmail: {
         type: String,
         required: true,
     },
 });
-
-const href = '/switch-user/redirect?_switch_user=' + encodeURIComponent(props.userEmail);
 </script>

@@ -8,6 +8,16 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Symfony 8.2 (Dec 2026)
+
+- `switch_user` only works as a `POST` to `/switch-user` with a CSRF token. Any `?_switch_user=` link the project added
+  silently stops switching: search for `_switch_user` & use `switchUser()` (`common/switch_user.js`) instead
+- `switch_user.path` has to be the route's name. With the path itself, the firewall also accepts a `GET`
+- If every page fails locally with a `FirewallListener::__construct()` type error after the update, PHP-FPM is still
+  running the old classes: `ddev restart`
+- `TemplateController` & `RedirectController` are deprecated, but PHPUnit's config hides it: search the project's own
+  routes for them & use `template:` & `redirect_to_route:`. `context`, `permanent` & the rest stay in `defaults`
+
 ## Sentry errors without the request or user (Dec 2026)
 
 - `BufferFlusher` in `sentry.yaml` has to list every `buffer` & `deduplication` handler in the project's `monolog.yaml`
