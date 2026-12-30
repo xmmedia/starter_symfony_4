@@ -32,9 +32,11 @@ This is a Symfony 8 starter template for creating web applications at XM Media. 
   Where a type hint can't express it, stay in the class with `#[Autowire]` (parameters, env vars)
   or `#[Target]` (one of several implementations), and use `#[AsAlias]`/`#[AsTaggedItem]`/
   `#[Autoconfigure]` before reaching for `services.yaml`.
+- Don't set a config option to its default value (`config/reference.php` shows them).
 - Before hand-writing infrastructure (locks, caches, HTTP clients, schedulers) or adding a library,
   check whether a Symfony component covers it. Use `symfony/lock` (`LockFactory`) for mutual
   exclusion, not a hand-built flag or lock file.
+- Fix a bug by first writing a test that fails because of it.
 - Write tests for new features and bug fixes. A feature isn't done until a test exercises it the way
   a caller would (a GraphQL request for a query/mutation, a dispatched command for a handler), not
   just "it didn't throw".
@@ -81,8 +83,16 @@ Framework APIs change between versions, so check the project rather than relying
 - `ddev console about` – versions, environment, paths
 - `ddev console debug:router`, `debug:container`, `debug:autowiring <name>`, `debug:config <bundle>`,
   `config:dump-reference <bundle>` – what exists & how it's configured
+- `ddev console debug:autoconfiguration <name>` – the attributes & interfaces that make a class a command, listener, voter…
+- `vendor/symfony/<package>/CHANGELOG.md` – what each version added, deprecated or removed: read the recent versions
+  before using a component
 - Read the installed source & docblocks in `vendor/` (for `xm/symfony-bundle`, see its AGENTS.md)
 - Docs: https://symfony.com/doc/current/
+
+When a package gets in the way (a bug, a missing feature, slow code), check it's real before working around it:
+reproduce it in a few lines, compare the installed version with the latest & search its issues. Keep the workaround small,
+with a link to the upstream issue in a comment so it can be removed later. Offer to report it upstream, but ask before
+posting anything.
 
 Symfony AI Mate (`symfony/ai-mate`, with the Symfony, Monolog, PHPUnit & PHPStan extensions) reads the logs, the
 profiler, the container & the `.env` files for you, & runs the tests & PHPStan with short results:
