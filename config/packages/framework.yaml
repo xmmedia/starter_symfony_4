@@ -1,10 +1,11 @@
+# yaml-language-server: $schema=../schema.json
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret:                '%env(APP_SECRET)%'
     # not dev-only: deployed envs sit behind a proxy too, & without this the client IP
     # & scheme come from the proxy. Set TRUSTED_PROXIES per env, see .env
     trusted_proxies:       '%env(TRUSTED_PROXIES)%'
-    #default_locale: en
+    default_locale:        '%locale%'
     # stateless CSRF: validated with the origin & a double submitted cookie/header,
     # so the tokens don't expire with the session. See CsrfValidationListener
     csrf_protection:

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 doctrine:
     dbal:
         connections:
@@ -50,12 +51,11 @@ when@prod: &prod
             result_cache_driver:
                 pool: doctrine.result_cache_pool
 
-    framework:
-        cache:
-            pools:
-                doctrine.result_cache_pool:
-                    adapter: cache.app
-                doctrine.system_cache_pool:
-                    adapter: cache.system
+    cache:
+        pools:
+            doctrine.result_cache_pool:
+                adapter: cache.app
+            doctrine.system_cache_pool:
+                adapter: cache.system
 
 when@staging: *prod

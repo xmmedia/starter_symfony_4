@@ -787,6 +787,9 @@ Core workflow:
 ## Configuration Notes
 
 - Environment config: Copy `.env.local-template` to `.env.local` and update `@todo-symfony` values
+- Each component has its own root key in `config/packages/` (`messenger:`, `cache:`, `mailer:`, `validation:`…), not under
+  `framework:` like before Symfony 8.2. The first line of each file points editors to `config/schema.json`, for
+  autocomplete & validation. It's generated with the dev container, so it isn't there until the app has run
 - `.env` is committed & holds defaults only — secrets go in `.env.local` (git-ignored), never `.env`
 - DDEV project name is in `.ddev/config.yaml` (default: `symfonystarter`, so https://symfonystarter.ddev.site)
 - `DATABASE_URL` is set by DDEV (`web_environment` in `.ddev/config.yaml`), so it overrides the `.env` files

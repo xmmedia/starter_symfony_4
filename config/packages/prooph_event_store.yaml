@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 # see the following the details of the options:
 #    vendor/prooph/event-store-symfony-bundle/doc/projection_manager.md
 #    https://github.com/prooph/documentation/blob/7b00b7a0514543d77ae934fc3247431d78185911/event-store-v7/projections.md#projections-1

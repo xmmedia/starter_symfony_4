@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers

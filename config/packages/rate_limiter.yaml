@@ -1,8 +1,8 @@
-framework:
-    rate_limiter:
-        # the failed sign-ins login_throttling doesn't limit, that are recorded in the sign-in log, per IP
-        # see App\EventListener\LoginLoggerListener
-        unthrottled_login_log:
-            policy:   fixed_window
-            limit:    5
-            interval: '15 minutes'
+# yaml-language-server: $schema=../schema.json
+rate_limiter:
+    # the failed sign-ins login_throttling doesn't limit, that are recorded in the sign-in log, per IP
+    # see App\EventListener\LoginLoggerListener
+    unthrottled_login_log:
+        policy:   fixed_window
+        limit:    5
+        interval: '15 minutes'

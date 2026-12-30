@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 xm_symfony:
     # see "Maintenance mode" in AGENTS.md
     maintenance:

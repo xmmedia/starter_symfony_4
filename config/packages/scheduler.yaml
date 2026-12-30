@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 scheduler:
     # a scheduled message whose class is in messenger.yaml's routing is sent to that transport, like any other
     # message. The others (eg a scheduled command) are run by the scheduler worker

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 knp_paginator:
     template:
         pagination: pagination.html.twig

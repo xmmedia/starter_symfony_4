@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 xm_symfony:
     repositories:
         auth_list:
