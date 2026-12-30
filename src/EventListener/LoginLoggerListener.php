@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Model\Auth\AuthId;
 use App\Model\Auth\Command\UserLoggedInSuccessfully;
 use App\Model\Auth\Command\UserLoginFailed;
+use App\Model\User\UserId;
 use App\Projection\AuthLog\AuthLogReadModel;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\DependencyInjection\Attribute\Target;
@@ -16,7 +17,8 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
-use Symfony\Component\Security\Core\Exception\UserNotFoundException;
+use Symfony\Component\Security\Http\Authenticator\LoginLinkAuthenticator;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
 use Symfony\Component\Security\Http\Event\LoginFailureEvent;
 use Xm\SymfonyBundle\Infrastructure\Service\RequestInfoProvider;
@@ -67,28 +69,42 @@ readonly class LoginLoggerListener
             return;
         }
 
-        try {
-            $user = $event->getPassport()?->getUser();
-            $userId = $user instanceof User ? $user->userId() : null;
-        } catch (UserNotFoundException) {
-        }
-
         $authId = AuthId::fromUuid(Uuid::uuid4());
         $request = $event->getRequest();
-        // whatever was entered, so it may not be an email & can be any length
-        $email = $request->request->get('_username');
+        // whatever was entered or in the login link, so it may not be an email & can be any length
+        $email = $request->request->get('_username')
+            ?? $event->getPassport()?->getBadge(UserBadge::class)?->getUserIdentifier();
 
         $this->commandBus->dispatch(
             UserLoginFailed::now(
                 $authId,
                 null === $email ? null : mb_substr($email, 0, AuthLogReadModel::EMAIL_MAX_LENGTH),
-                $userId ?? null,
+                $this->userId($event),
                 $this->requestInfoProvider->userAgent(),
                 $request->getClientIp(),
                 $this->failureMessage($event->getException()),
                 $request->attributes->get('_route'),
             ),
         );
+    }
+
+    private function userId(LoginFailureEvent $event): ?UserId
+    {
+        // the link hasn't been checked yet, so getting the user would count as one of its uses
+        if ($event->getException() instanceof TooManyLoginAttemptsAuthenticationException
+            && $event->getAuthenticator() instanceof LoginLinkAuthenticator
+        ) {
+            return null;
+        }
+
+        try {
+            $user = $event->getPassport()?->getUser();
+        } catch (AuthenticationException) {
+            // the user doesn't exist or, as getting the user checks it again, the login link isn't valid
+            return null;
+        }
+
+        return $user instanceof User ? $user->userId() : null;
     }
 
     /**

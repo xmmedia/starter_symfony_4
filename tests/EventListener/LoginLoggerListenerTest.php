@@ -251,6 +251,7 @@ class LoginLoggerListenerTest extends BaseTestCase
         $passport = \Mockery::mock(Passport::class);
         $passport->shouldReceive('getUser')
             ->andThrow(new UserNotFoundException());
+        $passport->shouldReceive('getBadge')->andReturnNull();
 
         return $passport;
     }
