@@ -52,6 +52,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   running the old classes: `ddev restart`
 - `TemplateController` & `RedirectController` are deprecated, but PHPUnit's config hides it: search the project's own
   routes for them & use `template:` & `redirect_to_route:`. `context`, `permanent` & the rest stay in `defaults`
+- Keep the `when@test` cost of any password hasher that sets its own `cost` (eg `harsh`): Symfony only lowers the hashers
+  that don't set one, so without it the tests hash at full cost
 
 ## Sentry errors without the request or user (Dec 2026)
 
