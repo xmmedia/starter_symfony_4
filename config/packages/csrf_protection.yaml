@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema.json
+framework:
+    # stateless CSRF: validated with the origin & a double submitted cookie/header,
+    # so the tokens don't expire with the session. See CsrfValidationListener
+    csrf_protection:
+        stateless_token_ids: [ 'authenticate', 'graphql', 'logout', 'switch_user' ]
+        check_header:        true
