@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Session attributes are isolated (Dec 2026)
+
+- A change to an object read from the session is lost without a `set()` after it. Find where the project keeps objects in
+  the session (eg a cart, a multi-step form). Arrays, strings & numbers always needed the `set()`, so they're fine
+- Without `isolate_attributes`, 8.2 logs a deprecation in debug for each change that relies on it, so click through those
+  pages before turning it on
+
 ## Symfony 8.2 (Dec 2026)
 
 - `switch_user` only works as a `POST` to `/switch-user` with a CSRF token. Any `?_switch_user=` link the project added

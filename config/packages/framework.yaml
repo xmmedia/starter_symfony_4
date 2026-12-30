@@ -23,6 +23,8 @@ framework:
         # PHP's default probability varies by distro (Debian sets 0), so set it explicitly
         gc_probability:     1
         gc_divisor:         100
+        # an object read from the session is a copy: call set() to save a change to it (the default in Symfony 9)
+        isolate_attributes: true
 
     #esi: true
     #fragments: true
