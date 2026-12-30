@@ -433,6 +433,8 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   code, as they're expected (eg a refusal), & logs the rest (network errors & faults). So don't give a code to
   a real fault, or pass its exception as the error's previous one, so the backend logs it. See
   `user/profile_edit/profile.vue` (shows why it was refused) & `user/user_activate/index.vue` (checks the code)
+- Requests that get no response (offline, a stale connection): `retryLink` (`common/apollo.js`) sends a query again up to
+  twice. A mutation is never sent again, as the server may have handled it, so keep queries free of side effects
 - Passwords: mutations that set one throw `PasswordNotAllowedError` (`PASSWORD_NOT_ALLOWED`) when
   `Assert::passwordAllowed()` rejects it. The frontend runs the same checks, but its complexity score
   (zxcvbn-ts) can differ from the backend's (zxcvbn-php), so a password it accepts can still be rejected.

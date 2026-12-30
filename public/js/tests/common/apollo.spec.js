@@ -9,6 +9,7 @@ import { onSignedOut, resumeSession, setSessionStore } from '@/common/session';
 
 const MeQuery = gql`query MeQuery { Me { userId } }`;
 const UserQuery = gql`query UserQuery($user: UserInput) { User(user: $user) { userId } }`;
+const SaveMutation = gql`mutation SaveMutation { Save }`;
 const UploadMutation = gql`mutation UploadMutation($file: Upload!) { Upload(file: $file) }`;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -107,7 +108,7 @@ describe('apolloClient', () => {
         it('are logged when the request fails', async () => {
             fetch.mockRejectedValue(new TypeError('Failed to fetch'));
 
-            await expect(apolloClient.query({ query: MeQuery })).rejects.toThrow('Failed to fetch');
+            await expect(apolloClient.mutate({ mutation: SaveMutation })).rejects.toThrow('Failed to fetch');
 
             expect(logged()).toEqual([ '[Network error]: TypeError: Failed to fetch' ]);
         });
@@ -125,6 +126,78 @@ describe('apolloClient', () => {
             expect(fetch).toHaveBeenCalledTimes(2);
             expect(logged()).toEqual([]);
         });
+    });
+
+    describe('when there\'s no response', () => {
+        const noResponse = new TypeError('Failed to fetch');
+
+        // waits for every attempt. Its rejection is caught first, so it isn't unhandled while waiting
+        const settle = async (request) => {
+            const [ result ] = await Promise.all([ Promise.allSettled([ request ]), vi.runAllTimersAsync() ]);
+
+            return result[0];
+        };
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        it('sends a query again', async () => {
+            fetch.mockRejectedValueOnce(noResponse);
+
+            const { value } = await settle(apolloClient.query({ query: MeQuery }));
+
+            expect(value.data).toEqual(me.data);
+            expect(fetch).toHaveBeenCalledTimes(2);
+        });
+
+        it('gives up after 3 attempts', async () => {
+            fetch.mockRejectedValue(noResponse);
+
+            const { reason } = await settle(apolloClient.query({ query: MeQuery }));
+
+            expect(reason.networkError).toBe(noResponse);
+            expect(fetch).toHaveBeenCalledTimes(3);
+        });
+
+        it('never sends a mutation again, as the server may have handled it', async () => {
+            fetch.mockRejectedValue(noResponse);
+
+            const { reason } = await settle(apolloClient.mutate({ mutation: SaveMutation }));
+
+            expect(reason.networkError).toBe(noResponse);
+            expect(fetch).toHaveBeenCalledOnce();
+        });
+
+        it('sets the CSRF cookie again for each attempt', async () => {
+            const cookies = [];
+            const csrfCookies = () => document.cookie.split('; ').filter((cookie) => cookie.includes('csrf-token_'));
+            fetch.mockImplementation(async () => {
+                cookies.push(csrfCookies().length);
+                // cleared by another request's response, as Symfony does
+                csrfCookies().forEach((cookie) => { document.cookie = cookie + '; path=/; max-age=0'; });
+
+                throw noResponse;
+            });
+
+            await settle(apolloClient.query({ query: MeQuery }));
+
+            expect(cookies).toEqual([ 1, 1, 1 ]);
+        });
+    });
+
+    it('doesn\'t send a query again when the server answers with an error', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        fetch.mockImplementation(async () => json({}, 500));
+
+        await expect(apolloClient.query({ query: MeQuery })).rejects.toThrow('500');
+
+        expect(fetch).toHaveBeenCalledOnce();
     });
 
     it('holds a request while they\'re signed out & sends it again with the CSRF token', async () => {
