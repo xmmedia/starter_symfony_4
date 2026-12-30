@@ -47,6 +47,7 @@ final readonly class SendActivationHandler
         $user = $this->userFinder->findOrThrow($command->userId());
 
         // 60 seconds * 60 minutes * 24 hours * 14 days = 1,209,600 seconds
+        // the auth-user_invite Postmark template says how long this is: update it too
         $token = $this->resetPasswordHelper->generateResetToken($user, 60 * 60 * 24 * 14);
 
         $verifyUrl = $this->router->generate(

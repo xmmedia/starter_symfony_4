@@ -37,7 +37,7 @@ security:
                 check_route:     app_login_link
                 # id and email will be used in the signature
                 signature_properties: [ 'userId', 'email' ]
-                # lifetime in seconds
+                # lifetime in seconds. The auth-login_link Postmark template says how long this is: update it too
                 lifetime:        1800 # 30 minutes
                 # maximum number of uses (within lifetime)
                 max_uses:        3
