@@ -169,7 +169,7 @@ static:
   script:
     - *versions-script
     # the image's 128M isn't enough for cache:clear in a debug env (it serialises the container for the debug dump)
-    - echo "memory_limit=256M" > "$PHP_INI_DIR/conf.d/zz-memory-limit.ini"
+    - echo "memory_limit=512M" > "$PHP_INI_DIR/conf.d/zz-memory-limit.ini"
     - *security-checks
     # Install node/JS dependencies
     - yarn install --immutable
