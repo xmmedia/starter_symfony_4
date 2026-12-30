@@ -8,6 +8,17 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## `tecnickcom/tc-lib-pdf` replaces `tecnickcom/tcpdf` (Dec 2026)
+
+- TCPDF is deprecated (end of life 31 December 2027, then abandoned on Packagist, which fails `composer audit`) & its
+  v7 is only a wrapper around `tc-lib-pdf`. The `TCPDF` class goes with the package, so search the project for `TCPDF`
+  first: where it's used, keep `tecnickcom/tcpdf` beside the new package until its PDFs are rewritten for
+  `\Com\Tecnick\Pdf\Tcpdf`. It isn't a drop-in: see "For TCPDF Users" in `tc-lib-pdf`'s README
+- Both need their fonts generated, or the first page fails with `unable to read file: helvetica.json`. A project that
+  makes PDFs adds `@php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php` to its Composer scripts (see
+  `doc/FONTS.md` in `tc-lib-pdf`). It downloads the font sources, so `composer install` then needs network access
+  wherever it runs (CI, a deploy)
+
 ## `.empty-value` replaces `.record_list-empty` (Dec 2026)
 
 - Search the project for `record_list-empty` & rename it: what's left silently loses its styling. The new class has no
