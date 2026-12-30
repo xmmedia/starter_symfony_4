@@ -8,6 +8,16 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## Login links verify instead of activating (Dec 2026)
+
+- Opening a login link records `UserVerified`, not `UserActivated`, & only for an active user. Search the project for
+  `UserActivated`: a process manager or projection that relied on it for login links needs to handle `UserVerified` too
+- It's done in `VerifyLoginLinkUserListener`, not `UserChecker::checkPreAuth()`: take both together, or
+  `checkPreAuth()` still activates the user first. Keep anything the project added to `checkPreAuth()`, & the
+  constructor arguments it needs
+- A user who's verified by a login link & then changes their password is now sent the password changed email, the same as
+  after a reset
+
 ## Session attributes are isolated (Dec 2026)
 
 - A change to an object read from the session is lost without a `set()` after it. Find where the project keeps objects in

@@ -749,8 +749,9 @@ If another site's browser JS has to call the app (not its backend — that needs
 **User States:**
 
 **Verified** - Email address is verified
-- When user is added by admin: Always set to `true`
+- When user is added by admin: Set to `false` when they're sent an invitation (invite), until they activate their account, otherwise `true`
 - When user registers themselves: Set to `false` until they verify their email
+- Resetting their password or opening a login link (`VerifyLoginLinkUserListener`) also verifies it, if they're active
 
 **Active** - User is active and can log in
 - When user is added by admin: Set to `true` when they're sent an invitation (invite) or `false` until they activate their account & set their password
