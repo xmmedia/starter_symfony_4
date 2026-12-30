@@ -809,7 +809,7 @@ Core workflow:
 - The `when@prod` blocks in `config/packages/` are shared with `staging` via a YAML anchor
   (`when@prod: &prod` / `when@staging: *prod`), so the two can't drift. **When adding a
   `when@prod` block, decide whether `staging` needs it too & alias it rather than copying.**
-  Currently aliased: `monolog.yaml`, `sentry.yaml`, `doctrine.yaml`, `routing.yaml`
+  Currently aliased: `monolog.yaml`, `sentry.yaml`, `doctrine.yaml`
 - `config/bundles.php` enables `SentryBundle` for `prod` & `staging`
 - `framework.disallow_search_engine_index` is on for `staging` only
 - `deploy to staging` in `.gitlab-ci.yml` installs & builds like `deploy to prod`
