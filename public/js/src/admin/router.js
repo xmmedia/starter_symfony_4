@@ -8,6 +8,7 @@ import {
     beforeEach,
     trackNavigation,
 } from '@/common/router_helpers';
+import { logUnexpectedError } from '@/common/lib';
 
 const router = createRouter({
     history: createWebHistory(),
@@ -126,6 +127,8 @@ const router = createRouter({
 });
 
 trackNavigation(router);
+// a link's error (eg the page's JS file didn't load) goes no further than the router, so it's not reported otherwise
+router.onError((e) => logUnexpectedError(e));
 router.beforeEach(beforeEach('/login', useRootStore, 'admin'));
 
 router.afterEach((to) => {

@@ -332,7 +332,7 @@ Only enabled in `prod` & `staging` (backend `SentryBundle`, frontend `PROD` buil
   stores created after them). `logError()` sends to Sentry, so use it for unexpected errors only.
   Component props aren't sent (`attachProps: false`), as they aren't filtered. JS/CSS files that fail
   to load are grouped into one `file-load-failure` issue as warnings: alert on its event count in
-  Sentry, as a spike can mean a broken deploy
+  Sentry, as a spike can mean a broken deploy. vue-router drops a link's errors, so each router logs them in `onError`
 - The deploy sets the release (the commit SHA: `SENTRY_RELEASE` & `VITE_SENTRY_RELEASE`) & the
   frontend environment (`VITE_SENTRY_ENVIRONMENT`). Source maps are generated (`hidden`), uploaded
   & then deleted only when `SENTRY_AUTH_TOKEN` is set. It's a protected variable, so a staging

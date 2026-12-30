@@ -3,9 +3,14 @@ import { createTestingPinia } from '@pinia/testing';
 import { faker } from '@faker-js/faker';
 import router from '@/user/router';
 import { apolloClient } from '@/common/apollo';
+import { logUnexpectedError } from '@/common/lib';
 
 vi.mock('@/common/apollo', () => ({
     apolloClient: { query: vi.fn() },
+}));
+vi.mock('@/common/lib', async (importOriginal) => ({
+    ...(await importOriginal()),
+    logUnexpectedError: vi.fn(),
 }));
 
 // jsdom can't scroll. Not a stubbed global, as the router can still scroll after a test has finished
@@ -49,5 +54,15 @@ describe('the user router', () => {
         await router.push(path);
 
         expect(router.currentRoute.value.name).toBe(name);
+    });
+
+    it('logs a page that doesn\'t load', async () => {
+        const error = new Error(faker.lorem.sentence());
+        const removeRoute = router.addRoute({ path: '/user-fails', component: () => Promise.reject(error) });
+
+        await expect(router.push('/user-fails')).rejects.toBe(error);
+
+        expect(logUnexpectedError).toHaveBeenCalledWith(error);
+        removeRoute();
     });
 });
