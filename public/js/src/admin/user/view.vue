@@ -71,7 +71,7 @@
                             <ViewPhone :phone-number="user.userData.phoneNumber" />
                             <Copy :text="formatPhone(user.userData.phoneNumber)" title="Copy phone number" />
                         </template>
-                        <template v-else>–</template>
+                        <span v-else class="empty-value">–</span>
                     </div>
                 </div>
                 <div class="record_view-item">

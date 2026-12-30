@@ -6,7 +6,7 @@
             <span class="sr-only">{{ 1 === props.user.loginCount ? 'login' : 'logins' }}</span>
         </span>
     </template>
-    <i v-else>Never logged in</i>
+    <span v-else class="empty-value">Never logged in</span>
 </template>
 
 <script setup>

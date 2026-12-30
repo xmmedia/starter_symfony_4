@@ -35,7 +35,10 @@
                 <div class="record_view-item_label">Message Class</div>
                 <!-- flex is to vertically center -->
                 <div class="record_view-item_value flex items-center">
-                    <div class="text-sm font-mono break-all">{{ message.messageClass ?? '–' }}</div>
+                    <div v-if="message.messageClass" class="text-sm font-mono break-all">
+                        {{ message.messageClass }}
+                    </div>
+                    <span v-else class="empty-value">–</span>
                 </div>
             </div>
             <div class="record_view-item">
@@ -54,7 +57,7 @@
                 <div class="record_view-item_label">Delivered At</div>
                 <div class="record_view-item_value">
                     <LocalTime v-if="message.deliveredAt" :datetime="message.deliveredAt" />
-                    <span v-else class="italic text-gray-400">Not yet delivered</span>
+                    <span v-else class="empty-value">Not yet delivered</span>
                 </div>
             </div>
         </div>

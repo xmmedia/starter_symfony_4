@@ -44,7 +44,7 @@
                     </RouterLink>
                     <template v-else-if="isImpersonation(authLog)">Deleted user</template>
                     <template v-else-if="authLog.email">{{ authLog.email }}</template>
-                    <template v-else>–</template>
+                    <span v-else class="empty-value">–</span>
                 </div>
             </div>
             <div v-if="isImpersonation(authLog)" class="record_view-item">
@@ -69,10 +69,13 @@
                 <div class="record_view-item_label">User Agent</div>
                 <div class="record_view-item_value">
                     <template v-if="authLog.userAgent">
-                        {{ authLog.parsedUserAgent?.summary ?? '–' }}
+                        <template v-if="authLog.parsedUserAgent?.summary">
+                            {{ authLog.parsedUserAgent?.summary }}
+                        </template>
+                        <span v-else class="empty-value">–</span>
                         <div class="mt-1 text-sm text-gray-500 break-all">{{ authLog.userAgent }}</div>
                     </template>
-                    <template v-else>–</template>
+                    <span v-else class="empty-value">–</span>
                 </div>
             </div>
             <div v-if="authLog.route" class="record_view-item">
@@ -81,7 +84,10 @@
             </div>
             <div class="record_view-item">
                 <div class="record_view-item_label">Error</div>
-                <div class="record_view-item_value">{{ authLog.errorMessage ?? '–' }}</div>
+                <div class="record_view-item_value">
+                    <template v-if="authLog.errorMessage">{{ authLog.errorMessage }}</template>
+                    <span v-else class="empty-value">–</span>
+                </div>
             </div>
         </div>
     </template>

@@ -273,7 +273,7 @@ describe('the messenger queue list\'s rows', () => {
         const [ cells ] = rows(wrapper);
 
         expect(cells[1].text()).toBe('other-queue');
-        expect(cells[2].findAll('span').map((span) => span.text())).toEqual([ '–', '–' ]);
+        expect(cells[2].get('.empty-value').text()).toBe('–');
         expect(times(cells)).toEqual([ message.createdAt, message.availableAt, message.deliveredAt ]);
     });
 });

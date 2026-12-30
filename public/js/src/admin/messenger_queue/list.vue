@@ -38,10 +38,11 @@
                         {{ queueName(item.queueName) }}
                     </template>
                     <template #col3="{ item }">
-                        <div class="text-sm font-mono break-all">
-                            <span class="hidden xl:inline">{{ item.messageClass ?? '–' }}</span>
-                            <span class="xl:hidden">{{ item.messageClass ? shortClass(item.messageClass) : '–' }}</span>
+                        <div v-if="item.messageClass" class="text-sm font-mono break-all">
+                            <span class="hidden xl:inline">{{ item.messageClass }}</span>
+                            <span class="xl:hidden">{{ shortClass(item.messageClass) }}</span>
                         </div>
+                        <span v-else class="empty-value">–</span>
                     </template>
                     <template #col4="{ item }">
                         <LocalTime :datetime="item.createdAt" />
@@ -51,7 +52,7 @@
                     </template>
                     <template #col6="{ item }">
                         <LocalTime v-if="item.deliveredAt" :datetime="item.deliveredAt" />
-                        <span v-else class="italic text-gray-400">–</span>
+                        <span v-else class="empty-value">–</span>
                     </template>
                     <template #col7="{ item }">
                         <RouterLink :to="{ name: 'admin-messenger-queue-view', params: { id: item.id } }">

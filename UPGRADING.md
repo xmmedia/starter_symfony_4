@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guidelines`, not here.
 
+## `.empty-value` replaces `.record_list-empty` (Dec 2026)
+
+- Search the project for `record_list-empty` & rename it: what's left silently loses its styling. The new class has no
+  `text-sm`, so add it where the text should stay small (eg a second line under a value)
+- Use it for the project's own empty values too: search its lists & views for `'–'`, `<template v-else>–` &
+  `italic text-gray-400`
+
 ## Login links verify instead of activating (Dec 2026)
 
 - Opening a login link records `UserVerified`, not `UserActivated`, & only for an active user. Search the project for

@@ -114,10 +114,6 @@
     }
 }
 
-.record_list-empty {
-    @apply text-sm italic text-gray-400;
-}
-
 /* each action stays on one line, but the actions wrap when there isn't room
    on desktop every action gets a left margin (not space-x's right margin on all but the last)
    so wrapped lines stay aligned on the right; on mobile the cell is a flex item, so use a gap */

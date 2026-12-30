@@ -73,7 +73,7 @@ describe('the messenger queue view', () => {
         const wrapper = await mountView(queueMessage({ queueName: 'other-queue', messageClass: null }));
 
         expect(wrapper.text()).toContain('other-queue');
-        expect(wrapper.get('.font-mono').text()).toBe('–');
+        expect(wrapper.get('.empty-value').text()).toBe('–');
     });
 
     it('says when the message isn\'t found', async () => {

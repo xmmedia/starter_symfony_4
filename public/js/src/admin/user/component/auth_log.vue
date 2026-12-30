@@ -63,10 +63,12 @@
                               title="Copy IP address" />
                     </template>
                     <template #col4="{ item }">
-                        {{ item.parsedUserAgent?.summary ?? '–' }}
+                        <template v-if="item.parsedUserAgent?.summary">{{ item.parsedUserAgent?.summary }}</template>
+                        <span v-else class="empty-value">–</span>
                     </template>
                     <template #col5="{ item }">
-                        {{ item.errorMessage ?? '–' }}
+                        <template v-if="item.errorMessage">{{ item.errorMessage }}</template>
+                        <span v-else class="empty-value">–</span>
                     </template>
                     <template #col6="{ item }">
                         <RouterLink :to="{ name: 'admin-auth-log-view', params: { authLogId: item.authLogId } }">

@@ -14,3 +14,8 @@
 .box {
     @apply p-4 border border-gray-400 shadow-md;
 }
+
+/* shown in place of a missing value, in lists & views */
+.empty-value {
+    @apply italic text-gray-400;
+}

@@ -76,7 +76,7 @@ describe('the auth log view', () => {
         expect(item(wrapper, 'User').get('a').attributes('href')).toBe('/user/' + authLog.user.userId);
         expect(valueOf(wrapper, 'IP Address')).toBe(authLog.ipAddress);
         expect(wrapper.getComponent(Copy).props('text')).toBe(authLog.ipAddress);
-        expect(valueOf(wrapper, 'User Agent')).toBe('Chrome 142 / Macintosh ' + authLog.userAgent);
+        expect(valueOf(wrapper, 'User Agent')).toBe('Chrome 142 / Macintosh' + authLog.userAgent);
         expect(valueOf(wrapper, 'Route')).toBe('app_login');
         expect(valueOf(wrapper, 'Error')).toBe('–');
         expect(item(wrapper, 'Impersonated User')).toBeUndefined();

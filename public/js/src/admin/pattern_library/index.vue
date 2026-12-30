@@ -683,7 +683,7 @@
                 </template>
                 <template #col2="{ item }">
                     {{ item.expiryDate }}
-                    <div v-if="!item.renewed" class="text-sm italic text-gray-500">Not renewed yet</div>
+                    <div v-if="!item.renewed" class="empty-value text-sm">Not renewed yet</div>
                 </template>
                 <template #col3="{ item }">
                     <AdminIconCheck :active="item.outstanding" />
@@ -818,7 +818,7 @@
             </template>
             <template #col2="{ item }">
                 {{ item.expiryDate }}
-                <div v-if="!item.renewed" class="text-sm italic text-gray-500">Not renewed yet</div>
+                <div v-if="!item.renewed" class="empty-value text-sm">Not renewed yet</div>
             </template>
             <template #col3="{ item }">
                 <AdminIconCheck :active="item.outstanding" />
@@ -916,7 +916,7 @@
                     Empty value
                 </div>
                 <div class="record_view-item_value">
-                    <span class="record_list-empty">Not complete</span>
+                    <span class="empty-value">Not complete</span>
                 </div>
             </div>
             <div class="record_view-item">
