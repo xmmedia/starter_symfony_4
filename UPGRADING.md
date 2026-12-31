@@ -424,6 +424,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   `user.password`, drop the column, & remove the hashes from the `user` stream's events & `command_log`. Copy them
   before anything rebuilds the user projection: the read model no longer has the column, so a rebuild loses them. It
   can't be undone & no one can sign in until it's run, so back up first & deploy with `MAINTENANCE=1`
+- `/xm:sync-starter` has the migration, the code to port with it & what the deploy needs, in
+  `user-credential-migration.md` next to the skill: start from that rather than writing one from scratch
 
 ## Trusted proxies in every environment (`97ef8eeca`, Aug 2026)
 
