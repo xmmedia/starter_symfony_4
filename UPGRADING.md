@@ -236,6 +236,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   slot for a plain `v-for` over the same `v-model` array, keyed on its ID. Sortable options (`handle`, `ghost-class`,
   `animation`…) & events (`@end`, `@update`…) stay as props
 - `vuedraggable` brought in `sortablejs`: if the project imports it directly, add it to `package.json` itself
+- The `move` callback's event has no `relatedContext` or `draggedContext`: read the target list from the event's `to`
+  element
 
 ## Menu item gap (`595b8c613`, Dec 2026)
 
@@ -249,11 +251,17 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - A project that already has a Scheduler: keep its state in `var/scheduler`, not `cache.app` (the cache dir is per
   release, so a deploy loses it), & replace its own scheduled job logger & `scheduler` handler with the bundle's
   (`xm/symfony-bundle` 2.2.4+), or each run's logged twice
+- Take each job moved to `#[AsCronTask]` out of the servers' crontabs in the same release, or it runs twice
 
 ## Logout CSRF (Dec 2026)
 
 - `/logout` now needs `?_csrf_token=csrf-token` (`logoutUrl` in `common/csrf.js`), or it returns a 403. Switch every
   sign out link the project added, in Vue & Twig (`logout_path()` adds it), not just the starter's three
+
+## MySQL `serverVersion` (`0f9a30eb2`, Dec 2026)
+
+- Each server's `DATABASE_URL` in `.env.local` needs `serverVersion=8.4.0`, in full: DBAL compares it with `8.4.0`, so
+  `8.4` picks the MySQL 8.0 platform
 
 ## PHPStan level 6 (`0d42079b2`, Dec 2026)
 
@@ -314,6 +322,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   (forwarding, another job using SSH) breaks. Any other job that connects calls the script itself
 - Call it after every step that runs package code, the project's own install & build steps included, so they never
   have the key on disk
+- `SSH_KNOWN_HOSTS` (`4a2115469`) has to be a CI/CD variable for each environment, or the deploy fails in
+  `bin/ci_ssh_connect`
 
 ## Modal forms (`e83de8b1f`, Nov 2026)
 
@@ -342,6 +352,8 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   `?queue_name=failed` to a DSN that already has a query string, so failed messages went back to the async queue &
   `messenger:failed:show` was always empty. Take the starter's `failed` transport & `failure_transport` in
   `messenger.yaml`, keeping the project's routing
+- A `queue_name` in a server's `MESSENGER_TRANSPORT_DSN` overrides the `failed` transport's own, so check each
+  server's `.env.local` for one
 
 ## ESLint's @stylistic preset (`60bcb13c3`, Nov 2026)
 
@@ -372,6 +384,10 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
   `FOREIGN_KEY_CHECKS` while it runs (the OAuth tables' foreign keys), & make it non-transactional & irreversible
 - It rebuilds every table, so deploy it with `MAINTENANCE=1`. `doctrine:migrations:migrate --write-sql` runs the
   migration as well as writing the file: snapshot the database first (`ddev snapshot`)
+- Check the unique indexes for values that are the same under `ai_ci` (eg differing only by case or an accent) before
+  the first `MODIFY`: the migration isn't transactional, so a failure leaves the database half converted
+- The site's database user may not be allowed to `ALTER DATABASE`: catch that & print the statement for someone who
+  can run it
 
 ## DDEV (`16c41d157`, Nov 2026)
 
@@ -402,6 +418,25 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - Hide a field with `access:`, not `public:`, which also leaves it out of `schema.graphql`, so frontend queries using
   it fail lint
 
+## Passwords in `user_credential` (`042ed827f`, Aug 2026)
+
+- The starter has no migration for it, so write the project's own: create `user_credential`, copy the hashes from
+  `user.password`, drop the column, & remove the hashes from the `user` stream's events & `command_log`. Copy them
+  before anything rebuilds the user projection: the read model no longer has the column, so a rebuild loses them. It
+  can't be undone & no one can sign in until it's run, so back up first & deploy with `MAINTENANCE=1`
+
+## Trusted proxies in every environment (`97ef8eeca`, Aug 2026)
+
+- `TRUSTED_PROXIES` now applies in every environment, not only dev. Set it in the `.env.local` of each server behind
+  a proxy (eg Cloudflare), or the proxy's IP is still recorded as the user's, & check any value already there: it was
+  ignored outside dev & now applies
+
+## Staging environment (`f17615bdc`, Dec 2025 & `b8bb35195`, Aug 2026)
+
+- Staging runs as `APP_ENV=staging`, not `prod`: set it in the server's shared `.env.local`, which the deploy copies
+  over the build's. Give the project's own `when@prod` blocks the `&prod` anchor & a `when@staging: *prod`, & its
+  prod-only lines in `bundles.php` `'staging' => true`, or staging runs without them. Staging needs `SENTRY_DSN` too
+
 ## Google Maps address suggestions (`c996241db`, Aug 2026)
 
 - Uses the Places API (New): turn it on in each key's Google Cloud project & add it to the key's API restrictions, or
@@ -417,6 +452,12 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 
 - Doubles with no expectations must be `createStub()` (& `with()` on a stub errors). Where a mock's expectations
   only apply to some tests, add `#[AllowMockObjectsWithoutExpectations]`
+
+## DoctrineBundle 3 (`295aae7e9`, Jul 2026)
+
+- A controller argument typed as an entity is no longer matched to a route parameter with another name (eg
+  `{orderId}` for `Order $order`): add `#[MapEntity(id: 'orderId')]`. Only a request to the route fails, so check
+  each one (see `/xm:backend-guidelines`)
 
 ## Symfony 7.4 & PHP 8.5 (`abad91dd7` & `532430f03`, Jul 2026)
 
@@ -439,6 +480,11 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - `query_max_complexity: 100` rejects big real queries. Run every frontend query against the limits in a test & raise
   them for the project if needed
 
+## Auth log (`6222f821e`, Mar 2026)
+
+- The auth log projection's first run replays every sign-in in the `auth` stream: about 40,000 needed about 700M. On
+  a project with a long stream, run it with a higher memory limit (`php -d memory_limit=…`)
+
 ## Yarn 4 & the age gate (`e2c238ece`, Oct 2025 & `210d77869`, Nov 2025)
 
 - `npmMinimalAgeGate` (7 days) rejects lock entries newer than that (`YN0016 … quarantined`), one round at a time.
@@ -454,11 +500,21 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - Rector & PHPStan then have more to say about each class: typed constants, `static` to `self`, narrower return types, &
   `static::class` checks in `sameValueAs()` that are always false. Use `self::class !== $other::class` for those
 
+## `APP_SECRET` has no default (`d3cd7d8f7`, Jul 2025)
+
+- `.env` no longer sets one. With remember-me on the firewall, a server without its own fails every page ("A
+  non-empty secret is required"), & the reset password bundle signs its tokens with an empty key. A server that
+  relied on the default needs it in its `.env.local` before the deploy. Then change it, as the default's public: that
+  ends remember-me cookies & the invite & reset links already sent
+
 ## Tailwind 4 (`2c9447559`, Jun 2025)
 
 - Run `@tailwindcss/upgrade`, then check its output by hand: it misread `!visible` & some `@apply` names
 - Unlayered CSS now beats utilities: put the project's own CSS in `@layer base` or `@layer components`, as the
   starter does. Utilities then beat components (see `/xm:frontend-guidelines`)
+- An element rule in `components` (eg `ul`) is above the `vendor` layer (`f378d6de4`), so it beats flatpickr's &
+  vue-multiselect's rules whatever their specificity. Keep text element rules (`ul`, `p`) in `base`, or send the
+  library's elements back with `all: revert-layer`, as `forms.css` does (see `/xm:frontend-guidelines`)
 - Most of what breaks is visual & no check catches it: compare before & after screenshots of each page
 
 ## Doctrine ORM 3 & DBAL 4 (`2e382b0c6`, Jun 2025)
@@ -473,6 +529,12 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:backend-guideline
 - Move to both together: Rector 0.18 needs PHPStan 1, & PHPStan 1 can't analyse newer Symfony
 - After a Rector pass, check the tests still assert something (`--fail-on-risky`): its rewrites have dropped
   `$result =` & `assertInstanceOf()`, leaving tests that pass & check nothing
+
+## Invite & reset links (`f2e2af29d` & `04d28cdbf`, Feb 2024)
+
+- `symfonycasts/reset-password-bundle` replaces the starter's own tokens & `user_token` has new columns, so the links
+  already sent stop working at the deploy: send the ones still needed again. Invites last 14 days & resets 48 hours,
+  which the `auth-user_invite` & `auth-password_reset` Postmark templates say in their text: check each server's match
 
 ## Pinia (`d4cf08b13`, Apr 2023)
 
@@ -494,8 +556,12 @@ The official migration guides cover the API changes. These pass lint & the build
   starter's templates do. Don't set the compiler's `whitespace: 'preserve'`, & remove it where a site already has it,
   so the config stays the starter's
 - vue-router 4 adds the `?` itself: a custom `stringifyQuery` mustn't, or URLs get `??` & filters are lost on reload
+- `<option :value="null">` has no `value` attribute in Vue 3, so `$event.target.value` is the option's text, where
+  Vue 2 gave an empty string. `v-model` isn't affected. Use `value=""`
 - Vuelidate 2 has no `$anyError`, so a check on it is always falsy & the form sends invalid data: use `$error` or
   `$invalid`
+- A Vuelidate 2 rule is an object, so a check carried over from 0.x (`v-if="!v.maxLength"`) is always false & its
+  message never shows: read the rule's `$invalid`
 - `$touch()` & `$invalid` don't wait for async rules: submit with `await v$.value.$validate()` (see
   `/xm:frontend-guidelines` for async rules & browser validation)
 - Rules can't read `this`: write rule files as functions that take refs or getters (`requiredIf(() => …)`,
@@ -505,10 +571,31 @@ The official migration guides cover the API changes. These pass lint & the build
   `$scope: false`, which also stops it collecting its own children
 - Reading a rule a field doesn't have throws: see `/xm:frontend-guidelines` (Vuelidate)
 
+## GraphQL default field resolver (`af31c4506`, Apr 2023)
+
+- Without the starter's custom resolver, Overblog's calls `getX()`, `isX()` & `hasX()` before `x()`, so a field on an
+  object with both `email()` & `hasEmail()` returns the boolean. Give those fields their own `resolve`
+  (`'@=value.email()'`; see `/xm:backend-guidelines`)
+
+## Symfony Mailer (`2d62136ea`, Jan 2023)
+
+- A server with only Swiftmailer's `MAILER_URL` falls back to `.env`'s `MAILER_DSN=null://null`, which drops every
+  email without an error: set `MAILER_DSN` in each server's `.env.local`. Remove a `swiftmailer:spool:send` cron job
+  too: it fails on every run
+
+## GraphQL enum inputs (`0beff4ee9`, Jan 2023)
+
+- A custom enum type whose `parseValue()` returns an object passes that object to the mutation, so one that still
+  builds it from the argument (`Enum::byValue($args[…])`) fails. Mutation tests that pass a string still pass. Accept
+  both, as `AdminUserAddMutation` does
+
 ## Packages some projects use
 
 - **Stripe PHP SDK**: newer majors always send their own pinned API version (old ones sent none, so the account's
   default applied), so an SDK update is an API upgrade: read Stripe's changelog between the two versions. Webhook
-  endpoints stay on the version they were created with until replaced
+  endpoints stay on the version they were created with until replaced, so their events arrive at the older version:
+  read only IDs from them & fetch the objects
+- **Stripe webhooks under DDEV**: `stripe listen`'s requests arrive from DDEV's router, so a dev allowance for `172.`
+  addresses (Lando's) rejects them. Allow any private address in dev (`IpUtils::isPrivateIp()`)
 - **Google Analytics 4**: `window.ga` doesn't exist with `gtag`, so code calling `ga()` sends nothing. Enhanced
   measurement may count route changes itself, so a manual `page_view` can double count
